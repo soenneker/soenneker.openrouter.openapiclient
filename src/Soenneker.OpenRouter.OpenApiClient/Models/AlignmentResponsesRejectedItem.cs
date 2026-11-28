@@ -63,6 +63,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 "mcp_list_tools" => new global::Soenneker.OpenRouter.OpenApiClient.Models.AlignmentResponsesRejectedItemOutputItemMcpListTools(),
                 "message" => new global::Soenneker.OpenRouter.OpenApiClient.Models.AlignmentResponsesRejectedItemOutputMessage(),
                 "reasoning" => new global::Soenneker.OpenRouter.OpenApiClient.Models.AlignmentResponsesRejectedItemOutputItemReasoning(),
+                "tool_search_call" => new global::Soenneker.OpenRouter.OpenApiClient.Models.AlignmentResponsesRejectedItemOutputItemToolSearchCall(),
                 "web_search_call" => new global::Soenneker.OpenRouter.OpenApiClient.Models.AlignmentResponsesRejectedItemOutputItemWebSearchCall(),
                 _ => new global::Soenneker.OpenRouter.OpenApiClient.Models.AlignmentResponsesRejectedItem(),
             };

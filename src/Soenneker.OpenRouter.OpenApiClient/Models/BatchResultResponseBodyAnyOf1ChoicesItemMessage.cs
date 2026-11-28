@@ -40,12 +40,12 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <summary>The annotations property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItem>? Annotations { get => _explicitNullValueAnnotations; set { _explicitNullValueAnnotations = value; AdditionalData?.Remove("annotations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("annotations"); else _explicitNullProperties?.Remove("annotations"); } }
-        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItem>? _explicitNullValueAnnotations = default!;
+        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.ChatAnnotation>? Annotations { get => _explicitNullValueAnnotations; set { _explicitNullValueAnnotations = value; AdditionalData?.Remove("annotations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("annotations"); else _explicitNullProperties?.Remove("annotations"); } }
+        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.ChatAnnotation>? _explicitNullValueAnnotations = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItem> Annotations { get => _explicitNullValueAnnotations; set { _explicitNullValueAnnotations = value; AdditionalData?.Remove("annotations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("annotations"); else _explicitNullProperties?.Remove("annotations"); } }
-        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItem> _explicitNullValueAnnotations = default!;
+        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.ChatAnnotation> Annotations { get => _explicitNullValueAnnotations; set { _explicitNullValueAnnotations = value; AdditionalData?.Remove("annotations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("annotations"); else _explicitNullProperties?.Remove("annotations"); } }
+        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.ChatAnnotation> _explicitNullValueAnnotations = default!;
 #endif
         /// <summary>The content property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -135,7 +135,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(8)
             {
-                { "annotations", n => { Annotations = n.GetCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItem>(global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "annotations", n => { Annotations = n.GetCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.ChatAnnotation>(global::Soenneker.OpenRouter.OpenApiClient.Models.ChatAnnotation.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "content", n => { Content = n.GetStringValue(); } },
                 { "images", n => { Images = n.GetCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf1ChoicesItemMessageImagesItem>(global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf1ChoicesItemMessageImagesItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "reasoning", n => { Reasoning = n.GetStringValue(); } },
@@ -152,7 +152,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItem>("annotations", Annotations);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.ChatAnnotation>("annotations", Annotations);
             writer.WriteStringValue("content", Content);
             writer.WriteCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf1ChoicesItemMessageImagesItem>("images", Images);
             writer.WriteStringValue("reasoning", Reasoning);

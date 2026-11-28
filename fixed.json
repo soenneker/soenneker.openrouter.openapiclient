@@ -32691,7 +32691,8 @@
                 "compaction": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemCompaction",
                 "mcp_list_tools": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemMcpListTools",
                 "mcp_call": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemMcpCall",
-                "mcp_approval_request": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemMcpApprovalRequest"
+                "mcp_approval_request": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemMcpApprovalRequest",
+                "tool_search_call": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemToolSearchCall"
               }
             },
             "x-client-array-item-dispatch": true
@@ -38593,6 +38594,45 @@
           }
         }
       },
+      "ChatAnnotation": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ChatFileAnnotation"
+          },
+          {
+            "$ref": "#/components/schemas/ChatUrlCitationAnnotation"
+          },
+          {
+            "$ref": "#/components/schemas/ChatWebSearchCitationAnnotation"
+          }
+        ],
+        "description": "Citation or file annotation on an assistant message",
+        "example": {
+          "type": "url_citation",
+          "url_citation": {
+            "end_index": 42,
+            "start_index": 0,
+            "title": "OpenRouter docs",
+            "url": "https://openrouter.ai/docs"
+          }
+        },
+        "x-client-original-discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "file": "#/components/schemas/ChatFileAnnotation",
+            "url_citation": "#/components/schemas/ChatUrlCitationAnnotation",
+            "web_search_citation": "#/components/schemas/ChatWebSearchCitationAnnotation"
+          }
+        },
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "file": "#/components/schemas/ChatFileAnnotation",
+            "url_citation": "#/components/schemas/ChatUrlCitationAnnotation",
+            "web_search_citation": "#/components/schemas/ChatWebSearchCitationAnnotation"
+          }
+        }
+      },
       "ChatAssistantMessage": {
         "required": [
           "role"
@@ -39004,6 +39044,35 @@
         "example": {
           "parameters": {},
           "type": "openrouter:datetime_v2"
+        }
+      },
+      "ChatFileAnnotation": {
+        "required": [
+          "type",
+          "file"
+        ],
+        "type": "object",
+        "properties": {
+          "file": {
+            "$ref": "#/components/schemas/ChatFileAnnotationFile"
+          },
+          "type": {
+            "$ref": "#/components/schemas/FileType"
+          }
+        },
+        "description": "File annotation with the parsed file content",
+        "example": {
+          "file": {
+            "content": [
+              {
+                "text": "Quarterly revenue grew 12%.",
+                "type": "text"
+              }
+            ],
+            "hash": "abc123",
+            "name": "report.pdf"
+          },
+          "type": "file"
         }
       },
       "ChatFinishReasonEnum": {
@@ -40039,6 +40108,31 @@
           "tool_call_id": "call_abc123"
         }
       },
+      "ChatUrlCitationAnnotation": {
+        "required": [
+          "type",
+          "url_citation"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/UrlCitationType"
+          },
+          "url_citation": {
+            "$ref": "#/components/schemas/ChatUrlCitationAnnotationUrlCitation"
+          }
+        },
+        "description": "URL citation annotation",
+        "example": {
+          "type": "url_citation",
+          "url_citation": {
+            "end_index": 42,
+            "start_index": 0,
+            "title": "OpenRouter docs",
+            "url": "https://openrouter.ai/docs"
+          }
+        }
+      },
       "ChatUsage": {
         "required": [
           "completion_tokens",
@@ -40137,6 +40231,30 @@
         "example": {
           "content": "What is the capital of France?",
           "role": "user"
+        }
+      },
+      "ChatWebSearchCitationAnnotation": {
+        "required": [
+          "type",
+          "web_search_citation"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/WebSearchCitationType"
+          },
+          "web_search_citation": {
+            "$ref": "#/components/schemas/ChatWebSearchCitationAnnotationWebSearchCitation"
+          }
+        },
+        "description": "Web search citation annotation",
+        "example": {
+          "type": "web_search_citation",
+          "web_search_citation": {
+            "cited_text": "OpenRouter provides a unified API.",
+            "title": "OpenRouter docs",
+            "url": "https://openrouter.ai/docs"
+          }
         }
       },
       "ChatWebSearchShorthand": {
@@ -47401,7 +47519,7 @@
             "$ref": "#/components/schemas/ContentPartVideo"
           }
         ],
-        "description": "A reference asset used to guide video generation. Image references are supported by all providers; audio and video references are only honored by providers that support them (including BytePlus Seedance generation 2 and newer).",
+        "description": "A reference asset used to guide video generation. Image references are the most widely supported; audio and video references are only accepted by providers that advertise those input modalities (including BytePlus Seedance generation 2 and newer).",
         "example": {
           "image_url": {
             "url": "https://example.com/image.png"
@@ -68541,11 +68659,11 @@
             "items": {
               "$ref": "#/components/schemas/FrameImage"
             },
-            "description": "Images to use as the first and/or last frame of the generated video. Each image must specify a frame_type of first_frame or last_frame."
+            "description": "Images to use as the first and/or last frame of the generated video. Each image must specify a frame_type of first_frame or last_frame, and each frame_type may appear at most once. Combining frame_images with input_references is provider-specific: some models reject the combination (as a 400 on submit or as a failed job), some use the frame images alone, and some use both (e.g. Runway applies image references as style/guidance alongside the frame anchors)."
           },
           "generate_audio": {
             "type": "boolean",
-            "description": "Whether to generate audio alongside the video. Defaults to the endpoint\u0027s generate_audio capability flag, false if not set. When neither is set, some providers (such as xAI) apply their own default and generate audio, so send false to request a silent video. Some models always include audio and ignore false.",
+            "description": "Whether to generate audio alongside the video. Defaults to the endpoint\u0027s generate_audio capability flag, false if not set. When neither is set, some providers (such as xAI) apply their own default and generate audio, so send false to request a silent video. Some models always include audio and ignore false. POST /videos returns 400 for true if every otherwise eligible endpoint explicitly disables audio generation.",
             "example": true
           },
           "input_references": {
@@ -68553,7 +68671,7 @@
             "items": {
               "$ref": "#/components/schemas/InputReference"
             },
-            "description": "Reference assets to guide video generation. Accepts image, audio, and video references. Audio and video references are only honored by providers that support them (including BytePlus Seedance generation 2 and newer); other providers use image references and ignore the rest."
+            "description": "Reference assets to guide video generation. Accepts image, audio, and video references. POST /videos rejects the request with a 400 when the model or its provider integration does not support a supplied reference modality. Combining input_references with frame_images is provider-specific: some models reject the combination (as a 400 on submit or as a failed job), some use the frame images alone, and some use both (e.g. Runway applies image references as style/guidance alongside the frame anchors)."
           },
           "model": {
             "type": "string"
@@ -68577,7 +68695,7 @@
           },
           "seed": {
             "type": "integer",
-            "description": "If specified, the generation will sample deterministically, such that repeated requests with the same seed and parameters should return the same result. Determinism is not guaranteed for all providers."
+            "description": "If specified, the generation will sample deterministically, such that repeated requests with the same seed and parameters should return the same result. Determinism is not guaranteed for all providers. POST /videos returns 400 if every otherwise eligible endpoint explicitly declares seed unsupported."
           },
           "session_id": {
             "maxLength": 256,
@@ -70183,6 +70301,7 @@
             "mcp_list_tools": "#/components/schemas/OutputItemMcpListTools",
             "message": "#/components/schemas/OutputMessage",
             "reasoning": "#/components/schemas/OutputItemReasoning",
+            "tool_search_call": "#/components/schemas/OutputItemToolSearchCall",
             "web_search_call": "#/components/schemas/OutputItemWebSearchCall"
           }
         },
@@ -70201,7 +70320,8 @@
             "compaction": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemCompaction",
             "mcp_list_tools": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemMcpListTools",
             "mcp_call": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemMcpCall",
-            "mcp_approval_request": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemMcpApprovalRequest"
+            "mcp_approval_request": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemMcpApprovalRequest",
+            "tool_search_call": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemToolSearchCall"
           }
         },
         "x-client-original-tagged-union": {
@@ -70244,6 +70364,9 @@
             },
             {
               "$ref": "#/components/schemas/OutputItemMcpApprovalRequest"
+            },
+            {
+              "$ref": "#/components/schemas/OutputItemToolSearchCall"
             }
           ],
           "x-client-original-discriminator": {
@@ -70261,6 +70384,7 @@
               "mcp_list_tools": "#/components/schemas/OutputItemMcpListTools",
               "message": "#/components/schemas/OutputMessage",
               "reasoning": "#/components/schemas/OutputItemReasoning",
+              "tool_search_call": "#/components/schemas/OutputItemToolSearchCall",
               "web_search_call": "#/components/schemas/OutputItemWebSearchCall"
             }
           },
@@ -70279,7 +70403,8 @@
               "compaction": "#/components/schemas/OutputItemCompaction",
               "mcp_list_tools": "#/components/schemas/OutputItemMcpListTools",
               "mcp_call": "#/components/schemas/OutputItemMcpCall",
-              "mcp_approval_request": "#/components/schemas/OutputItemMcpApprovalRequest"
+              "mcp_approval_request": "#/components/schemas/OutputItemMcpApprovalRequest",
+              "tool_search_call": "#/components/schemas/OutputItemToolSearchCall"
             }
           }
         },
@@ -71066,6 +71191,41 @@
         ],
         "description": "Developer message content",
         "example": "This is a message from the developer."
+      },
+      "ChatFileAnnotationFileContentItem": {
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "text": "#/components/schemas/ChatFileAnnotationFileContentItemOneOf1Variant",
+            "image_url": "#/components/schemas/ChatFileAnnotationFileContentItemOneOf2Variant"
+          }
+        },
+        "x-client-original-tagged-union": {
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/ChatFileAnnotationFileContentItemOneOf1"
+            },
+            {
+              "$ref": "#/components/schemas/ChatFileAnnotationFileContentItemOneOf2"
+            }
+          ],
+          "discriminator": {
+            "propertyName": "type",
+            "mapping": {
+              "text": "#/components/schemas/ChatFileAnnotationFileContentItemOneOf1",
+              "image_url": "#/components/schemas/ChatFileAnnotationFileContentItemOneOf2"
+            }
+          }
+        },
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ]
       },
       "ChatFunctionToolAnyOf1": {
         "required": [
@@ -79035,46 +79195,6 @@
           ]
         }
       },
-      "BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItem": {
-        "discriminator": {
-          "propertyName": "type",
-          "mapping": {
-            "file": "#/components/schemas/BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf1Variant",
-            "url_citation": "#/components/schemas/BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf2Variant",
-            "web_search_citation": "#/components/schemas/BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf3Variant"
-          }
-        },
-        "x-client-original-tagged-union": {
-          "oneOf": [
-            {
-              "$ref": "#/components/schemas/BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf1"
-            },
-            {
-              "$ref": "#/components/schemas/BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf2"
-            },
-            {
-              "$ref": "#/components/schemas/BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf3"
-            }
-          ],
-          "discriminator": {
-            "propertyName": "type",
-            "mapping": {
-              "file": "#/components/schemas/BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf1",
-              "url_citation": "#/components/schemas/BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf2",
-              "web_search_citation": "#/components/schemas/BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf3"
-            }
-          }
-        },
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "type"
-        ]
-      },
       "BatchResultResponseBodyAnyOf1ChoicesItemMessageReasoningDetailsItem": {
         "anyOf": [
           {
@@ -79584,41 +79704,6 @@
             "$ref": "#/components/schemas/AllType"
           }
         }
-      },
-      "BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf1FileContentItem": {
-        "discriminator": {
-          "propertyName": "type",
-          "mapping": {
-            "text": "#/components/schemas/BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf1FileContentItemOneOf1Variant",
-            "image_url": "#/components/schemas/BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf1FileContentItemOneOf2Variant"
-          }
-        },
-        "x-client-original-tagged-union": {
-          "oneOf": [
-            {
-              "$ref": "#/components/schemas/BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf1FileContentItemOneOf1"
-            },
-            {
-              "$ref": "#/components/schemas/BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf1FileContentItemOneOf2"
-            }
-          ],
-          "discriminator": {
-            "propertyName": "type",
-            "mapping": {
-              "text": "#/components/schemas/BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf1FileContentItemOneOf1",
-              "image_url": "#/components/schemas/BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf1FileContentItemOneOf2"
-            }
-          }
-        },
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "type"
-        ]
       },
       "MessagesMessageParamContentAnyOf2ItemOneOf5ContentAnyOf2Item": {
         "oneOf": [
@@ -80286,6 +80371,27 @@
           }
         }
       },
+      "ChatFileAnnotationFile": {
+        "required": [
+          "hash",
+          "content"
+        ],
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChatFileAnnotationFileContentItem"
+            }
+          },
+          "hash": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
       "ChatNamedToolChoiceFunction": {
         "required": [
           "name"
@@ -80384,6 +80490,37 @@
           }
         }
       },
+      "ChatUrlCitationAnnotationUrlCitation": {
+        "required": [
+          "url",
+          "start_index",
+          "end_index",
+          "title"
+        ],
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "end_index": {
+            "type": "integer"
+          },
+          "start_index": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "uncited": {
+            "type": "boolean",
+            "default": true,
+            "x-client-original-const": true
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      },
       "ChatUsageCompletionTokensDetails": {
         "type": [
           "null",
@@ -80445,6 +80582,30 @@
           }
         },
         "description": "Detailed prompt token usage"
+      },
+      "ChatWebSearchCitationAnnotationWebSearchCitation": {
+        "required": [
+          "url",
+          "title"
+        ],
+        "type": "object",
+        "properties": {
+          "cited_text": {
+            "type": "string"
+          },
+          "encrypted_index": {
+            "type": "string"
+          },
+          "title": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "url": {
+            "type": "string"
+          }
+        }
       },
       "ContentPartAudioAudioUrl": {
         "required": [
@@ -83812,6 +83973,17 @@
         },
         "additionalProperties": false
       },
+      "ChatFileAnnotationFileContentItemOneOf2ImageUrl": {
+        "required": [
+          "url"
+        ],
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          }
+        }
+      },
       "McpServerToolRequireApprovalAnyOf1Always": {
         "type": "object",
         "properties": {
@@ -83917,93 +84089,6 @@
             "exclusiveMinimum": 0,
             "type": "integer",
             "description": "Upstream model calls the run made"
-          }
-        }
-      },
-      "BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf1File": {
-        "required": [
-          "hash",
-          "content"
-        ],
-        "type": "object",
-        "properties": {
-          "content": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf1FileContentItem"
-            }
-          },
-          "hash": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          }
-        }
-      },
-      "BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf2UrlCitation": {
-        "required": [
-          "url",
-          "start_index",
-          "end_index",
-          "title"
-        ],
-        "type": "object",
-        "properties": {
-          "content": {
-            "type": "string"
-          },
-          "end_index": {
-            "type": "integer"
-          },
-          "start_index": {
-            "type": "integer"
-          },
-          "title": {
-            "type": "string"
-          },
-          "uncited": {
-            "type": "boolean",
-            "default": true,
-            "x-client-original-const": true
-          },
-          "url": {
-            "type": "string"
-          }
-        }
-      },
-      "BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf3WebSearchCitation": {
-        "required": [
-          "url",
-          "title"
-        ],
-        "type": "object",
-        "properties": {
-          "cited_text": {
-            "type": "string"
-          },
-          "encrypted_index": {
-            "type": "string"
-          },
-          "title": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "url": {
-            "type": "string"
-          }
-        }
-      },
-      "BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf1FileContentItemOneOf2ImageUrl": {
-        "required": [
-          "url"
-        ],
-        "type": "object",
-        "properties": {
-          "url": {
-            "type": "string"
           }
         }
       },
@@ -84615,7 +84700,7 @@
           "annotations": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItem"
+              "$ref": "#/components/schemas/ChatAnnotation"
             }
           },
           "content": {
@@ -95223,6 +95308,22 @@
           ]
         }
       },
+      "UrlCitationType": {
+        "enum": [
+          "url_citation"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "UrlCitationType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "url_citation",
+              "name": "UrlCitation"
+            }
+          ]
+        }
+      },
       "UserRole": {
         "enum": [
           "user"
@@ -95235,6 +95336,22 @@
             {
               "value": "user",
               "name": "User"
+            }
+          ]
+        }
+      },
+      "WebSearchCitationType": {
+        "enum": [
+          "web_search_citation"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "WebSearchCitationType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "web_search_citation",
+              "name": "WebSearchCitation"
             }
           ]
         }
@@ -96119,22 +96236,6 @@
             {
               "value": "score",
               "name": "Score"
-            }
-          ]
-        }
-      },
-      "UrlCitationType": {
-        "enum": [
-          "url_citation"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "UrlCitationType",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "url_citation",
-              "name": "UrlCitation"
             }
           ]
         }
@@ -99719,6 +99820,65 @@
           ]
         }
       },
+      "ClientExecution": {
+        "enum": [
+          "client"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ClientExecution",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "client",
+              "name": "Client"
+            }
+          ]
+        }
+      },
+      "OutputItemToolSearchCallStatus": {
+        "enum": [
+          "in_progress",
+          "completed",
+          "incomplete"
+        ],
+        "type": "string",
+        "x-speakeasy-unknown-values": "allow",
+        "x-ms-enum": {
+          "name": "OutputItemToolSearchCallStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "in_progress",
+              "name": "InProgress"
+            },
+            {
+              "value": "completed",
+              "name": "Completed"
+            },
+            {
+              "value": "incomplete",
+              "name": "Incomplete"
+            }
+          ]
+        }
+      },
+      "ToolSearchCallType": {
+        "enum": [
+          "tool_search_call"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ToolSearchCallType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "tool_search_call",
+              "name": "ToolSearchCall"
+            }
+          ]
+        }
+      },
       "WebSearchCallType": {
         "enum": [
           "web_search_call"
@@ -99886,38 +100046,6 @@
             {
               "value": "openrouter:text_editor",
               "name": "OpenrouterColonTextEditor"
-            }
-          ]
-        }
-      },
-      "ClientExecution": {
-        "enum": [
-          "client"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "ClientExecution",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "client",
-              "name": "Client"
-            }
-          ]
-        }
-      },
-      "ToolSearchCallType": {
-        "enum": [
-          "tool_search_call"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "ToolSearchCallType",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "tool_search_call",
-              "name": "ToolSearchCall"
             }
           ]
         }
@@ -104722,22 +104850,6 @@
             {
               "value": "all",
               "name": "All"
-            }
-          ]
-        }
-      },
-      "WebSearchCitationType": {
-        "enum": [
-          "web_search_citation"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "WebSearchCitationType",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "web_search_citation",
-              "name": "WebSearchCitation"
             }
           ]
         }
@@ -112701,6 +112813,48 @@
           }
         ]
       },
+      "AlignmentResponsesRejectedItemOutputItemToolSearchCall": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AlignmentResponsesRejectedItem"
+          },
+          {
+            "required": [
+              "type",
+              "call_id"
+            ],
+            "type": "object",
+            "properties": {
+              "arguments": {},
+              "call_id": {
+                "type": "string"
+              },
+              "execution": {
+                "$ref": "#/components/schemas/ClientExecution"
+              },
+              "id": {
+                "type": "string"
+              },
+              "status": {
+                "$ref": "#/components/schemas/OutputItemToolSearchCallStatus"
+              },
+              "type": {
+                "$ref": "#/components/schemas/ToolSearchCallType"
+              }
+            },
+            "description": "A native client-executed tool_search_call item returned by OpenAI Responses",
+            "example": {
+              "arguments": {
+                "query": "weather"
+              },
+              "call_id": "call_search_1",
+              "execution": "client",
+              "status": "completed",
+              "type": "tool_search_call"
+            }
+          }
+        ]
+      },
       "AnthropicDocumentBlockSourceAnthropicBase64PdfSource": {
         "allOf": [
           {
@@ -113901,6 +114055,50 @@
                 }
               ],
               "type": "namespace"
+            }
+          }
+        ]
+      },
+      "ChatFileAnnotationFileContentItemOneOf1Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ChatFileAnnotationFileContentItem"
+          },
+          {
+            "required": [
+              "type",
+              "text"
+            ],
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "type": {
+                "$ref": "#/components/schemas/TextType"
+              }
+            }
+          }
+        ]
+      },
+      "ChatFileAnnotationFileContentItemOneOf2Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ChatFileAnnotationFileContentItem"
+          },
+          {
+            "required": [
+              "type",
+              "image_url"
+            ],
+            "type": "object",
+            "properties": {
+              "image_url": {
+                "$ref": "#/components/schemas/ChatFileAnnotationFileContentItemOneOf2ImageUrl"
+              },
+              "type": {
+                "$ref": "#/components/schemas/ImageUrlType"
+              }
             }
           }
         ]
@@ -123874,72 +124072,6 @@
           }
         ]
       },
-      "BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf1Variant": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItem"
-          },
-          {
-            "required": [
-              "type",
-              "file"
-            ],
-            "type": "object",
-            "properties": {
-              "file": {
-                "$ref": "#/components/schemas/BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf1File"
-              },
-              "type": {
-                "$ref": "#/components/schemas/FileType"
-              }
-            }
-          }
-        ]
-      },
-      "BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf2Variant": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItem"
-          },
-          {
-            "required": [
-              "type",
-              "url_citation"
-            ],
-            "type": "object",
-            "properties": {
-              "type": {
-                "$ref": "#/components/schemas/UrlCitationType"
-              },
-              "url_citation": {
-                "$ref": "#/components/schemas/BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf2UrlCitation"
-              }
-            }
-          }
-        ]
-      },
-      "BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf3Variant": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItem"
-          },
-          {
-            "required": [
-              "type",
-              "web_search_citation"
-            ],
-            "type": "object",
-            "properties": {
-              "type": {
-                "$ref": "#/components/schemas/WebSearchCitationType"
-              },
-              "web_search_citation": {
-                "$ref": "#/components/schemas/BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf3WebSearchCitation"
-              }
-            }
-          }
-        ]
-      },
       "MessagesRequestContextManagementEditsItemOneOf1TriggerAnthropicInputTokensTrigger": {
         "allOf": [
           {
@@ -123988,50 +124120,6 @@
             "example": {
               "type": "tool_uses",
               "value": 10
-            }
-          }
-        ]
-      },
-      "BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf1FileContentItemOneOf1Variant": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf1FileContentItem"
-          },
-          {
-            "required": [
-              "type",
-              "text"
-            ],
-            "type": "object",
-            "properties": {
-              "text": {
-                "type": "string"
-              },
-              "type": {
-                "$ref": "#/components/schemas/TextType"
-              }
-            }
-          }
-        ]
-      },
-      "BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf1FileContentItemOneOf2Variant": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf1FileContentItem"
-          },
-          {
-            "required": [
-              "type",
-              "image_url"
-            ],
-            "type": "object",
-            "properties": {
-              "image_url": {
-                "$ref": "#/components/schemas/BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf1FileContentItemOneOf2ImageUrl"
-              },
-              "type": {
-                "$ref": "#/components/schemas/ImageUrlType"
-              }
             }
           }
         ]
@@ -131807,6 +131895,41 @@
         "type": "reasoning"
       }
     },
+    "OutputItemToolSearchCall": {
+      "required": [
+        "type",
+        "call_id"
+      ],
+      "type": "object",
+      "properties": {
+        "arguments": {},
+        "call_id": {
+          "type": "string"
+        },
+        "execution": {
+          "$ref": "#/components/schemas/ClientExecution"
+        },
+        "id": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/components/schemas/OutputItemToolSearchCallStatus"
+        },
+        "type": {
+          "$ref": "#/components/schemas/ToolSearchCallType"
+        }
+      },
+      "description": "A native client-executed tool_search_call item returned by OpenAI Responses",
+      "example": {
+        "arguments": {
+          "query": "weather"
+        },
+        "call_id": "call_search_1",
+        "execution": "client",
+        "status": "completed",
+        "type": "tool_search_call"
+      }
+    },
     "ParetoRouterPlugin": {
       "required": [
         "id"
@@ -133570,6 +133693,9 @@
         },
         {
           "$ref": "#/components/schemas/OutputItemMcpApprovalRequest"
+        },
+        {
+          "$ref": "#/components/schemas/OutputItemToolSearchCall"
         }
       ],
       "x-client-original-discriminator": {
@@ -133587,6 +133713,7 @@
           "mcp_list_tools": "#/components/schemas/OutputItemMcpListTools",
           "message": "#/components/schemas/OutputMessage",
           "reasoning": "#/components/schemas/OutputItemReasoning",
+          "tool_search_call": "#/components/schemas/OutputItemToolSearchCall",
           "web_search_call": "#/components/schemas/OutputItemWebSearchCall"
         }
       },
@@ -133605,7 +133732,8 @@
           "compaction": "#/components/schemas/OutputItemCompaction",
           "mcp_list_tools": "#/components/schemas/OutputItemMcpListTools",
           "mcp_call": "#/components/schemas/OutputItemMcpCall",
-          "mcp_approval_request": "#/components/schemas/OutputItemMcpApprovalRequest"
+          "mcp_approval_request": "#/components/schemas/OutputItemMcpApprovalRequest",
+          "tool_search_call": "#/components/schemas/OutputItemToolSearchCall"
         }
       }
     },
@@ -134609,6 +134737,9 @@
         },
         {
           "$ref": "#/components/schemas/OutputItemMcpApprovalRequest"
+        },
+        {
+          "$ref": "#/components/schemas/OutputItemToolSearchCall"
         }
       ],
       "x-client-original-discriminator": {
@@ -134626,6 +134757,7 @@
           "mcp_list_tools": "#/components/schemas/OutputItemMcpListTools",
           "message": "#/components/schemas/OutputMessage",
           "reasoning": "#/components/schemas/OutputItemReasoning",
+          "tool_search_call": "#/components/schemas/OutputItemToolSearchCall",
           "web_search_call": "#/components/schemas/OutputItemWebSearchCall"
         }
       },
@@ -134644,7 +134776,8 @@
           "compaction": "#/components/schemas/OutputItemCompaction",
           "mcp_list_tools": "#/components/schemas/OutputItemMcpListTools",
           "mcp_call": "#/components/schemas/OutputItemMcpCall",
-          "mcp_approval_request": "#/components/schemas/OutputItemMcpApprovalRequest"
+          "mcp_approval_request": "#/components/schemas/OutputItemMcpApprovalRequest",
+          "tool_search_call": "#/components/schemas/OutputItemToolSearchCall"
         }
       }
     },
@@ -134688,6 +134821,9 @@
         },
         {
           "$ref": "#/components/schemas/OutputItemMcpApprovalRequest"
+        },
+        {
+          "$ref": "#/components/schemas/OutputItemToolSearchCall"
         }
       ],
       "x-client-original-discriminator": {
@@ -134705,6 +134841,7 @@
           "mcp_list_tools": "#/components/schemas/OutputItemMcpListTools",
           "message": "#/components/schemas/OutputMessage",
           "reasoning": "#/components/schemas/OutputItemReasoning",
+          "tool_search_call": "#/components/schemas/OutputItemToolSearchCall",
           "web_search_call": "#/components/schemas/OutputItemWebSearchCall"
         }
       },
@@ -134723,7 +134860,8 @@
           "compaction": "#/components/schemas/OutputItemCompaction",
           "mcp_list_tools": "#/components/schemas/OutputItemMcpListTools",
           "mcp_call": "#/components/schemas/OutputItemMcpCall",
-          "mcp_approval_request": "#/components/schemas/OutputItemMcpApprovalRequest"
+          "mcp_approval_request": "#/components/schemas/OutputItemMcpApprovalRequest",
+          "tool_search_call": "#/components/schemas/OutputItemToolSearchCall"
         }
       }
     },
@@ -135278,6 +135416,36 @@
         },
         "output_schema": {
           "$ref": "#/components/schemas/BaseResponsesResultToolsItemOneOf1AllOf2OutputSchemaProperty"
+        }
+      }
+    },
+    "ChatFileAnnotationFileContentItemOneOf1": {
+      "required": [
+        "type",
+        "text"
+      ],
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/components/schemas/TextType"
+        }
+      }
+    },
+    "ChatFileAnnotationFileContentItemOneOf2": {
+      "required": [
+        "type",
+        "image_url"
+      ],
+      "type": "object",
+      "properties": {
+        "image_url": {
+          "$ref": "#/components/schemas/ChatFileAnnotationFileContentItemOneOf2ImageUrl"
+        },
+        "type": {
+          "$ref": "#/components/schemas/ImageUrlType"
         }
       }
     },
@@ -136448,51 +136616,6 @@
         }
       }
     },
-    "BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf1": {
-      "required": [
-        "type",
-        "file"
-      ],
-      "type": "object",
-      "properties": {
-        "file": {
-          "$ref": "#/components/schemas/BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf1File"
-        },
-        "type": {
-          "$ref": "#/components/schemas/FileType"
-        }
-      }
-    },
-    "BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf2": {
-      "required": [
-        "type",
-        "url_citation"
-      ],
-      "type": "object",
-      "properties": {
-        "type": {
-          "$ref": "#/components/schemas/UrlCitationType"
-        },
-        "url_citation": {
-          "$ref": "#/components/schemas/BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf2UrlCitation"
-        }
-      }
-    },
-    "BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf3": {
-      "required": [
-        "type",
-        "web_search_citation"
-      ],
-      "type": "object",
-      "properties": {
-        "type": {
-          "$ref": "#/components/schemas/WebSearchCitationType"
-        },
-        "web_search_citation": {
-          "$ref": "#/components/schemas/BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf3WebSearchCitation"
-        }
-      }
-    },
     "BatchResultResponseBodyAnyOf3UsageAllOf2": {
       "type": "object",
       "properties": {
@@ -136532,36 +136655,6 @@
         "mapping": {
           "output_text": "#/components/schemas/ResponseOutputText",
           "refusal": "#/components/schemas/OpenAiResponsesRefusalContent"
-        }
-      }
-    },
-    "BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf1FileContentItemOneOf1": {
-      "required": [
-        "type",
-        "text"
-      ],
-      "type": "object",
-      "properties": {
-        "text": {
-          "type": "string"
-        },
-        "type": {
-          "$ref": "#/components/schemas/TextType"
-        }
-      }
-    },
-    "BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf1FileContentItemOneOf2": {
-      "required": [
-        "type",
-        "image_url"
-      ],
-      "type": "object",
-      "properties": {
-        "image_url": {
-          "$ref": "#/components/schemas/BatchResultResponseBodyAnyOf1ChoicesItemMessageAnnotationsItemOneOf1FileContentItemOneOf2ImageUrl"
-        },
-        "type": {
-          "$ref": "#/components/schemas/ImageUrlType"
         }
       }
     },
@@ -139426,6 +139519,9 @@
         },
         {
           "$ref": "#/components/schemas/StreamEventsResponseOutputItemAddedItemOneOf13"
+        },
+        {
+          "$ref": "#/components/schemas/StreamEventsResponseOutputItemAddedItemOneOf14"
         }
       ]
     },
@@ -139485,6 +139581,9 @@
         },
         {
           "$ref": "#/components/schemas/StreamEventsResponseOutputItemDoneItemOneOf13"
+        },
+        {
+          "$ref": "#/components/schemas/StreamEventsResponseOutputItemDoneItemOneOf14"
         }
       ]
     },
@@ -148849,6 +148948,37 @@
         "arguments"
       ]
     },
+    "StreamEventsResponseOutputItemAddedItemOneOf14": {
+      "allOf": [
+        {
+          "description": "An output item from the response",
+          "$ref": "#/components/schemas/OutputItems"
+        }
+      ],
+      "type": "object",
+      "properties": {
+        "arguments": {},
+        "call_id": {
+          "type": "string"
+        },
+        "execution": {
+          "$ref": "#/components/schemas/ClientExecution"
+        },
+        "id": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/components/schemas/OutputItemToolSearchCallStatus"
+        },
+        "type": {
+          "$ref": "#/components/schemas/ToolSearchCallType"
+        }
+      },
+      "required": [
+        "type",
+        "call_id"
+      ]
+    },
     "StreamEventsResponseOutputItemDoneItemOneOf1": {
       "allOf": [
         {
@@ -149266,6 +149396,37 @@
         "server_label",
         "name",
         "arguments"
+      ]
+    },
+    "StreamEventsResponseOutputItemDoneItemOneOf14": {
+      "allOf": [
+        {
+          "description": "An output item from the response",
+          "$ref": "#/components/schemas/OutputItems"
+        }
+      ],
+      "type": "object",
+      "properties": {
+        "arguments": {},
+        "call_id": {
+          "type": "string"
+        },
+        "execution": {
+          "$ref": "#/components/schemas/ClientExecution"
+        },
+        "id": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/components/schemas/OutputItemToolSearchCallStatus"
+        },
+        "type": {
+          "$ref": "#/components/schemas/ToolSearchCallType"
+        }
+      },
+      "required": [
+        "type",
+        "call_id"
       ]
     },
     "CreatedBeforeAnyOf2": {
