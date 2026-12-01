@@ -67,13 +67,13 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Total external BYOK usage (in USD) for the API key</summary>
+        /// <summary>Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.</summary>
         public double? ByokUsage { get => _explicitNullValueByokUsage; set { _explicitNullValueByokUsage = value; AdditionalData?.Remove("byok_usage"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("byok_usage"); else _explicitNullProperties?.Remove("byok_usage"); } }
         private double? _explicitNullValueByokUsage = default!;
         /// <summary>External BYOK usage (in USD) for the current UTC day</summary>
         public double? ByokUsageDaily { get => _explicitNullValueByokUsageDaily; set { _explicitNullValueByokUsageDaily = value; AdditionalData?.Remove("byok_usage_daily"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("byok_usage_daily"); else _explicitNullProperties?.Remove("byok_usage_daily"); } }
         private double? _explicitNullValueByokUsageDaily = default!;
-        /// <summary>External BYOK usage (in USD) for current UTC month</summary>
+        /// <summary>External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.</summary>
         public double? ByokUsageMonthly { get => _explicitNullValueByokUsageMonthly; set { _explicitNullValueByokUsageMonthly = value; AdditionalData?.Remove("byok_usage_monthly"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("byok_usage_monthly"); else _explicitNullProperties?.Remove("byok_usage_monthly"); } }
         private double? _explicitNullValueByokUsageMonthly = default!;
         /// <summary>External BYOK usage (in USD) for the current UTC week (Monday-Sunday)</summary>
@@ -125,7 +125,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public string Hash { get => _explicitNullValueHash; set { _explicitNullValueHash = value; AdditionalData?.Remove("hash"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hash"); else _explicitNullProperties?.Remove("hash"); } }
         private string _explicitNullValueHash = default!;
 #endif
-        /// <summary>Whether to include external BYOK usage in the credit limit</summary>
+        /// <summary>Whether external BYOK usage counts toward this key&apos;s limit. When false, only credit usage is checked against `limit`.</summary>
         public bool? IncludeByokInLimit { get => _explicitNullValueIncludeByokInLimit; set { _explicitNullValueIncludeByokInLimit = value; AdditionalData?.Remove("include_byok_in_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("include_byok_in_limit"); else _explicitNullProperties?.Remove("include_byok_in_limit"); } }
         private bool? _explicitNullValueIncludeByokInLimit = default!;
         /// <summary>Human-readable label for the API key</summary>
@@ -144,7 +144,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <summary>Spending limit for the API key in USD</summary>
         public double? Limit { get => _explicitNullValueLimit; set { _explicitNullValueLimit = value; AdditionalData?.Remove("limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("limit"); else _explicitNullProperties?.Remove("limit"); } }
         private double? _explicitNullValueLimit = default!;
-        /// <summary>Remaining spending limit in USD</summary>
+        /// <summary>Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `include_byok_in_limit` is true.</summary>
         public double? LimitRemaining { get => _explicitNullValueLimitRemaining; set { _explicitNullValueLimitRemaining = value; AdditionalData?.Remove("limit_remaining"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("limit_remaining"); else _explicitNullProperties?.Remove("limit_remaining"); } }
         private double? _explicitNullValueLimitRemaining = default!;
         /// <summary>Type of limit reset for the API key</summary>
@@ -177,16 +177,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public string UpdatedAt { get => _explicitNullValueUpdatedAt; set { _explicitNullValueUpdatedAt = value; AdditionalData?.Remove("updated_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("updated_at"); else _explicitNullProperties?.Remove("updated_at"); } }
         private string _explicitNullValueUpdatedAt = default!;
 #endif
-        /// <summary>Total OpenRouter credit usage (in USD) for the API key</summary>
+        /// <summary>Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byok_usage`, but a BYOK platform fee, where charged, is credit spend and is included here.</summary>
         public double? Usage { get => _explicitNullValueUsage; set { _explicitNullValueUsage = value; AdditionalData?.Remove("usage"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("usage"); else _explicitNullProperties?.Remove("usage"); } }
         private double? _explicitNullValueUsage = default!;
-        /// <summary>OpenRouter credit usage (in USD) for the current UTC day</summary>
+        /// <summary>OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.</summary>
         public double? UsageDaily { get => _explicitNullValueUsageDaily; set { _explicitNullValueUsageDaily = value; AdditionalData?.Remove("usage_daily"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("usage_daily"); else _explicitNullProperties?.Remove("usage_daily"); } }
         private double? _explicitNullValueUsageDaily = default!;
-        /// <summary>OpenRouter credit usage (in USD) for the current UTC month</summary>
+        /// <summary>OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.</summary>
         public double? UsageMonthly { get => _explicitNullValueUsageMonthly; set { _explicitNullValueUsageMonthly = value; AdditionalData?.Remove("usage_monthly"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("usage_monthly"); else _explicitNullProperties?.Remove("usage_monthly"); } }
         private double? _explicitNullValueUsageMonthly = default!;
-        /// <summary>OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)</summary>
+        /// <summary>OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.</summary>
         public double? UsageWeekly { get => _explicitNullValueUsageWeekly; set { _explicitNullValueUsageWeekly = value; AdditionalData?.Remove("usage_weekly"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("usage_weekly"); else _explicitNullProperties?.Remove("usage_weekly"); } }
         private double? _explicitNullValueUsageWeekly = default!;
         /// <summary>The workspace ID this API key belongs to.</summary>

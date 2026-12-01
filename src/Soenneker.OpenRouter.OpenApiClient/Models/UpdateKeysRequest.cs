@@ -36,7 +36,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <summary>Whether to disable the API key</summary>
         public bool? Disabled { get => _explicitNullValueDisabled; set { _explicitNullValueDisabled = value; AdditionalData?.Remove("disabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disabled"); else _explicitNullProperties?.Remove("disabled"); } }
         private bool? _explicitNullValueDisabled = default!;
-        /// <summary>Whether to include BYOK usage in the limit</summary>
+        /// <summary>Whether external BYOK usage counts toward this key&apos;s limit. When false, only credit usage is checked against `limit`.</summary>
         public bool? IncludeByokInLimit { get => _explicitNullValueIncludeByokInLimit; set { _explicitNullValueIncludeByokInLimit = value; AdditionalData?.Remove("include_byok_in_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("include_byok_in_limit"); else _explicitNullProperties?.Remove("include_byok_in_limit"); } }
         private bool? _explicitNullValueIncludeByokInLimit = default!;
         /// <summary>New spending limit for the API key in USD</summary>

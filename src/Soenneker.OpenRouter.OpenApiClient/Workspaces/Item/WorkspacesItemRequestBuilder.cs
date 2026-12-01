@@ -221,7 +221,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Workspaces.Item
         {
             /// <summary>Required to delete the default workspace. Deleting it permanently disables the account’s unscoped inference API keys (management/provisioning keys are retained) and its budgets, guardrails, classifiers, and broadcast destinations. Ignored for non-default workspaces.</summary>
             [QueryParameter("confirm_default_workspace_deletion")]
-            public bool? ConfirmDefaultWorkspaceDeletion { get; set; }
+            public global::Soenneker.OpenRouter.OpenApiClient.Models.DeleteWorkspaceConfirmDefaultWorkspaceDeletionParameter? ConfirmDefaultWorkspaceDeletion { get; set; }
         }
     }
 }

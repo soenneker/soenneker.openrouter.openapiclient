@@ -47,7 +47,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.ModelsRequests
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ModelsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/models{?arch*,category*,context*,distillable*,endpoints*,input_modalities*,limit*,max_age_days*,max_agentic_index*,max_coding_index*,max_cyber_index*,max_decision_index*,max_economics_index*,max_engineering_index*,max_finance_and_accounting_index*,max_healthcare_and_medical_index*,max_intelligence_index*,max_legal_index*,max_multilingual_index*,max_openness_index*,max_output_price*,max_price*,max_strategy_and_ops_index*,max_tool_success_rate*,min_age_days*,min_agentic_index*,min_coding_index*,min_cyber_index*,min_decision_index*,min_economics_index*,min_engineering_index*,min_finance_and_accounting_index*,min_healthcare_and_medical_index*,min_intelligence_index*,min_legal_index*,min_multilingual_index*,min_openness_index*,min_output_price*,min_price*,min_strategy_and_ops_index*,min_tool_success_rate*,model_authors*,offset*,output_modalities*,providers*,q*,region*,sort*,supported_parameters*,zdr*}", pathParameters)
+        public ModelsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/models{?arch*,category*,context*,distillable*,endpoints*,input_modalities*,limit*,max_age_days*,max_agentic_index*,max_coding_index*,max_cyber_index*,max_decision_index*,max_economics_index*,max_engineering_index*,max_finance_and_accounting_index*,max_healthcare_and_medical_index*,max_intelligence_index*,max_legal_index*,max_multilingual_index*,max_openness_index*,max_output_price*,max_price*,max_strategy_and_ops_index*,max_tool_success_rate*,min_age_days*,min_agentic_index*,min_coding_index*,min_cyber_index*,min_decision_index*,min_economics_index*,min_engineering_index*,min_finance_and_accounting_index*,min_healthcare_and_medical_index*,min_intelligence_index*,min_legal_index*,min_multilingual_index*,min_openness_index*,min_output_price*,min_price*,min_strategy_and_ops_index*,min_tool_success_rate*,model_authors*,offset*,output_modalities*,providers*,q*,region*,sort*,supported_parameters*,use_rss*,use_rss_chat_links*,zdr*}", pathParameters)
         {
         }
         /// <summary>
@@ -55,7 +55,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.ModelsRequests
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ModelsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/models{?arch*,category*,context*,distillable*,endpoints*,input_modalities*,limit*,max_age_days*,max_agentic_index*,max_coding_index*,max_cyber_index*,max_decision_index*,max_economics_index*,max_engineering_index*,max_finance_and_accounting_index*,max_healthcare_and_medical_index*,max_intelligence_index*,max_legal_index*,max_multilingual_index*,max_openness_index*,max_output_price*,max_price*,max_strategy_and_ops_index*,max_tool_success_rate*,min_age_days*,min_agentic_index*,min_coding_index*,min_cyber_index*,min_decision_index*,min_economics_index*,min_engineering_index*,min_finance_and_accounting_index*,min_healthcare_and_medical_index*,min_intelligence_index*,min_legal_index*,min_multilingual_index*,min_openness_index*,min_output_price*,min_price*,min_strategy_and_ops_index*,min_tool_success_rate*,model_authors*,offset*,output_modalities*,providers*,q*,region*,sort*,supported_parameters*,zdr*}", rawUrl)
+        public ModelsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/models{?arch*,category*,context*,distillable*,endpoints*,input_modalities*,limit*,max_age_days*,max_agentic_index*,max_coding_index*,max_cyber_index*,max_decision_index*,max_economics_index*,max_engineering_index*,max_finance_and_accounting_index*,max_healthcare_and_medical_index*,max_intelligence_index*,max_legal_index*,max_multilingual_index*,max_openness_index*,max_output_price*,max_price*,max_strategy_and_ops_index*,max_tool_success_rate*,min_age_days*,min_agentic_index*,min_coding_index*,min_cyber_index*,min_decision_index*,min_economics_index*,min_engineering_index*,min_finance_and_accounting_index*,min_healthcare_and_medical_index*,min_intelligence_index*,min_legal_index*,min_multilingual_index*,min_openness_index*,min_output_price*,min_price*,min_strategy_and_ops_index*,min_tool_success_rate*,model_authors*,offset*,output_modalities*,providers*,q*,region*,sort*,supported_parameters*,use_rss*,use_rss_chat_links*,zdr*}", rawUrl)
         {
         }
         /// <summary>
@@ -339,6 +339,26 @@ namespace Soenneker.OpenRouter.OpenApiClient.ModelsRequests
 #else
             [QueryParameter("supported_parameters")]
             public string SupportedParameters { get; set; }
+#endif
+            /// <summary>Return results as RSS feed</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("use_rss")]
+            public string? UseRss { get; set; }
+#nullable restore
+#else
+            [QueryParameter("use_rss")]
+            public string UseRss { get; set; }
+#endif
+            /// <summary>Use chat links in RSS feed items</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("use_rss_chat_links")]
+            public string? UseRssChatLinks { get; set; }
+#nullable restore
+#else
+            [QueryParameter("use_rss_chat_links")]
+            public string UseRssChatLinks { get; set; }
 #endif
             /// <summary>When set to &quot;true&quot;, return only models with zero data retention endpoints.</summary>
             [QueryParameter("zdr")]

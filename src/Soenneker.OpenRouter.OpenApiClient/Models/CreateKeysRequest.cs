@@ -60,7 +60,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public global::Soenneker.OpenRouter.OpenApiClient.Models.CreateKeysRequestExternal External { get => _explicitNullValueExternal; set { _explicitNullValueExternal = value; AdditionalData?.Remove("external"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("external"); else _explicitNullProperties?.Remove("external"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.CreateKeysRequestExternal _explicitNullValueExternal = default!;
 #endif
-        /// <summary>Whether to include BYOK usage in the limit</summary>
+        /// <summary>Whether external BYOK usage counts toward this key&apos;s limit. When false, only credit usage is checked against `limit`.</summary>
         public bool? IncludeByokInLimit { get => _explicitNullValueIncludeByokInLimit; set { _explicitNullValueIncludeByokInLimit = value; AdditionalData?.Remove("include_byok_in_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("include_byok_in_limit"); else _explicitNullProperties?.Remove("include_byok_in_limit"); } }
         private bool? _explicitNullValueIncludeByokInLimit = default!;
         /// <summary>Optional spending limit for the API key in USD</summary>

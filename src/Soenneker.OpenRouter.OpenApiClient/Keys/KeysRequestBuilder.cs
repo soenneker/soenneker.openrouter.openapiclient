@@ -183,11 +183,25 @@ namespace Soenneker.OpenRouter.OpenApiClient.Keys
             public string CreatorUserId { get; set; }
 #endif
             /// <summary>Whether to include disabled API keys in the response</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
             [QueryParameter("include_disabled")]
-            public bool? IncludeDisabled { get; set; }
+            public string? IncludeDisabled { get; set; }
+#nullable restore
+#else
+            [QueryParameter("include_disabled")]
+            public string IncludeDisabled { get; set; }
+#endif
             /// <summary>Whether to include expired API keys in the response. Expired keys are excluded by default and returned only when this is true.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
             [QueryParameter("include_expired")]
-            public bool? IncludeExpired { get; set; }
+            public string? IncludeExpired { get; set; }
+#nullable restore
+#else
+            [QueryParameter("include_expired")]
+            public string IncludeExpired { get; set; }
+#endif
             /// <summary>Number of API keys to skip for pagination</summary>
             [QueryParameter("offset")]
             public int? Offset { get; set; }
