@@ -163,6 +163,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("kt") is { } nullNodeKt && nullNodeKt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Kt = null;
             if (parseNode.GetChildNode("lambda") is null) { _explicitNullValueLambda = default!; _explicitNullProperties?.Remove("lambda"); }
             else if (parseNode.GetChildNode("lambda") is { } nullNodeLambda && nullNodeLambda.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Lambda = null;
+            if (parseNode.GetChildNode("langchain") is null) { _explicitNullValueLangchain = default!; _explicitNullProperties?.Remove("langchain"); }
+            else if (parseNode.GetChildNode("langchain") is { } nullNodeLangchain && nullNodeLangchain.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Langchain = null;
             if (parseNode.GetChildNode("lepton") is null) { _explicitNullValueLepton = default!; _explicitNullProperties?.Remove("lepton"); }
             else if (parseNode.GetChildNode("lepton") is { } nullNodeLepton && nullNodeLepton.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Lepton = null;
             if (parseNode.GetChildNode("liquid") is null) { _explicitNullValueLiquid = default!; _explicitNullProperties?.Remove("liquid"); }
@@ -1067,6 +1069,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsLambda Lambda { get => _explicitNullValueLambda; set { _explicitNullValueLambda = value; AdditionalData?.Remove("lambda"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lambda"); else _explicitNullProperties?.Remove("lambda"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsLambda _explicitNullValueLambda = default!;
 #endif
+        /// <summary>The langchain property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsLangchain? Langchain { get => _explicitNullValueLangchain; set { _explicitNullValueLangchain = value; AdditionalData?.Remove("langchain"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("langchain"); else _explicitNullProperties?.Remove("langchain"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsLangchain? _explicitNullValueLangchain = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsLangchain Langchain { get => _explicitNullValueLangchain; set { _explicitNullValueLangchain = value; AdditionalData?.Remove("langchain"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("langchain"); else _explicitNullProperties?.Remove("langchain"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsLangchain _explicitNullValueLangchain = default!;
+#endif
         /// <summary>The lepton property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -1940,7 +1952,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(158)
+            return new Dictionary<string, Action<IParseNode>>(159)
             {
                 { "ai21", n => { Ai21 = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsAi21>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsAi21.CreateFromDiscriminatorValue); } },
                 { "aion-labs", n => { AionLabs = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsAionLabs>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsAionLabs.CreateFromDiscriminatorValue); } },
@@ -2015,6 +2027,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 { "krea", n => { Krea = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsKrea>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsKrea.CreateFromDiscriminatorValue); } },
                 { "kt", n => { Kt = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsKt>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsKt.CreateFromDiscriminatorValue); } },
                 { "lambda", n => { Lambda = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsLambda>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsLambda.CreateFromDiscriminatorValue); } },
+                { "langchain", n => { Langchain = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsLangchain>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsLangchain.CreateFromDiscriminatorValue); } },
                 { "lepton", n => { Lepton = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsLepton>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsLepton.CreateFromDiscriminatorValue); } },
                 { "liquid", n => { Liquid = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsLiquid>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsLiquid.CreateFromDiscriminatorValue); } },
                 { "lynn", n => { Lynn = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsLynn>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsLynn.CreateFromDiscriminatorValue); } },
@@ -2182,6 +2195,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsKrea>("krea", Krea);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsKt>("kt", Kt);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsLambda>("lambda", Lambda);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsLangchain>("langchain", Langchain);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsLepton>("lepton", Lepton);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsLiquid>("liquid", Liquid);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsLynn>("lynn", Lynn);

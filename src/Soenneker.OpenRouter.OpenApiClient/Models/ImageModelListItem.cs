@@ -28,8 +28,12 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("endpoints") is { } nullNodeEndpoints && nullNodeEndpoints.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Endpoints = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
+            if (parseNode.GetChildNode("input_modalities") is null) { _explicitNullValueInputModalities = default!; _explicitNullProperties?.Remove("input_modalities"); }
+            else if (parseNode.GetChildNode("input_modalities") is { } nullNodeInputModalities && nullNodeInputModalities.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InputModalities = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
+            if (parseNode.GetChildNode("output_modalities") is null) { _explicitNullValueOutputModalities = default!; _explicitNullProperties?.Remove("output_modalities"); }
+            else if (parseNode.GetChildNode("output_modalities") is { } nullNodeOutputModalities && nullNodeOutputModalities.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OutputModalities = null;
             if (parseNode.GetChildNode("supported_parameters") is null) { _explicitNullValueSupportedParameters = default!; _explicitNullProperties?.Remove("supported_parameters"); }
             else if (parseNode.GetChildNode("supported_parameters") is { } nullNodeSupportedParameters && nullNodeSupportedParameters.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SupportedParameters = null;
             if (parseNode.GetChildNode("supports_streaming") is null) { _explicitNullValueSupportsStreaming = default!; _explicitNullProperties?.Remove("supports_streaming"); }
@@ -81,6 +85,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public string Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private string _explicitNullValueId = default!;
 #endif
+        /// <summary>Typed inputs the model accepts, following the Models API V2 document.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2>? InputModalities { get => _explicitNullValueInputModalities; set { _explicitNullValueInputModalities = value; AdditionalData?.Remove("input_modalities"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("input_modalities"); else _explicitNullProperties?.Remove("input_modalities"); } }
+        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2>? _explicitNullValueInputModalities = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2> InputModalities { get => _explicitNullValueInputModalities; set { _explicitNullValueInputModalities = value; AdditionalData?.Remove("input_modalities"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("input_modalities"); else _explicitNullProperties?.Remove("input_modalities"); } }
+        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2> _explicitNullValueInputModalities = default!;
+#endif
         /// <summary>Display name</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -90,6 +104,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 #else
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
+#endif
+        /// <summary>Typed outputs with the request fields each accepts, following the Models API V2 document.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelOutputModalityV2>? OutputModalities { get => _explicitNullValueOutputModalities; set { _explicitNullValueOutputModalities = value; AdditionalData?.Remove("output_modalities"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("output_modalities"); else _explicitNullProperties?.Remove("output_modalities"); } }
+        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelOutputModalityV2>? _explicitNullValueOutputModalities = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelOutputModalityV2> OutputModalities { get => _explicitNullValueOutputModalities; set { _explicitNullValueOutputModalities = value; AdditionalData?.Remove("output_modalities"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("output_modalities"); else _explicitNullProperties?.Remove("output_modalities"); } }
+        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelOutputModalityV2> _explicitNullValueOutputModalities = default!;
 #endif
         /// <summary>Union of supported parameters across every endpoint of this model. Coarse discovery aid; the definitive per-endpoint set is behind the endpoints URL.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -127,14 +151,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "architecture", n => { Architecture = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageModelArchitecture>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageModelArchitecture.CreateFromDiscriminatorValue); } },
                 { "created", n => { Created = n.GetIntValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "endpoints", n => { Endpoints = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "input_modalities", n => { InputModalities = n.GetCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2>(global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "output_modalities", n => { OutputModalities = n.GetCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelOutputModalityV2>(global::Soenneker.OpenRouter.OpenApiClient.Models.ModelOutputModalityV2.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "supported_parameters", n => { SupportedParameters = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageModelListItemSupportedParameters>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageModelListItemSupportedParameters.CreateFromDiscriminatorValue); } },
                 { "supports_streaming", n => { SupportsStreaming = n.GetBoolValue(); } },
             };
@@ -151,7 +177,9 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteStringValue("description", Description);
             writer.WriteStringValue("endpoints", Endpoints);
             writer.WriteStringValue("id", Id);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2>("input_modalities", InputModalities);
             writer.WriteStringValue("name", Name);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelOutputModalityV2>("output_modalities", OutputModalities);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageModelListItemSupportedParameters>("supported_parameters", SupportedParameters);
             writer.WriteBoolValue("supports_streaming", SupportsStreaming);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

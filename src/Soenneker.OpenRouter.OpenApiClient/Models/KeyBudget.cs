@@ -50,7 +50,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public string BudgetId { get => _explicitNullValueBudgetId; set { _explicitNullValueBudgetId = value; AdditionalData?.Remove("budget_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("budget_id"); else _explicitNullProperties?.Remove("budget_id"); } }
         private string _explicitNullValueBudgetId = default!;
 #endif
-        /// <summary>ID of the guardrail that carries this budget; null for other scopes.</summary>
+        /// <summary>ID of the budget that applies at this layer: a guardrail policy ID (look it up with `GET /api/v1/guardrails/policies`) or, for accounts still on v1 guardrails, a guardrail ID. Null for the `workspace` and `key_limit` scopes.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? GuardrailId { get => _explicitNullValueGuardrailId; set { _explicitNullValueGuardrailId = value; AdditionalData?.Remove("guardrail_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("guardrail_id"); else _explicitNullProperties?.Remove("guardrail_id"); } }
