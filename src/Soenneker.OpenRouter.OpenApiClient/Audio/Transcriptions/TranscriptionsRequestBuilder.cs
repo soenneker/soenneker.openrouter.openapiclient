@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.OpenRouter.OpenApiClient.Audio.Transcriptions.ModelsRequests;
 using Soenneker.OpenRouter.OpenApiClient.Models;
 using System.Collections.Generic;
 using System.IO;
@@ -17,6 +18,11 @@ namespace Soenneker.OpenRouter.OpenApiClient.Audio.Transcriptions
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class TranscriptionsRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The models property</summary>
+        public global::Soenneker.OpenRouter.OpenApiClient.Audio.Transcriptions.ModelsRequests.ModelsRequestBuilder Models
+        {
+            get => new global::Soenneker.OpenRouter.OpenApiClient.Audio.Transcriptions.ModelsRequests.ModelsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.OpenRouter.OpenApiClient.Audio.Transcriptions.TranscriptionsRequestBuilder"/> and sets the default values.
         /// </summary>

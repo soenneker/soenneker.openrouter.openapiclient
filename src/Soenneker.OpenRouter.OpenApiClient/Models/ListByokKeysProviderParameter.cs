@@ -243,6 +243,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         #pragma warning disable CS1591
         Kt,
         #pragma warning restore CS1591
+        [EnumMember(Value = "langchain")]
+        #pragma warning disable CS1591
+        Langchain,
+        #pragma warning restore CS1591
         [EnumMember(Value = "liquid")]
         #pragma warning disable CS1591
         Liquid,

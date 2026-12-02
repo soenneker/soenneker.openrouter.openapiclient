@@ -44,6 +44,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("require_parameters") is { } nullNodeRequireParameters && nullNodeRequireParameters.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequireParameters = null;
             if (parseNode.GetChildNode("sort") is null) { _explicitNullValueSort = default!; _explicitNullProperties?.Remove("sort"); }
             else if (parseNode.GetChildNode("sort") is { } nullNodeSort && nullNodeSort.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Sort = null;
+            if (parseNode.GetChildNode("tee") is null) { _explicitNullValueTee = default!; _explicitNullProperties?.Remove("tee"); }
+            else if (parseNode.GetChildNode("tee") is { } nullNodeTee && nullNodeTee.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Tee = null;
             if (parseNode.GetChildNode("zdr") is null) { _explicitNullValueZdr = default!; _explicitNullProperties?.Remove("zdr"); }
             else if (parseNode.GetChildNode("zdr") is { } nullNodeZdr && nullNodeZdr.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Zdr = null;
         }
@@ -157,6 +159,9 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesSort Sort { get => _explicitNullValueSort; set { _explicitNullValueSort = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sort"); else _explicitNullProperties?.Remove("sort"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesSort _explicitNullValueSort = default!;
 #endif
+        /// <summary>Whether to restrict routing to TEE endpoints, where the request is encrypted to a key held inside the provider enclave. When true, only TEE endpoints will be used.</summary>
+        public bool? Tee { get => _explicitNullValueTee; set { _explicitNullValueTee = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tee"); else _explicitNullProperties?.Remove("tee"); } }
+        private bool? _explicitNullValueTee = default!;
         /// <summary>Whether to restrict routing to only ZDR (Zero Data Retention) endpoints. When true, only endpoints that do not retain prompts will be used.</summary>
         public bool? Zdr { get => _explicitNullValueZdr; set { _explicitNullValueZdr = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("zdr"); else _explicitNullProperties?.Remove("zdr"); } }
         private bool? _explicitNullValueZdr = default!;
@@ -178,7 +183,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(14)
+            return new Dictionary<string, Action<IParseNode>>(15)
             {
                 { "allow_fallbacks", n => { AllowFallbacks = n.GetBoolValue(); } },
                 { "data_collection", n => { DataCollection = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderPreferencesDataCollection>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderPreferencesDataCollection.CreateFromDiscriminatorValue); } },
@@ -193,6 +198,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 { "quantizations", n => { Quantizations = n.GetCollectionOfEnumValues<global::Soenneker.OpenRouter.OpenApiClient.Models.Quantization>()?.AsList(); } },
                 { "require_parameters", n => { RequireParameters = n.GetBoolValue(); } },
                 { "sort", n => { Sort = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesSort>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesSort.CreateFromDiscriminatorValue); } },
+                { "tee", n => { Tee = n.GetBoolValue(); } },
                 { "zdr", n => { Zdr = n.GetBoolValue(); } },
             };
         }
@@ -216,6 +222,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteCollectionOfEnumValues<global::Soenneker.OpenRouter.OpenApiClient.Models.Quantization>("quantizations", Quantizations);
             writer.WriteBoolValue("require_parameters", RequireParameters);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesSort>("sort", Sort);
+            writer.WriteBoolValue("tee", Tee);
             writer.WriteBoolValue("zdr", Zdr);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }

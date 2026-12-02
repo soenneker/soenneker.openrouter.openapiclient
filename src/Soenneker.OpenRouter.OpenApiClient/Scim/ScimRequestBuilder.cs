@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.OpenRouter.OpenApiClient.Scim.GroupMappings;
 using Soenneker.OpenRouter.OpenApiClient.Scim.Groups;
+using Soenneker.OpenRouter.OpenApiClient.Scim.OrganizationRoleMappings;
 using Soenneker.OpenRouter.OpenApiClient.Scim.SyncJobs;
 using System.Collections.Generic;
 using System.IO;
@@ -26,6 +27,11 @@ namespace Soenneker.OpenRouter.OpenApiClient.Scim
         public global::Soenneker.OpenRouter.OpenApiClient.Scim.Groups.GroupsRequestBuilder Groups
         {
             get => new global::Soenneker.OpenRouter.OpenApiClient.Scim.Groups.GroupsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The organizationRoleMappings property</summary>
+        public global::Soenneker.OpenRouter.OpenApiClient.Scim.OrganizationRoleMappings.OrganizationRoleMappingsRequestBuilder OrganizationRoleMappings
+        {
+            get => new global::Soenneker.OpenRouter.OpenApiClient.Scim.OrganizationRoleMappings.OrganizationRoleMappingsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The syncJobs property</summary>
         public global::Soenneker.OpenRouter.OpenApiClient.Scim.SyncJobs.SyncJobsRequestBuilder SyncJobs

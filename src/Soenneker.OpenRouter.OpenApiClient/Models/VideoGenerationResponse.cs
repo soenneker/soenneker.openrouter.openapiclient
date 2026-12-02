@@ -76,7 +76,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public string Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private string _explicitNullValueId = default!;
 #endif
-        /// <summary>The polling_url property</summary>
+        /// <summary>Absolute URL on the job’s OpenRouter regional host. Use it as returned to poll the job with your API key.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PollingUrl { get => _explicitNullValuePollingUrl; set { _explicitNullValuePollingUrl = value; AdditionalData?.Remove("polling_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("polling_url"); else _explicitNullProperties?.Remove("polling_url"); } }
@@ -95,7 +95,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <summary>The step within `status` for a job that is not finished: `submitting` and `queued_at_provider` under `pending`, `generating` and `finalizing` under `in_progress`. When present, it only moves forward, and steps may be skipped between polls. It is absent once the job is finished and can also be absent mid-job when the step is unknown, so use `status` to tell whether the job is finished.</summary>
         public global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationResponseStatusDetail? StatusDetail { get => _explicitNullValueStatusDetail; set { _explicitNullValueStatusDetail = value; AdditionalData?.Remove("status_detail"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status_detail"); else _explicitNullProperties?.Remove("status_detail"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationResponseStatusDetail? _explicitNullValueStatusDetail = default!;
-        /// <summary>OpenRouter content URLs for each output. They need your API key in the `Authorization` header and keep working for as long as the output is available.</summary>
+        /// <summary>Absolute URLs on the job’s OpenRouter regional host, one per output. Use the selected URL as returned with your API key in the `Authorization` header. It works while the output is available.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? UnsignedUrls { get => _explicitNullValueUnsignedUrls; set { _explicitNullValueUnsignedUrls = value; AdditionalData?.Remove("unsigned_urls"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unsigned_urls"); else _explicitNullProperties?.Remove("unsigned_urls"); } }

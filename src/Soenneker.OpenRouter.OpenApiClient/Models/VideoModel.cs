@@ -33,8 +33,12 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("hugging_face_id") is { } nullNodeHuggingFaceId && nullNodeHuggingFaceId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HuggingFaceId = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
+            if (parseNode.GetChildNode("input_modalities") is null) { _explicitNullValueInputModalities = default!; _explicitNullProperties?.Remove("input_modalities"); }
+            else if (parseNode.GetChildNode("input_modalities") is { } nullNodeInputModalities && nullNodeInputModalities.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InputModalities = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
+            if (parseNode.GetChildNode("output_modalities") is null) { _explicitNullValueOutputModalities = default!; _explicitNullProperties?.Remove("output_modalities"); }
+            else if (parseNode.GetChildNode("output_modalities") is { } nullNodeOutputModalities && nullNodeOutputModalities.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OutputModalities = null;
             if (parseNode.GetChildNode("pricing_skus") is null) { _explicitNullValuePricingSkus = default!; _explicitNullProperties?.Remove("pricing_skus"); }
             else if (parseNode.GetChildNode("pricing_skus") is { } nullNodePricingSkus && nullNodePricingSkus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PricingSkus = null;
             if (parseNode.GetChildNode("seed") is null) { _explicitNullValueSeed = default!; _explicitNullProperties?.Remove("seed"); }
@@ -121,6 +125,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public string Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private string _explicitNullValueId = default!;
 #endif
+        /// <summary>Typed inputs the model accepts, following the Models API V2 document. An image input lists the frame roles it may take.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2>? InputModalities { get => _explicitNullValueInputModalities; set { _explicitNullValueInputModalities = value; AdditionalData?.Remove("input_modalities"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("input_modalities"); else _explicitNullProperties?.Remove("input_modalities"); } }
+        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2>? _explicitNullValueInputModalities = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2> InputModalities { get => _explicitNullValueInputModalities; set { _explicitNullValueInputModalities = value; AdditionalData?.Remove("input_modalities"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("input_modalities"); else _explicitNullProperties?.Remove("input_modalities"); } }
+        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2> _explicitNullValueInputModalities = default!;
+#endif
         /// <summary>Display name of the model</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -130,6 +144,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 #else
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
+#endif
+        /// <summary>Typed outputs with the request fields each accepts, following the Models API V2 document. Pricing stays in `pricing_skus`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelOutputModalityV2>? OutputModalities { get => _explicitNullValueOutputModalities; set { _explicitNullValueOutputModalities = value; AdditionalData?.Remove("output_modalities"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("output_modalities"); else _explicitNullProperties?.Remove("output_modalities"); } }
+        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelOutputModalityV2>? _explicitNullValueOutputModalities = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelOutputModalityV2> OutputModalities { get => _explicitNullValueOutputModalities; set { _explicitNullValueOutputModalities = value; AdditionalData?.Remove("output_modalities"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("output_modalities"); else _explicitNullProperties?.Remove("output_modalities"); } }
+        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelOutputModalityV2> _explicitNullValueOutputModalities = default!;
 #endif
         /// <summary>Pricing SKUs with provider prefix stripped, values as strings</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -227,7 +251,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(17)
+            return new Dictionary<string, Action<IParseNode>>(19)
             {
                 { "allowed_passthrough_parameters", n => { AllowedPassthroughParameters = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "canonical_slug", n => { CanonicalSlug = n.GetStringValue(); } },
@@ -237,7 +261,9 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 { "generate_audio", n => { GenerateAudio = n.GetBoolValue(); } },
                 { "hugging_face_id", n => { HuggingFaceId = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "input_modalities", n => { InputModalities = n.GetCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2>(global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "output_modalities", n => { OutputModalities = n.GetCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelOutputModalityV2>(global::Soenneker.OpenRouter.OpenApiClient.Models.ModelOutputModalityV2.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "pricing_skus", n => { PricingSkus = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelPricingSkusProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelPricingSkusProperty.CreateFromDiscriminatorValue); } },
                 { "seed", n => { Seed = n.GetBoolValue(); } },
                 { "supported_aspect_ratios", n => { SupportedAspectRatios = n.GetCollectionOfEnumValues<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelSupportedAspectRatiosItem>()?.AsList(); } },
@@ -263,7 +289,9 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteBoolValue("generate_audio", GenerateAudio);
             writer.WriteStringValue("hugging_face_id", HuggingFaceId);
             writer.WriteStringValue("id", Id);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2>("input_modalities", InputModalities);
             writer.WriteStringValue("name", Name);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelOutputModalityV2>("output_modalities", OutputModalities);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelPricingSkusProperty>("pricing_skus", PricingSkus);
             writer.WriteBoolValue("seed", Seed);
             writer.WriteCollectionOfEnumValues<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelSupportedAspectRatiosItem>("supported_aspect_ratios", SupportedAspectRatios);

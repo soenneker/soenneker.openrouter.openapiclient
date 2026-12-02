@@ -20,6 +20,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("allowed_passthrough_parameters") is null) { _explicitNullValueAllowedPassthroughParameters = default!; _explicitNullProperties?.Remove("allowed_passthrough_parameters"); }
             else if (parseNode.GetChildNode("allowed_passthrough_parameters") is { } nullNodeAllowedPassthroughParameters && nullNodeAllowedPassthroughParameters.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AllowedPassthroughParameters = null;
+            if (parseNode.GetChildNode("input_modalities") is null) { _explicitNullValueInputModalities = default!; _explicitNullProperties?.Remove("input_modalities"); }
+            else if (parseNode.GetChildNode("input_modalities") is { } nullNodeInputModalities && nullNodeInputModalities.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InputModalities = null;
+            if (parseNode.GetChildNode("output_modalities") is null) { _explicitNullValueOutputModalities = default!; _explicitNullProperties?.Remove("output_modalities"); }
+            else if (parseNode.GetChildNode("output_modalities") is { } nullNodeOutputModalities && nullNodeOutputModalities.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OutputModalities = null;
             if (parseNode.GetChildNode("pricing") is null) { _explicitNullValuePricing = default!; _explicitNullProperties?.Remove("pricing"); }
             else if (parseNode.GetChildNode("pricing") is { } nullNodePricing && nullNodePricing.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Pricing = null;
             if (parseNode.GetChildNode("provider_name") is null) { _explicitNullValueProviderName = default!; _explicitNullProperties?.Remove("provider_name"); }
@@ -45,6 +49,26 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 #else
         public List<string> AllowedPassthroughParameters { get => _explicitNullValueAllowedPassthroughParameters; set { _explicitNullValueAllowedPassthroughParameters = value; AdditionalData?.Remove("allowed_passthrough_parameters"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allowed_passthrough_parameters"); else _explicitNullProperties?.Remove("allowed_passthrough_parameters"); } }
         private List<string> _explicitNullValueAllowedPassthroughParameters = default!;
+#endif
+        /// <summary>Typed inputs the model accepts, following the Models API V2 document.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2>? InputModalities { get => _explicitNullValueInputModalities; set { _explicitNullValueInputModalities = value; AdditionalData?.Remove("input_modalities"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("input_modalities"); else _explicitNullProperties?.Remove("input_modalities"); } }
+        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2>? _explicitNullValueInputModalities = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2> InputModalities { get => _explicitNullValueInputModalities; set { _explicitNullValueInputModalities = value; AdditionalData?.Remove("input_modalities"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("input_modalities"); else _explicitNullProperties?.Remove("input_modalities"); } }
+        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2> _explicitNullValueInputModalities = default!;
+#endif
+        /// <summary>Typed outputs with the request fields each accepts, following the Models API V2 document.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelOutputModalityV2>? OutputModalities { get => _explicitNullValueOutputModalities; set { _explicitNullValueOutputModalities = value; AdditionalData?.Remove("output_modalities"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("output_modalities"); else _explicitNullProperties?.Remove("output_modalities"); } }
+        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelOutputModalityV2>? _explicitNullValueOutputModalities = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelOutputModalityV2> OutputModalities { get => _explicitNullValueOutputModalities; set { _explicitNullValueOutputModalities = value; AdditionalData?.Remove("output_modalities"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("output_modalities"); else _explicitNullProperties?.Remove("output_modalities"); } }
+        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelOutputModalityV2> _explicitNullValueOutputModalities = default!;
 #endif
         /// <summary>Billable pricing lines for this endpoint.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -122,9 +146,11 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(7)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "allowed_passthrough_parameters", n => { AllowedPassthroughParameters = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "input_modalities", n => { InputModalities = n.GetCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2>(global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "output_modalities", n => { OutputModalities = n.GetCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelOutputModalityV2>(global::Soenneker.OpenRouter.OpenApiClient.Models.ModelOutputModalityV2.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "pricing", n => { Pricing = n.GetCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.ImagePricingEntry>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImagePricingEntry.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "provider_name", n => { ProviderName = n.GetStringValue(); } },
                 { "provider_slug", n => { ProviderSlug = n.GetStringValue(); } },
@@ -141,6 +167,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("allowed_passthrough_parameters", AllowedPassthroughParameters);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2>("input_modalities", InputModalities);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelOutputModalityV2>("output_modalities", OutputModalities);
             writer.WriteCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.ImagePricingEntry>("pricing", Pricing);
             writer.WriteStringValue("provider_name", ProviderName);
             writer.WriteStringValue("provider_slug", ProviderSlug);
