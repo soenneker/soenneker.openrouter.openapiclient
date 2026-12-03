@@ -61,6 +61,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("black-forest-labs") is { } nullNodeBlackForestLabs && nullNodeBlackForestLabs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BlackForestLabs = null;
             if (parseNode.GetChildNode("byteplus") is null) { _explicitNullValueByteplus = default!; _explicitNullProperties?.Remove("byteplus"); }
             else if (parseNode.GetChildNode("byteplus") is { } nullNodeByteplus && nullNodeByteplus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Byteplus = null;
+            if (parseNode.GetChildNode("celeris") is null) { _explicitNullValueCeleris = default!; _explicitNullProperties?.Remove("celeris"); }
+            else if (parseNode.GetChildNode("celeris") is { } nullNodeCeleris && nullNodeCeleris.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Celeris = null;
             if (parseNode.GetChildNode("centml") is null) { _explicitNullValueCentml = default!; _explicitNullProperties?.Remove("centml"); }
             else if (parseNode.GetChildNode("centml") is { } nullNodeCentml && nullNodeCentml.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Centml = null;
             if (parseNode.GetChildNode("cerebras") is null) { _explicitNullValueCerebras = default!; _explicitNullProperties?.Remove("cerebras"); }
@@ -558,6 +560,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 #else
         public global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsByteplus Byteplus { get => _explicitNullValueByteplus; set { _explicitNullValueByteplus = value; AdditionalData?.Remove("byteplus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("byteplus"); else _explicitNullProperties?.Remove("byteplus"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsByteplus _explicitNullValueByteplus = default!;
+#endif
+        /// <summary>The celeris property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsCeleris? Celeris { get => _explicitNullValueCeleris; set { _explicitNullValueCeleris = value; AdditionalData?.Remove("celeris"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("celeris"); else _explicitNullProperties?.Remove("celeris"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsCeleris? _explicitNullValueCeleris = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsCeleris Celeris { get => _explicitNullValueCeleris; set { _explicitNullValueCeleris = value; AdditionalData?.Remove("celeris"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("celeris"); else _explicitNullProperties?.Remove("celeris"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsCeleris _explicitNullValueCeleris = default!;
 #endif
         /// <summary>The centml property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -1952,7 +1964,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(159)
+            return new Dictionary<string, Action<IParseNode>>(160)
             {
                 { "ai21", n => { Ai21 = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsAi21>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsAi21.CreateFromDiscriminatorValue); } },
                 { "aion-labs", n => { AionLabs = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsAionLabs>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsAionLabs.CreateFromDiscriminatorValue); } },
@@ -1976,6 +1988,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 { "baseten", n => { Baseten = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsBaseten>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsBaseten.CreateFromDiscriminatorValue); } },
                 { "black-forest-labs", n => { BlackForestLabs = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsBlackForestLabs>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsBlackForestLabs.CreateFromDiscriminatorValue); } },
                 { "byteplus", n => { Byteplus = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsByteplus>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsByteplus.CreateFromDiscriminatorValue); } },
+                { "celeris", n => { Celeris = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsCeleris>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsCeleris.CreateFromDiscriminatorValue); } },
                 { "centml", n => { Centml = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsCentml>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsCentml.CreateFromDiscriminatorValue); } },
                 { "cerebras", n => { Cerebras = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsCerebras>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsCerebras.CreateFromDiscriminatorValue); } },
                 { "chutes", n => { Chutes = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsChutes>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsChutes.CreateFromDiscriminatorValue); } },
@@ -2144,6 +2157,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsBaseten>("baseten", Baseten);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsBlackForestLabs>("black-forest-labs", BlackForestLabs);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsByteplus>("byteplus", Byteplus);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsCeleris>("celeris", Celeris);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsCentml>("centml", Centml);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsCerebras>("cerebras", Cerebras);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsChutes>("chutes", Chutes);

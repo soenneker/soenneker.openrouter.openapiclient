@@ -62,6 +62,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("black-forest-labs") is { } nullNodeBlackForestLabs && nullNodeBlackForestLabs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BlackForestLabs = null;
             if (parseNode.GetChildNode("byteplus") is null) { _explicitNullValueByteplus = default!; _explicitNullProperties?.Remove("byteplus"); }
             else if (parseNode.GetChildNode("byteplus") is { } nullNodeByteplus && nullNodeByteplus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Byteplus = null;
+            if (parseNode.GetChildNode("celeris") is null) { _explicitNullValueCeleris = default!; _explicitNullProperties?.Remove("celeris"); }
+            else if (parseNode.GetChildNode("celeris") is { } nullNodeCeleris && nullNodeCeleris.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Celeris = null;
             if (parseNode.GetChildNode("centml") is null) { _explicitNullValueCentml = default!; _explicitNullProperties?.Remove("centml"); }
             else if (parseNode.GetChildNode("centml") is { } nullNodeCentml && nullNodeCentml.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Centml = null;
             if (parseNode.GetChildNode("cerebras") is null) { _explicitNullValueCerebras = default!; _explicitNullProperties?.Remove("cerebras"); }
@@ -559,6 +561,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 #else
         public global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsByteplusProperty Byteplus { get => _explicitNullValueByteplus; set { _explicitNullValueByteplus = value; AdditionalData?.Remove("byteplus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("byteplus"); else _explicitNullProperties?.Remove("byteplus"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsByteplusProperty _explicitNullValueByteplus = default!;
+#endif
+        /// <summary>The celeris property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsCelerisProperty? Celeris { get => _explicitNullValueCeleris; set { _explicitNullValueCeleris = value; AdditionalData?.Remove("celeris"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("celeris"); else _explicitNullProperties?.Remove("celeris"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsCelerisProperty? _explicitNullValueCeleris = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsCelerisProperty Celeris { get => _explicitNullValueCeleris; set { _explicitNullValueCeleris = value; AdditionalData?.Remove("celeris"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("celeris"); else _explicitNullProperties?.Remove("celeris"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsCelerisProperty _explicitNullValueCeleris = default!;
 #endif
         /// <summary>The centml property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -1953,7 +1965,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(159)
+            return new Dictionary<string, Action<IParseNode>>(160)
             {
                 { "ai21", n => { Ai21 = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAi21Property>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAi21Property.CreateFromDiscriminatorValue); } },
                 { "aion-labs", n => { AionLabs = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAionLabsProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAionLabsProperty.CreateFromDiscriminatorValue); } },
@@ -1977,6 +1989,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 { "baseten", n => { Baseten = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsBasetenProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsBasetenProperty.CreateFromDiscriminatorValue); } },
                 { "black-forest-labs", n => { BlackForestLabs = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsBlackForestLabsProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsBlackForestLabsProperty.CreateFromDiscriminatorValue); } },
                 { "byteplus", n => { Byteplus = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsByteplusProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsByteplusProperty.CreateFromDiscriminatorValue); } },
+                { "celeris", n => { Celeris = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsCelerisProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsCelerisProperty.CreateFromDiscriminatorValue); } },
                 { "centml", n => { Centml = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsCentmlProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsCentmlProperty.CreateFromDiscriminatorValue); } },
                 { "cerebras", n => { Cerebras = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsCerebrasProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsCerebrasProperty.CreateFromDiscriminatorValue); } },
                 { "chutes", n => { Chutes = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsChutesProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsChutesProperty.CreateFromDiscriminatorValue); } },
@@ -2145,6 +2158,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsBasetenProperty>("baseten", Baseten);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsBlackForestLabsProperty>("black-forest-labs", BlackForestLabs);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsByteplusProperty>("byteplus", Byteplus);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsCelerisProperty>("celeris", Celeris);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsCentmlProperty>("centml", Centml);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsCerebrasProperty>("cerebras", Cerebras);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsChutesProperty>("chutes", Chutes);

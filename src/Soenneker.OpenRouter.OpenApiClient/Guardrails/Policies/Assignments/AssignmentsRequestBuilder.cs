@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.OpenRouter.OpenApiClient.Guardrails.Policies.Assignments.ApiKeys;
 using Soenneker.OpenRouter.OpenApiClient.Guardrails.Policies.Assignments.Members;
+using Soenneker.OpenRouter.OpenApiClient.Guardrails.Policies.Assignments.ScimGroups;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -25,6 +26,11 @@ namespace Soenneker.OpenRouter.OpenApiClient.Guardrails.Policies.Assignments
         public global::Soenneker.OpenRouter.OpenApiClient.Guardrails.Policies.Assignments.Members.MembersRequestBuilder Members
         {
             get => new global::Soenneker.OpenRouter.OpenApiClient.Guardrails.Policies.Assignments.Members.MembersRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The scimGroups property</summary>
+        public global::Soenneker.OpenRouter.OpenApiClient.Guardrails.Policies.Assignments.ScimGroups.ScimGroupsRequestBuilder ScimGroups
+        {
+            get => new global::Soenneker.OpenRouter.OpenApiClient.Guardrails.Policies.Assignments.ScimGroups.ScimGroupsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.OpenRouter.OpenApiClient.Guardrails.Policies.Assignments.AssignmentsRequestBuilder"/> and sets the default values.

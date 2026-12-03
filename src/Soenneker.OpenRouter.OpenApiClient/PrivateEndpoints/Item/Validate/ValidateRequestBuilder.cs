@@ -34,7 +34,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.PrivateEndpoints.Item.Validate
         {
         }
         /// <summary>
-        /// Send a live test request to the draft endpoint using the given workspace&apos;s BYOK credential for its provider. A passing validation is required before activation. Failed checks return 200 with `passed: false`. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+        /// Send a live test request to the draft endpoint using the given workspace&apos;s BYOK credential for its provider. A passing validation is required before activation. Failed checks return 200 with `passed: false`. Custom management keys require both `private_endpoints:write` and `byok:write`. [Management key](/docs/guides/overview/auth/management-api-keys) required.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenRouter.OpenApiClient.Models.PrivateEndpointValidationResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -77,7 +77,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.PrivateEndpoints.Item.Validate
             return await RequestAdapter.SendAsync<global::Soenneker.OpenRouter.OpenApiClient.Models.PrivateEndpointValidationResponse>(requestInfo, global::Soenneker.OpenRouter.OpenApiClient.Models.PrivateEndpointValidationResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Send a live test request to the draft endpoint using the given workspace&apos;s BYOK credential for its provider. A passing validation is required before activation. Failed checks return 200 with `passed: false`. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+        /// Send a live test request to the draft endpoint using the given workspace&apos;s BYOK credential for its provider. A passing validation is required before activation. Failed checks return 200 with `passed: false`. Custom management keys require both `private_endpoints:write` and `byok:write`. [Management key](/docs/guides/overview/auth/management-api-keys) required.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

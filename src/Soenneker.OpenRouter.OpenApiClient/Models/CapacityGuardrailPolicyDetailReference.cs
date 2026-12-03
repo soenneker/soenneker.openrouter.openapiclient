@@ -8,23 +8,23 @@ using System;
 namespace Soenneker.OpenRouter.OpenApiClient.Models
 {
     /// <summary>
-    /// Composed type wrapper for classes <see cref="global::Soenneker.OpenRouter.OpenApiClient.Models.ReasoningFormatMember1"/>, <see cref="string"/>
+    /// Composed type wrapper for classes <see cref="global::Soenneker.OpenRouter.OpenApiClient.Models.CapacityGuardrailPolicyDetailReferenceMember1"/>, <see cref="string"/>
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class ReasoningFormat : IComposedTypeWrapper, IParsable
+    public partial class CapacityGuardrailPolicyDetailReference : IComposedTypeWrapper, IParsable
     , global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder {
         // Preserve ambiguous union payloads without inventing a discriminator.
         /// <summary>The complete payload when no unique typed union branch can be selected.</summary>
         public global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode UnrecognizedValue { get; set; } = null!;
         public global::System.Collections.Generic.IDictionary<string, object> AdditionalData { get; set; } = new global::System.Collections.Generic.Dictionary<string, object>();
 
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.OpenRouter.OpenApiClient.Models.ReasoningFormatMember1"/></summary>
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.OpenRouter.OpenApiClient.Models.CapacityGuardrailPolicyDetailReferenceMember1"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.OpenRouter.OpenApiClient.Models.ReasoningFormatMember1? ReasoningFormatMember1 { get; set; }
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.CapacityGuardrailPolicyDetailReferenceMember1? CapacityGuardrailPolicyDetailReferenceMember1 { get; set; }
 #nullable restore
 #else
-        public global::Soenneker.OpenRouter.OpenApiClient.Models.ReasoningFormatMember1 ReasoningFormatMember1 { get; set; }
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.CapacityGuardrailPolicyDetailReferenceMember1 CapacityGuardrailPolicyDetailReferenceMember1 { get; set; }
 #endif
         /// <summary>Composed type representation for type <see cref="string"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -37,12 +37,12 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.OpenRouter.OpenApiClient.Models.ReasoningFormat"/></returns>
+        /// <returns>A <see cref="global::Soenneker.OpenRouter.OpenApiClient.Models.CapacityGuardrailPolicyDetailReference"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.OpenRouter.OpenApiClient.Models.ReasoningFormat CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.OpenRouter.OpenApiClient.Models.CapacityGuardrailPolicyDetailReference CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            var result = new global::Soenneker.OpenRouter.OpenApiClient.Models.ReasoningFormat();
+            var result = new global::Soenneker.OpenRouter.OpenApiClient.Models.CapacityGuardrailPolicyDetailReference();
             if(parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is global::Microsoft.Kiota.Abstractions.Serialization.UntypedString && parseNode.GetStringValue() is string stringValue)
             {
                 result.String = stringValue;
@@ -55,9 +55,9 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             bool? matchesUnionBranch0 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? (bool?)null : (bool?)false;
             int matchingUnionBranches = 0;
             if (matchesUnionBranch0 != false) matchingUnionBranches++;
-            bool noSelectedUnionBranch = result.ReasoningFormatMember1 == null && result.String == null;
-            if (noSelectedUnionBranch && matchesUnionBranch0 == true && matchingUnionBranches == 1) result.ReasoningFormatMember1 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.OpenRouter.OpenApiClient.Models.ReasoningFormatMember1(), parseNode);
-            if (result.ReasoningFormatMember1 == null && result.String == null) result.UnrecognizedValue = unionPayload;
+            bool noSelectedUnionBranch = result.CapacityGuardrailPolicyDetailReferenceMember1 == null && result.String == null;
+            if (noSelectedUnionBranch && matchesUnionBranch0 == true && matchingUnionBranches == 1) result.CapacityGuardrailPolicyDetailReferenceMember1 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.OpenRouter.OpenApiClient.Models.CapacityGuardrailPolicyDetailReferenceMember1(), parseNode);
+            if (result.CapacityGuardrailPolicyDetailReferenceMember1 == null && result.String == null) result.UnrecognizedValue = unionPayload;
 return result;
         }
         /// <summary>
@@ -68,9 +68,9 @@ return result;
         {
             if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawFields) { var fields = new global::System.Collections.Generic.Dictionary<string, global::System.Action<IParseNode>>(); foreach (var entry in rawFields.GetValue()) fields[entry.Key] = _ => { }; return fields; }
 
-            if(ReasoningFormatMember1 != null)
+            if(CapacityGuardrailPolicyDetailReferenceMember1 != null)
             {
-                return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ReasoningFormatMember1);
+                return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(CapacityGuardrailPolicyDetailReferenceMember1);
             }
             return new Dictionary<string, Action<IParseNode>>();
         }
@@ -81,11 +81,11 @@ return result;
         public virtual void Serialize(ISerializationWriter writer)
         {
             if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
-            if (ReasoningFormatMember1 == null && String == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
+            if (CapacityGuardrailPolicyDetailReferenceMember1 == null && String == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
             int selectedUnionBranches = 0;
-            if (ReasoningFormatMember1 != null) selectedUnionBranches++;
+            if (CapacityGuardrailPolicyDetailReferenceMember1 != null) selectedUnionBranches++;
             if (String != null) selectedUnionBranches++;
-            if (ReasoningFormatMember1 != null && selectedUnionBranches == 1) { if (ReasoningFormatMember1 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, ReasoningFormatMember1); return; }
+            if (CapacityGuardrailPolicyDetailReferenceMember1 != null && selectedUnionBranches == 1) { if (CapacityGuardrailPolicyDetailReferenceMember1 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, CapacityGuardrailPolicyDetailReferenceMember1); return; }
 
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             if(String != null)
@@ -93,8 +93,8 @@ return result;
                 writer.WriteStringValue(null, String);
             }
             else {
-                if (ReasoningFormatMember1 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ReasoningFormatMember1>(null, ReasoningFormatMember1);
+                if (CapacityGuardrailPolicyDetailReferenceMember1 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.CapacityGuardrailPolicyDetailReferenceMember1>(null, CapacityGuardrailPolicyDetailReferenceMember1);
             }
         }
     }

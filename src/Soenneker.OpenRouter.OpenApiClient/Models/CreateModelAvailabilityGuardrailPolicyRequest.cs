@@ -25,6 +25,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("is_workspace_default") is { } nullNodeIsWorkspaceDefault && nullNodeIsWorkspaceDefault.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsWorkspaceDefault = null;
             if (parseNode.GetChildNode("member_ids") is null) { _explicitNullValueMemberIds = default!; _explicitNullProperties?.Remove("member_ids"); }
             else if (parseNode.GetChildNode("member_ids") is { } nullNodeMemberIds && nullNodeMemberIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MemberIds = null;
+            if (parseNode.GetChildNode("move_existing_assignments") is null) { _explicitNullValueMoveExistingAssignments = default!; _explicitNullProperties?.Remove("move_existing_assignments"); }
+            else if (parseNode.GetChildNode("move_existing_assignments") is { } nullNodeMoveExistingAssignments && nullNodeMoveExistingAssignments.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MoveExistingAssignments = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("opted_out_api_key_hashes") is null) { _explicitNullValueOptedOutApiKeyHashes = default!; _explicitNullProperties?.Remove("opted_out_api_key_hashes"); }
@@ -72,6 +74,9 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public List<string> MemberIds { get => _explicitNullValueMemberIds; set { _explicitNullValueMemberIds = value; AdditionalData?.Remove("member_ids"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("member_ids"); else _explicitNullProperties?.Remove("member_ids"); } }
         private List<string> _explicitNullValueMemberIds = default!;
 #endif
+        /// <summary>When creating a new workspace default, also move the replaced default policy&apos;s explicit member and API key assignments onto this policy. Defaults to `false`.</summary>
+        public bool? MoveExistingAssignments { get => _explicitNullValueMoveExistingAssignments; set { _explicitNullValueMoveExistingAssignments = value; AdditionalData?.Remove("move_existing_assignments"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("move_existing_assignments"); else _explicitNullProperties?.Remove("move_existing_assignments"); } }
+        private bool? _explicitNullValueMoveExistingAssignments = default!;
         /// <summary>Policy name</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -131,12 +136,13 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "api_key_hashes", n => { ApiKeyHashes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "config", n => { Config = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.GuardrailModelAvailabilityPolicyAuthoringConfig>(global::Soenneker.OpenRouter.OpenApiClient.Models.GuardrailModelAvailabilityPolicyAuthoringConfig.CreateFromDiscriminatorValue); } },
                 { "is_workspace_default", n => { IsWorkspaceDefault = n.GetBoolValue(); } },
                 { "member_ids", n => { MemberIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "move_existing_assignments", n => { MoveExistingAssignments = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "opted_out_api_key_hashes", n => { OptedOutApiKeyHashes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "opted_out_member_ids", n => { OptedOutMemberIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -155,6 +161,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.GuardrailModelAvailabilityPolicyAuthoringConfig>("config", Config);
             writer.WriteBoolValue("is_workspace_default", IsWorkspaceDefault);
             writer.WriteCollectionOfPrimitiveValues<string>("member_ids", MemberIds);
+            writer.WriteBoolValue("move_existing_assignments", MoveExistingAssignments);
             writer.WriteStringValue("name", Name);
             writer.WriteCollectionOfPrimitiveValues<string>("opted_out_api_key_hashes", OptedOutApiKeyHashes);
             writer.WriteCollectionOfPrimitiveValues<string>("opted_out_member_ids", OptedOutMemberIds);

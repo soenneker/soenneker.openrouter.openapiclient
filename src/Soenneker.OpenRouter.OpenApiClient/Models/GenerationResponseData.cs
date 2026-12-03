@@ -22,6 +22,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("api_type") is { } nullNodeApiType && nullNodeApiType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ApiType = null;
             if (parseNode.GetChildNode("app_id") is null) { _explicitNullValueAppId = default!; _explicitNullProperties?.Remove("app_id"); }
             else if (parseNode.GetChildNode("app_id") is { } nullNodeAppId && nullNodeAppId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AppId = null;
+            if (parseNode.GetChildNode("billed_duration_ms") is null) { _explicitNullValueBilledDurationMs = default!; _explicitNullProperties?.Remove("billed_duration_ms"); }
+            else if (parseNode.GetChildNode("billed_duration_ms") is { } nullNodeBilledDurationMs && nullNodeBilledDurationMs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BilledDurationMs = null;
             if (parseNode.GetChildNode("cache_discount") is null) { _explicitNullValueCacheDiscount = default!; _explicitNullProperties?.Remove("cache_discount"); }
             else if (parseNode.GetChildNode("cache_discount") is { } nullNodeCacheDiscount && nullNodeCacheDiscount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CacheDiscount = null;
             if (parseNode.GetChildNode("cancelled") is null) { _explicitNullValueCancelled = default!; _explicitNullProperties?.Remove("cancelled"); }
@@ -125,6 +127,9 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <summary>ID of the app that made the request</summary>
         public int? AppId { get => _explicitNullValueAppId; set { _explicitNullValueAppId = value; AdditionalData?.Remove("app_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("app_id"); else _explicitNullProperties?.Remove("app_id"); } }
         private int? _explicitNullValueAppId = default!;
+        /// <summary>Billed duration in milliseconds for duration-metered generations, or null if not applicable</summary>
+        public int? BilledDurationMs { get => _explicitNullValueBilledDurationMs; set { _explicitNullValueBilledDurationMs = value; AdditionalData?.Remove("billed_duration_ms"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("billed_duration_ms"); else _explicitNullProperties?.Remove("billed_duration_ms"); } }
+        private int? _explicitNullValueBilledDurationMs = default!;
         /// <summary>Discount applied due to caching</summary>
         public double? CacheDiscount { get => _explicitNullValueCacheDiscount; set { _explicitNullValueCacheDiscount = value; AdditionalData?.Remove("cache_discount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cache_discount"); else _explicitNullProperties?.Remove("cache_discount"); } }
         private double? _explicitNullValueCacheDiscount = default!;
@@ -417,10 +422,11 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(45)
+            return new Dictionary<string, Action<IParseNode>>(46)
             {
                 { "api_type", n => { ApiType = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.GenerationResponseDataApiType>(global::Soenneker.OpenRouter.OpenApiClient.Models.GenerationResponseDataApiType.CreateFromDiscriminatorValue); } },
                 { "app_id", n => { AppId = n.GetIntValue(); } },
+                { "billed_duration_ms", n => { BilledDurationMs = n.GetIntValue(); } },
                 { "cache_discount", n => { CacheDiscount = n.GetDoubleValue(); } },
                 { "cancelled", n => { Cancelled = n.GetBoolValue(); } },
                 { "created_at", n => { CreatedAt = n.GetStringValue(); } },
@@ -475,6 +481,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.GenerationResponseDataApiType>("api_type", ApiType);
             writer.WriteIntValue("app_id", AppId);
+            writer.WriteIntValue("billed_duration_ms", BilledDurationMs);
             writer.WriteDoubleValue("cache_discount", CacheDiscount);
             writer.WriteBoolValue("cancelled", Cancelled);
             writer.WriteStringValue("created_at", CreatedAt);

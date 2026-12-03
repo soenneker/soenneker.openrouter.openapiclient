@@ -159,7 +159,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Guardrails.Policies.Assignments.Api
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithHashItemRequestBuilderGetQueryParameters 
         {
-            /// <summary>Policy type the assignment is read or changed for</summary>
+            /// <summary>Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.</summary>
             [QueryParameter("policy_type")]
             public global::Soenneker.OpenRouter.OpenApiClient.Models.GetApiKeyPolicyAssignmentPolicyTypeParameter? PolicyType { get; set; }
             /// <summary>Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.</summary>

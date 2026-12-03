@@ -16,5 +16,17 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         #pragma warning disable CS1591
         AudioMpeg,
         #pragma warning restore CS1591
+        [EnumMember(Value = "audio/pcm")]
+        #pragma warning disable CS1591
+        AudioPcm,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "audio/pcmu")]
+        #pragma warning disable CS1591
+        AudioPcmu,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "audio/pcma")]
+        #pragma warning disable CS1591
+        AudioPcma,
+        #pragma warning restore CS1591
     }
 }

@@ -87,6 +87,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         #pragma warning disable CS1591
         Byteplus,
         #pragma warning restore CS1591
+        [EnumMember(Value = "celeris")]
+        #pragma warning disable CS1591
+        Celeris,
+        #pragma warning restore CS1591
         [EnumMember(Value = "cerebras")]
         #pragma warning disable CS1591
         Cerebras,

@@ -27,6 +27,14 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         #pragma warning disable CS1591
         Value2K,
         #pragma warning restore CS1591
+        [EnumMember(Value = "2.5K")]
+        #pragma warning disable CS1591
+        Value25K,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "3.5K")]
+        #pragma warning disable CS1591
+        Value35K,
+        #pragma warning restore CS1591
         [EnumMember(Value = "4K")]
         #pragma warning disable CS1591
         Value4K,

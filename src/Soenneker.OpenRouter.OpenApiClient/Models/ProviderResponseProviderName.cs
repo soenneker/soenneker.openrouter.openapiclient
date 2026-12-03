@@ -195,6 +195,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         #pragma warning disable CS1591
         BlackForestLabs,
         #pragma warning restore CS1591
+        [EnumMember(Value = "Celeris")]
+        #pragma warning disable CS1591
+        Celeris,
+        #pragma warning restore CS1591
         [EnumMember(Value = "Cerebras")]
         #pragma warning disable CS1591
         Cerebras,

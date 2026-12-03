@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions;
 using Soenneker.OpenRouter.OpenApiClient.Guardrails.Policies.Account;
 using Soenneker.OpenRouter.OpenApiClient.Guardrails.Policies.Assignments;
 using Soenneker.OpenRouter.OpenApiClient.Guardrails.Policies.Budget;
+using Soenneker.OpenRouter.OpenApiClient.Guardrails.Policies.Capacity;
 using Soenneker.OpenRouter.OpenApiClient.Guardrails.Policies.ModelAvailability;
 using Soenneker.OpenRouter.OpenApiClient.Guardrails.Policies.Moderation;
 using System.Collections.Generic;
@@ -33,6 +34,11 @@ namespace Soenneker.OpenRouter.OpenApiClient.Guardrails.Policies
         public global::Soenneker.OpenRouter.OpenApiClient.Guardrails.Policies.Budget.BudgetRequestBuilder Budget
         {
             get => new global::Soenneker.OpenRouter.OpenApiClient.Guardrails.Policies.Budget.BudgetRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The capacity property</summary>
+        public global::Soenneker.OpenRouter.OpenApiClient.Guardrails.Policies.Capacity.CapacityRequestBuilder Capacity
+        {
+            get => new global::Soenneker.OpenRouter.OpenApiClient.Guardrails.Policies.Capacity.CapacityRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The modelAvailability property</summary>
         public global::Soenneker.OpenRouter.OpenApiClient.Guardrails.Policies.ModelAvailability.ModelAvailabilityRequestBuilder ModelAvailability

@@ -47,7 +47,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <summary>Policy ID</summary>
         public Guid? PolicyId { get => _explicitNullValuePolicyId; set { _explicitNullValuePolicyId = value; AdditionalData?.Remove("policy_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policy_id"); else _explicitNullProperties?.Remove("policy_id"); } }
         private Guid? _explicitNullValuePolicyId = default!;
-        /// <summary>Policy type the assignment is read or changed for</summary>
+        /// <summary>Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.</summary>
         public global::Soenneker.OpenRouter.OpenApiClient.Models.ChangeGuardrailPolicyAssignmentRequestPolicyType? PolicyType { get => _explicitNullValuePolicyType; set { _explicitNullValuePolicyType = value; AdditionalData?.Remove("policy_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policy_type"); else _explicitNullProperties?.Remove("policy_type"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.ChangeGuardrailPolicyAssignmentRequestPolicyType? _explicitNullValuePolicyType = default!;
         /// <summary>Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.</summary>
