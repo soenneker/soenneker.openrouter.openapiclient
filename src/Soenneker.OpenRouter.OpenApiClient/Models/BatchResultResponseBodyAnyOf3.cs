@@ -21,14 +21,22 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("container") is { } nullNodeContainer && nullNodeContainer.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Container = null;
             if (parseNode.GetChildNode("content") is null) { _explicitNullValueContent = default!; _explicitNullProperties?.Remove("content"); }
             else if (parseNode.GetChildNode("content") is { } nullNodeContent && nullNodeContent.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Content = null;
+            if (parseNode.GetChildNode("context_management") is null) { _explicitNullValueContextManagement = default!; _explicitNullProperties?.Remove("context_management"); }
+            else if (parseNode.GetChildNode("context_management") is { } nullNodeContextManagement && nullNodeContextManagement.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ContextManagement = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("input_transformations") is null) { _explicitNullValueInputTransformations = default!; _explicitNullProperties?.Remove("input_transformations"); }
             else if (parseNode.GetChildNode("input_transformations") is { } nullNodeInputTransformations && nullNodeInputTransformations.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InputTransformations = null;
             if (parseNode.GetChildNode("model") is null) { _explicitNullValueModel = default!; _explicitNullProperties?.Remove("model"); }
             else if (parseNode.GetChildNode("model") is { } nullNodeModel && nullNodeModel.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Model = null;
+            if (parseNode.GetChildNode("openrouter_metadata") is null) { _explicitNullValueOpenrouterMetadata = default!; _explicitNullProperties?.Remove("openrouter_metadata"); }
+            else if (parseNode.GetChildNode("openrouter_metadata") is { } nullNodeOpenrouterMetadata && nullNodeOpenrouterMetadata.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OpenrouterMetadata = null;
+            if (parseNode.GetChildNode("provider") is null) { _explicitNullValueProvider = default!; _explicitNullProperties?.Remove("provider"); }
+            else if (parseNode.GetChildNode("provider") is { } nullNodeProvider && nullNodeProvider.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Provider = null;
             if (parseNode.GetChildNode("role") is null) { _explicitNullValueRole = default!; _explicitNullProperties?.Remove("role"); }
             else if (parseNode.GetChildNode("role") is { } nullNodeRole && nullNodeRole.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Role = null;
+            if (parseNode.GetChildNode("safeguard_results") is null) { _explicitNullValueSafeguardResults = default!; _explicitNullProperties?.Remove("safeguard_results"); }
+            else if (parseNode.GetChildNode("safeguard_results") is { } nullNodeSafeguardResults && nullNodeSafeguardResults.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SafeguardResults = null;
             if (parseNode.GetChildNode("stop_details") is null) { _explicitNullValueStopDetails = default!; _explicitNullProperties?.Remove("stop_details"); }
             else if (parseNode.GetChildNode("stop_details") is { } nullNodeStopDetails && nullNodeStopDetails.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StopDetails = null;
             if (parseNode.GetChildNode("stop_reason") is null) { _explicitNullValueStopReason = default!; _explicitNullProperties?.Remove("stop_reason"); }
@@ -63,6 +71,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public List<global::Soenneker.OpenRouter.OpenApiClient.Models.OrAnthropicContentBlock> Content { get => _explicitNullValueContent; set { _explicitNullValueContent = value; AdditionalData?.Remove("content"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("content"); else _explicitNullProperties?.Remove("content"); } }
         private List<global::Soenneker.OpenRouter.OpenApiClient.Models.OrAnthropicContentBlock> _explicitNullValueContent = default!;
 #endif
+        /// <summary>The context_management property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf3ContextManagement? ContextManagement { get => _explicitNullValueContextManagement; set { _explicitNullValueContextManagement = value; AdditionalData?.Remove("context_management"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("context_management"); else _explicitNullProperties?.Remove("context_management"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf3ContextManagement? _explicitNullValueContextManagement = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf3ContextManagement ContextManagement { get => _explicitNullValueContextManagement; set { _explicitNullValueContextManagement = value; AdditionalData?.Remove("context_management"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("context_management"); else _explicitNullProperties?.Remove("context_management"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf3ContextManagement _explicitNullValueContextManagement = default!;
+#endif
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -93,9 +111,39 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public string Model { get => _explicitNullValueModel; set { _explicitNullValueModel = value; AdditionalData?.Remove("model"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("model"); else _explicitNullProperties?.Remove("model"); } }
         private string _explicitNullValueModel = default!;
 #endif
+        /// <summary>The openrouter_metadata property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.OpenRouterMetadata? OpenrouterMetadata { get => _explicitNullValueOpenrouterMetadata; set { _explicitNullValueOpenrouterMetadata = value; AdditionalData?.Remove("openrouter_metadata"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("openrouter_metadata"); else _explicitNullProperties?.Remove("openrouter_metadata"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.OpenRouterMetadata? _explicitNullValueOpenrouterMetadata = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.OpenRouterMetadata OpenrouterMetadata { get => _explicitNullValueOpenrouterMetadata; set { _explicitNullValueOpenrouterMetadata = value; AdditionalData?.Remove("openrouter_metadata"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("openrouter_metadata"); else _explicitNullProperties?.Remove("openrouter_metadata"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.OpenRouterMetadata _explicitNullValueOpenrouterMetadata = default!;
+#endif
+        /// <summary>The provider property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Provider { get => _explicitNullValueProvider; set { _explicitNullValueProvider = value; AdditionalData?.Remove("provider"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("provider"); else _explicitNullProperties?.Remove("provider"); } }
+        private string? _explicitNullValueProvider = default!;
+#nullable restore
+#else
+        public string Provider { get => _explicitNullValueProvider; set { _explicitNullValueProvider = value; AdditionalData?.Remove("provider"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("provider"); else _explicitNullProperties?.Remove("provider"); } }
+        private string _explicitNullValueProvider = default!;
+#endif
         /// <summary>The role property</summary>
         public global::Soenneker.OpenRouter.OpenApiClient.Models.AssistantRole? Role { get => _explicitNullValueRole; set { _explicitNullValueRole = value; AdditionalData?.Remove("role"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("role"); else _explicitNullProperties?.Remove("role"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.AssistantRole? _explicitNullValueRole = default!;
+        /// <summary>The safeguard_results property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicSafeguardResult>? SafeguardResults { get => _explicitNullValueSafeguardResults; set { _explicitNullValueSafeguardResults = value; AdditionalData?.Remove("safeguard_results"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("safeguard_results"); else _explicitNullProperties?.Remove("safeguard_results"); } }
+        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicSafeguardResult>? _explicitNullValueSafeguardResults = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicSafeguardResult> SafeguardResults { get => _explicitNullValueSafeguardResults; set { _explicitNullValueSafeguardResults = value; AdditionalData?.Remove("safeguard_results"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("safeguard_results"); else _explicitNullProperties?.Remove("safeguard_results"); } }
+        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicSafeguardResult> _explicitNullValueSafeguardResults = default!;
+#endif
         /// <summary>Structured information about a refusal</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -162,14 +210,18 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(15)
             {
                 { "container", n => { Container = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicContainer>(global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicContainer.CreateFromDiscriminatorValue); } },
                 { "content", n => { Content = n.GetCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.OrAnthropicContentBlock>(global::Soenneker.OpenRouter.OpenApiClient.Models.OrAnthropicContentBlock.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "context_management", n => { ContextManagement = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf3ContextManagement>(global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf3ContextManagement.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "input_transformations", n => { InputTransformations = n.GetCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicInputTransformation>(global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicInputTransformation.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "model", n => { Model = n.GetStringValue(); } },
+                { "openrouter_metadata", n => { OpenrouterMetadata = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.OpenRouterMetadata>(global::Soenneker.OpenRouter.OpenApiClient.Models.OpenRouterMetadata.CreateFromDiscriminatorValue); } },
+                { "provider", n => { Provider = n.GetStringValue(); } },
                 { "role", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenRouter.OpenApiClient.Models.AssistantRole>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRole = default; _explicitNullProperties?.Remove("role"); AdditionalData["role"] = unknown; } else { Role = parsed; AdditionalData.Remove("role"); } } },
+                { "safeguard_results", n => { SafeguardResults = n.GetCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicSafeguardResult>(global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicSafeguardResult.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "stop_details", n => { StopDetails = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicRefusalStopDetails>(global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicRefusalStopDetails.CreateFromDiscriminatorValue); } },
                 { "stop_reason", n => { StopReason = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.OrAnthropicStopReason>(global::Soenneker.OpenRouter.OpenApiClient.Models.OrAnthropicStopReason.CreateFromDiscriminatorValue); } },
                 { "stop_sequence", n => { StopSequence = n.GetStringValue(); } },
@@ -186,10 +238,14 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicContainer>("container", Container);
             writer.WriteCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.OrAnthropicContentBlock>("content", Content);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf3ContextManagement>("context_management", ContextManagement);
             writer.WriteStringValue("id", Id);
             writer.WriteCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicInputTransformation>("input_transformations", InputTransformations);
             writer.WriteStringValue("model", Model);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.OpenRouterMetadata>("openrouter_metadata", OpenrouterMetadata);
+            writer.WriteStringValue("provider", Provider);
             writer.WriteEnumValue<global::Soenneker.OpenRouter.OpenApiClient.Models.AssistantRole>("role", Role);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicSafeguardResult>("safeguard_results", SafeguardResults);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicRefusalStopDetails>("stop_details", StopDetails);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.OrAnthropicStopReason>("stop_reason", StopReason);
             writer.WriteStringValue("stop_sequence", StopSequence);

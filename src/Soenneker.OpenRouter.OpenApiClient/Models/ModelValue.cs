@@ -42,6 +42,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("hugging_face_id") is { } nullNodeHuggingFaceId && nullNodeHuggingFaceId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HuggingFaceId = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
+            if (parseNode.GetChildNode("is_open_weight") is null) { _explicitNullValueIsOpenWeight = default!; _explicitNullProperties?.Remove("is_open_weight"); }
+            else if (parseNode.GetChildNode("is_open_weight") is { } nullNodeIsOpenWeight && nullNodeIsOpenWeight.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsOpenWeight = null;
             if (parseNode.GetChildNode("knowledge_cutoff") is null) { _explicitNullValueKnowledgeCutoff = default!; _explicitNullProperties?.Remove("knowledge_cutoff"); }
             else if (parseNode.GetChildNode("knowledge_cutoff") is { } nullNodeKnowledgeCutoff && nullNodeKnowledgeCutoff.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) KnowledgeCutoff = null;
             if (parseNode.GetChildNode("links") is null) { _explicitNullValueLinks = default!; _explicitNullProperties?.Remove("links"); }
@@ -170,6 +172,9 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public string Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private string _explicitNullValueId = default!;
 #endif
+        /// <summary>Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.</summary>
+        public bool? IsOpenWeight { get => _explicitNullValueIsOpenWeight; set { _explicitNullValueIsOpenWeight = value; AdditionalData?.Remove("is_open_weight"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_open_weight"); else _explicitNullProperties?.Remove("is_open_weight"); } }
+        private bool? _explicitNullValueIsOpenWeight = default!;
         /// <summary>The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -283,7 +288,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(21)
+            return new Dictionary<string, Action<IParseNode>>(22)
             {
                 { "alias_target", n => { AliasTarget = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelAliasTarget>(global::Soenneker.OpenRouter.OpenApiClient.Models.ModelAliasTarget.CreateFromDiscriminatorValue); } },
                 { "architecture", n => { Architecture = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelArchitecture>(global::Soenneker.OpenRouter.OpenApiClient.Models.ModelArchitecture.CreateFromDiscriminatorValue); } },
@@ -297,6 +302,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 { "expiration_date", n => { ExpirationDate = n.GetStringValue(); } },
                 { "hugging_face_id", n => { HuggingFaceId = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "is_open_weight", n => { IsOpenWeight = n.GetBoolValue(); } },
                 { "knowledge_cutoff", n => { KnowledgeCutoff = n.GetStringValue(); } },
                 { "links", n => { Links = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelLinks>(global::Soenneker.OpenRouter.OpenApiClient.Models.ModelLinks.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -327,6 +333,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteStringValue("expiration_date", ExpirationDate);
             writer.WriteStringValue("hugging_face_id", HuggingFaceId);
             writer.WriteStringValue("id", Id);
+            writer.WriteBoolValue("is_open_weight", IsOpenWeight);
             writer.WriteStringValue("knowledge_cutoff", KnowledgeCutoff);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelLinks>("links", Links);
             writer.WriteStringValue("name", Name);

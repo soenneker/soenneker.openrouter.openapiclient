@@ -9,7 +9,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class AnthropicServerToolUsage : IAdditionalDataHolder, IParsable
+    public partial class OrAnthropicServerToolUsage : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
@@ -17,6 +17,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("tool_calls_executed") is null) { _explicitNullValueToolCallsExecuted = default!; _explicitNullProperties?.Remove("tool_calls_executed"); }
+            else if (parseNode.GetChildNode("tool_calls_executed") is { } nullNodeToolCallsExecuted && nullNodeToolCallsExecuted.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ToolCallsExecuted = null;
+            if (parseNode.GetChildNode("tool_calls_requested") is null) { _explicitNullValueToolCallsRequested = default!; _explicitNullProperties?.Remove("tool_calls_requested"); }
+            else if (parseNode.GetChildNode("tool_calls_requested") is { } nullNodeToolCallsRequested && nullNodeToolCallsRequested.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ToolCallsRequested = null;
             if (parseNode.GetChildNode("web_fetch_requests") is null) { _explicitNullValueWebFetchRequests = default!; _explicitNullProperties?.Remove("web_fetch_requests"); }
             else if (parseNode.GetChildNode("web_fetch_requests") is { } nullNodeWebFetchRequests && nullNodeWebFetchRequests.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WebFetchRequests = null;
             if (parseNode.GetChildNode("web_search_requests") is null) { _explicitNullValueWebSearchRequests = default!; _explicitNullProperties?.Remove("web_search_requests"); }
@@ -25,6 +29,12 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The tool_calls_executed property</summary>
+        public int? ToolCallsExecuted { get => _explicitNullValueToolCallsExecuted; set { _explicitNullValueToolCallsExecuted = value; AdditionalData?.Remove("tool_calls_executed"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tool_calls_executed"); else _explicitNullProperties?.Remove("tool_calls_executed"); } }
+        private int? _explicitNullValueToolCallsExecuted = default!;
+        /// <summary>The tool_calls_requested property</summary>
+        public int? ToolCallsRequested { get => _explicitNullValueToolCallsRequested; set { _explicitNullValueToolCallsRequested = value; AdditionalData?.Remove("tool_calls_requested"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tool_calls_requested"); else _explicitNullProperties?.Remove("tool_calls_requested"); } }
+        private int? _explicitNullValueToolCallsRequested = default!;
         /// <summary>The web_fetch_requests property</summary>
         public int? WebFetchRequests { get => _explicitNullValueWebFetchRequests; set { _explicitNullValueWebFetchRequests = value; AdditionalData?.Remove("web_fetch_requests"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("web_fetch_requests"); else _explicitNullProperties?.Remove("web_fetch_requests"); } }
         private int? _explicitNullValueWebFetchRequests = default!;
@@ -32,23 +42,23 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public int? WebSearchRequests { get => _explicitNullValueWebSearchRequests; set { _explicitNullValueWebSearchRequests = value; AdditionalData?.Remove("web_search_requests"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("web_search_requests"); else _explicitNullProperties?.Remove("web_search_requests"); } }
         private int? _explicitNullValueWebSearchRequests = default!;
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicServerToolUsage"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.OpenRouter.OpenApiClient.Models.OrAnthropicServerToolUsage"/> and sets the default values.
         /// </summary>
-        public AnthropicServerToolUsage()
+        public OrAnthropicServerToolUsage()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicServerToolUsage"/></returns>
+        /// <returns>A <see cref="global::Soenneker.OpenRouter.OpenApiClient.Models.OrAnthropicServerToolUsage"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicServerToolUsage CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.OpenRouter.OpenApiClient.Models.OrAnthropicServerToolUsage CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
             // Preserve a nullable root response.
             if (parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) return null!;
-            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicServerToolUsage(), parseNode);
+            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.OpenRouter.OpenApiClient.Models.OrAnthropicServerToolUsage(), parseNode);
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -56,8 +66,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
+                { "tool_calls_executed", n => { ToolCallsExecuted = n.GetIntValue(); } },
+                { "tool_calls_requested", n => { ToolCallsRequested = n.GetIntValue(); } },
                 { "web_fetch_requests", n => { WebFetchRequests = n.GetIntValue(); } },
                 { "web_search_requests", n => { WebSearchRequests = n.GetIntValue(); } },
             };
@@ -69,6 +81,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteIntValue("tool_calls_executed", ToolCallsExecuted);
+            writer.WriteIntValue("tool_calls_requested", ToolCallsRequested);
             writer.WriteIntValue("web_fetch_requests", WebFetchRequests);
             writer.WriteIntValue("web_search_requests", WebSearchRequests);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

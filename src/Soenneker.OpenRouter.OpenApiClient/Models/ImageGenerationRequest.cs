@@ -115,7 +115,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <summary>Encoding of the returned image bytes. Most models produce raster formats (png, jpeg, webp). SVG is supported by vectorization models (e.g. Quiver) — the SVG markup is UTF-8 base64-encoded in `b64_json`. GIF produces an animation on models that support it (OpenAI gpt-image-2.6; see `frame_count`).</summary>
         public global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationRequestOutputFormat? OutputFormat { get => _explicitNullValueOutputFormat; set { _explicitNullValueOutputFormat = value; AdditionalData?.Remove("output_format"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("output_format"); else _explicitNullProperties?.Remove("output_format"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationRequestOutputFormat? _explicitNullValueOutputFormat = default!;
-        /// <summary>Text description of the desired image</summary>
+        /// <summary>Text description of the desired image. Required by every model except image-only tools such as background removal, which reject requests without an input image instead.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Prompt { get => _explicitNullValuePrompt; set { _explicitNullValuePrompt = value; AdditionalData?.Remove("prompt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("prompt"); else _explicitNullProperties?.Remove("prompt"); } }

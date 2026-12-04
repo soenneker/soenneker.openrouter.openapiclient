@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.OpenRouter.OpenApiClient.Models
 {
-    /// <summary>Audio output format</summary>
+    /// <summary>Audio output format. Defaults to `pcm`, or to `mp3` when `timestamp_granularities` is nonempty.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum SpeechRequestResponseFormat
     {

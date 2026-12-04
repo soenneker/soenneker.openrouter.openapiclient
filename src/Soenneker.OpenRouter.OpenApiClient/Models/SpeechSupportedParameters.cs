@@ -21,8 +21,14 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("instructions") is { } nullNodeInstructions && nullNodeInstructions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Instructions = null;
             if (parseNode.GetChildNode("response_format") is null) { _explicitNullValueResponseFormat = default!; _explicitNullProperties?.Remove("response_format"); }
             else if (parseNode.GetChildNode("response_format") is { } nullNodeResponseFormat && nullNodeResponseFormat.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ResponseFormat = null;
+            if (parseNode.GetChildNode("separate_tracks") is null) { _explicitNullValueSeparateTracks = default!; _explicitNullProperties?.Remove("separate_tracks"); }
+            else if (parseNode.GetChildNode("separate_tracks") is { } nullNodeSeparateTracks && nullNodeSeparateTracks.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SeparateTracks = null;
             if (parseNode.GetChildNode("speed") is null) { _explicitNullValueSpeed = default!; _explicitNullProperties?.Remove("speed"); }
             else if (parseNode.GetChildNode("speed") is { } nullNodeSpeed && nullNodeSpeed.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Speed = null;
+            if (parseNode.GetChildNode("stream_format") is null) { _explicitNullValueStreamFormat = default!; _explicitNullProperties?.Remove("stream_format"); }
+            else if (parseNode.GetChildNode("stream_format") is { } nullNodeStreamFormat && nullNodeStreamFormat.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StreamFormat = null;
+            if (parseNode.GetChildNode("timestamp_granularities") is null) { _explicitNullValueTimestampGranularities = default!; _explicitNullProperties?.Remove("timestamp_granularities"); }
+            else if (parseNode.GetChildNode("timestamp_granularities") is { } nullNodeTimestampGranularities && nullNodeTimestampGranularities.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TimestampGranularities = null;
             if (parseNode.GetChildNode("voice") is null) { _explicitNullValueVoice = default!; _explicitNullProperties?.Remove("voice"); }
             else if (parseNode.GetChildNode("voice") is { } nullNodeVoice && nullNodeVoice.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Voice = null;
         }
@@ -49,6 +55,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechEnumParameter ResponseFormat { get => _explicitNullValueResponseFormat; set { _explicitNullValueResponseFormat = value; AdditionalData?.Remove("response_format"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("response_format"); else _explicitNullProperties?.Remove("response_format"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechEnumParameter _explicitNullValueResponseFormat = default!;
 #endif
+        /// <summary>Present when the endpoint accepts `separate_tracks` (split one audio clip into speech, sound effect and music tracks). Absent: track separation is not supported.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechSupportedParametersSeparateTracks? SeparateTracks { get => _explicitNullValueSeparateTracks; set { _explicitNullValueSeparateTracks = value; AdditionalData?.Remove("separate_tracks"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("separate_tracks"); else _explicitNullProperties?.Remove("separate_tracks"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechSupportedParametersSeparateTracks? _explicitNullValueSeparateTracks = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechSupportedParametersSeparateTracks SeparateTracks { get => _explicitNullValueSeparateTracks; set { _explicitNullValueSeparateTracks = value; AdditionalData?.Remove("separate_tracks"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("separate_tracks"); else _explicitNullProperties?.Remove("separate_tracks"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechSupportedParametersSeparateTracks _explicitNullValueSeparateTracks = default!;
+#endif
         /// <summary>The accepted `speed` range. Absent: the provider documents no range; some providers still forward `speed`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -58,6 +74,26 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 #else
         public global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechRangeParameter Speed { get => _explicitNullValueSpeed; set { _explicitNullValueSpeed = value; AdditionalData?.Remove("speed"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("speed"); else _explicitNullProperties?.Remove("speed"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechRangeParameter _explicitNullValueSpeed = default!;
+#endif
+        /// <summary>The `stream_format` values the endpoint supports (`audio`, `sse`).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechSupportedParametersStreamFormat? StreamFormat { get => _explicitNullValueStreamFormat; set { _explicitNullValueStreamFormat = value; AdditionalData?.Remove("stream_format"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("stream_format"); else _explicitNullProperties?.Remove("stream_format"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechSupportedParametersStreamFormat? _explicitNullValueStreamFormat = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechSupportedParametersStreamFormat StreamFormat { get => _explicitNullValueStreamFormat; set { _explicitNullValueStreamFormat = value; AdditionalData?.Remove("stream_format"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("stream_format"); else _explicitNullProperties?.Remove("stream_format"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechSupportedParametersStreamFormat _explicitNullValueStreamFormat = default!;
+#endif
+        /// <summary>The `timestamp_granularities` values the endpoint can return (`word`, `character`). Absent: timings are not supported.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechSupportedParametersTimestampGranularities? TimestampGranularities { get => _explicitNullValueTimestampGranularities; set { _explicitNullValueTimestampGranularities = value; AdditionalData?.Remove("timestamp_granularities"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("timestamp_granularities"); else _explicitNullProperties?.Remove("timestamp_granularities"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechSupportedParametersTimestampGranularities? _explicitNullValueTimestampGranularities = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechSupportedParametersTimestampGranularities TimestampGranularities { get => _explicitNullValueTimestampGranularities; set { _explicitNullValueTimestampGranularities = value; AdditionalData?.Remove("timestamp_granularities"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("timestamp_granularities"); else _explicitNullProperties?.Remove("timestamp_granularities"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechSupportedParametersTimestampGranularities _explicitNullValueTimestampGranularities = default!;
 #endif
         /// <summary>`enum` lists the documented voices in `values`; some providers also accept voice IDs not listed there (custom or cloned voices). `unknown` means the field is accepted but no voices are listed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -92,11 +128,14 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "instructions", n => { Instructions = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechUnknownParameter>(global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechUnknownParameter.CreateFromDiscriminatorValue); } },
                 { "response_format", n => { ResponseFormat = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechEnumParameter>(global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechEnumParameter.CreateFromDiscriminatorValue); } },
+                { "separate_tracks", n => { SeparateTracks = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechSupportedParametersSeparateTracks>(global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechSupportedParametersSeparateTracks.CreateFromDiscriminatorValue); } },
                 { "speed", n => { Speed = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechRangeParameter>(global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechRangeParameter.CreateFromDiscriminatorValue); } },
+                { "stream_format", n => { StreamFormat = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechSupportedParametersStreamFormat>(global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechSupportedParametersStreamFormat.CreateFromDiscriminatorValue); } },
+                { "timestamp_granularities", n => { TimestampGranularities = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechSupportedParametersTimestampGranularities>(global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechSupportedParametersTimestampGranularities.CreateFromDiscriminatorValue); } },
                 { "voice", n => { Voice = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechVoiceParameter>(global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechVoiceParameter.CreateFromDiscriminatorValue); } },
             };
         }
@@ -109,7 +148,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechUnknownParameter>("instructions", Instructions);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechEnumParameter>("response_format", ResponseFormat);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechSupportedParametersSeparateTracks>("separate_tracks", SeparateTracks);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechRangeParameter>("speed", Speed);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechSupportedParametersStreamFormat>("stream_format", StreamFormat);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechSupportedParametersTimestampGranularities>("timestamp_granularities", TimestampGranularities);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechVoiceParameter>("voice", Voice);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

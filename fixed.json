@@ -1093,7 +1093,7 @@
         },
         "responses": {
           "200": {
-            "description": "Raw audio bytes stream (\u0060audio/*\u0060) by default. When \u0060output_delivery\u0060 is \u0060\u0022url\u0022\u0060, returns \u0060application/json\u0060 with \u0060{ url, expires_at, media_type }\u0060 (a 24-hour signed download URL) unless zero-data-retention or missing workspace causes fallback to raw audio streaming.",
+            "description": "Raw audio bytes stream (\u0060audio/*\u0060) by default. When \u0060stream_format\u0060 is \u0060\u0022sse\u0022\u0060, returns \u0060text/event-stream\u0060 with \u0060X-Audio-Media-Type\u0060 set to the effective audio media type (exposed via \u0060Access-Control-Expose-Headers\u0060) and default SSE \u0060data:\u0060 frames (no named \u0060event:\u0060 field) carrying one JSON object per event discriminated by \u0060type\u0060: \u0060{\u0022type\u0022:\u0022speech.audio.delta\u0022,\u0022audio\u0022:\u0022\u003Cbase64\u003E\u0022}\u0060 (base64-encoded audio chunk; decode each delta separately before concatenating bytes), \u0060{\u0022type\u0022:\u0022speech.timestamps.delta\u0022,\u0022words\u0022?:[{\u0022text\u0022,\u0022start\u0022,\u0022end\u0022}],\u0022characters\u0022?:[{\u0022text\u0022,\u0022start\u0022,\u0022end\u0022}]}\u0060 (when \u0060timestamp_granularities\u0060 is nonempty; times in float seconds from start of output), \u0060{\u0022type\u0022:\u0022speech.audio.done\u0022,\u0022media_type\u0022:\u0022\u003Cmime\u003E\u0022,\u0022usage\u0022?:{\u0022input_characters\u0022?:number}}\u0060, and \u0060{\u0022type\u0022:\u0022error\u0022,\u0022error\u0022:{\u0022message\u0022:\u0022\u003Cstring\u003E\u0022}}\u0060 on mid-stream failure. When \u0060output_delivery\u0060 is \u0060\u0022url\u0022\u0060, returns \u0060application/json\u0060 with \u0060{ url, expires_at, media_type }\u0060 (a 24-hour signed download URL) unless zero-data-retention or missing workspace causes fallback to raw audio streaming. When \u0060timestamp_granularities\u0060 is nonempty and \u0060stream_format\u0060 is \u0060\u0022audio\u0022\u0060 (default), returns \u0060application/json\u0060: \u0060{ audio, media_type }\u0060 with base64 audio (\u0060SpeechTimedAudioResponse\u0060), or \u0060{ url, expires_at, media_type }\u0060 with URL delivery (\u0060SpeechTimedUrlResponse\u0060), each with the requested \u0060words\u0060 and/or \u0060characters\u0060 timings. A timed \u0060url\u0060 request that cannot get a signed URL (zero-data-retention, missing workspace, or storage failure) returns the inline \u0060{ audio, media_type }\u0060 envelope with no \u0060url\u0060. When \u0060separate_tracks\u0060 is true, always returns \u0060application/json\u0060 \u0060{ tracks }\u0060 (\u0060SpeechSeparatedTracksResponse\u0060), one entry per separated track with base64 \u0060audio\u0060, or \u0060url\u0060 and \u0060expires_at\u0060 with URL delivery. A separated-tracks \u0060url\u0060 request that cannot get signed URLs (zero-data-retention, missing workspace, or storage failure) returns inline base64 \u0060audio\u0060 per track under the inline size cap.",
             "content": {
               "audio/*": {
                 "schema": {
@@ -1257,6 +1257,22 @@
                   "error": {
                     "code": 503,
                     "message": "Service temporarily unavailable"
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout - Provider did not respond before the upstream deadline",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayTimeoutResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 504,
+                    "message": "The operation was aborted due to timeout"
                   }
                 }
               }
@@ -7357,6 +7373,7 @@
                           "type": "text"
                         }
                       ],
+                      "is_open_weight": false,
                       "knowledge_cutoff": null,
                       "links": {
                         "details": "/api/v1/models/openai/text-embedding-3-small/endpoints"
@@ -18274,57 +18291,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ModelResponse"
-                },
-                "example": {
-                  "data": {
-                    "architecture": {
-                      "input_modalities": [
-                        "text"
-                      ],
-                      "instruct_type": "chatml",
-                      "modality": "text-\u003Etext",
-                      "output_modalities": [
-                        "text"
-                      ],
-                      "tokenizer": "GPT"
-                    },
-                    "canonical_slug": "openai/gpt-4",
-                    "context_length": 8192,
-                    "created": 1692901234,
-                    "default_parameters": null,
-                    "description": "GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.",
-                    "endpoints": [
-                      "/api/v1/chat/completions",
-                      "/api/v1/completions",
-                      "/api/v1/messages",
-                      "/api/v1/responses"
-                    ],
-                    "expiration_date": null,
-                    "id": "openai/gpt-4",
-                    "knowledge_cutoff": null,
-                    "links": {
-                      "details": "/api/v1/models/openai/gpt-4/endpoints"
-                    },
-                    "name": "GPT-4",
-                    "per_request_limits": null,
-                    "pricing": {
-                      "completion": "0.00006",
-                      "image": "0",
-                      "prompt": "0.00003",
-                      "request": "0"
-                    },
-                    "supported_parameters": [
-                      "temperature",
-                      "top_p",
-                      "max_tokens"
-                    ],
-                    "supported_voices": null,
-                    "top_provider": {
-                      "context_length": 8192,
-                      "is_moderated": true,
-                      "max_completion_tokens": 4096
-                    }
-                  }
                 }
               }
             }
@@ -19089,6 +19055,7 @@
                       ],
                       "expiration_date": null,
                       "id": "openai/gpt-4",
+                      "is_open_weight": false,
                       "knowledge_cutoff": null,
                       "links": {
                         "details": "/api/v1/models/openai/gpt-4/endpoints"
@@ -19624,6 +19591,7 @@
                       ],
                       "expiration_date": null,
                       "id": "openai/gpt-4",
+                      "is_open_weight": false,
                       "knowledge_cutoff": null,
                       "links": {
                         "details": "/api/v1/models/openai/gpt-4/endpoints"
@@ -25304,6 +25272,7 @@
                           "type": "text"
                         }
                       ],
+                      "is_open_weight": false,
                       "knowledge_cutoff": null,
                       "links": {
                         "details": "/api/v1/models/cohere/rerank-v3.5/endpoints"
@@ -35692,41 +35661,6 @@
           "web_search_requests": 1
         }
       },
-      "AnthropicServiceTier": {
-        "example": "standard",
-        "anyOf": [
-          {
-            "enum": [
-              "standard",
-              "priority",
-              "batch"
-            ],
-            "type": "string",
-            "example": "standard",
-            "x-ms-enum": {
-              "name": "AnthropicServiceTier",
-              "modelAsString": false,
-              "values": [
-                {
-                  "value": "standard",
-                  "name": "Standard"
-                },
-                {
-                  "value": "priority",
-                  "name": "Priority"
-                },
-                {
-                  "value": "batch",
-                  "name": "Batch"
-                }
-              ]
-            }
-          },
-          {
-            "type": "null"
-          }
-        ]
-      },
       "AnthropicSpeed": {
         "example": "standard",
         "anyOf": [
@@ -37942,6 +37876,26 @@
         },
         "description": "A generated image, as a link to its stored copy"
       },
+      "BatchImageGenerationMissingImage": {
+        "required": [
+          "index",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "index": {
+            "type": "integer",
+            "description": "Position of the image among the images returned for this request, from 0",
+            "example": 1
+          },
+          "message": {
+            "type": "string",
+            "description": "Why the image is missing",
+            "example": "The provider returned this image without readable image data."
+          }
+        },
+        "description": "An image the provider returned that OpenRouter could not store. It is not billed."
+      },
       "BatchImageGenerationResponse": {
         "required": [
           "created",
@@ -37970,6 +37924,13 @@
             "type": "string",
             "description": "Generation ID of this request. Look up its cost and details with \u0060GET /api/v1/generation?id=\u003Cid\u003E\u0060.",
             "example": "gen-batch-1748372400-3f1c9b2e7a5d4c8e0b61"
+          },
+          "missing_images": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BatchImageGenerationMissingImage"
+            },
+            "description": "Images the provider returned without usable image data. Present only when some images of the request are missing; \u0060data\u0060 lists the rest."
           },
           "usage": {
             "description": "Token and cost usage for the image generation request, when available",
@@ -45295,6 +45256,11 @@
             "description": "Unique identifier for the model",
             "example": "openai/gpt-4"
           },
+          "is_open_weight": {
+            "type": "boolean",
+            "description": "Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.",
+            "example": false
+          },
           "knowledge_cutoff": {
             "type": [
               "null",
@@ -45397,6 +45363,7 @@
               "type": "text"
             }
           ],
+          "is_open_weight": false,
           "knowledge_cutoff": null,
           "links": {
             "details": "/api/v1/models/openai/text-embedding-3-small/endpoints"
@@ -45488,6 +45455,7 @@
                   "type": "text"
                 }
               ],
+              "is_open_weight": false,
               "knowledge_cutoff": null,
               "links": {
                 "details": "/api/v1/models/openai/text-embedding-3-small/endpoints"
@@ -48387,6 +48355,9 @@
             "description": "Provider-specific options accepted under provider.options[provider_slug].",
             "example": []
           },
+          "input_image_role": {
+            "$ref": "#/components/schemas/ImageEndpointInputImageRole"
+          },
           "input_modalities": {
             "minItems": 1,
             "type": "array",
@@ -48767,8 +48738,7 @@
       },
       "ImageGenerationRequest": {
         "required": [
-          "model",
-          "prompt"
+          "model"
         ],
         "type": "object",
         "properties": {
@@ -48820,7 +48790,7 @@
           "prompt": {
             "minLength": 1,
             "type": "string",
-            "description": "Text description of the desired image",
+            "description": "Text description of the desired image. Required by every model except image-only tools such as background removal, which reject requests without an input image instead.",
             "example": "a red panda astronaut floating in space, studio lighting"
           },
           "provider": {
@@ -50154,7 +50124,7 @@
               "null",
               "string"
             ],
-            "description": "ID of the budget that applies at this layer: a guardrail policy ID (look it up with \u0060GET /api/v1/guardrails/policies\u0060) or, for accounts still on v1 guardrails, a guardrail ID. Null for the \u0060workspace\u0060 and \u0060key_limit\u0060 scopes.",
+            "description": "ID of the guardrail policy whose budget applies at this layer. A budget still managed through v1 guardrails reports its synced policy ID, not its guardrail ID. Null for the \u0060workspace\u0060 and \u0060key_limit\u0060 scopes. Look up a policy ID with a management key that has guardrail read access (for a Custom key, select the \u0060guardrails:read\u0060 grant): \u0060GET /api/v1/guardrails/policies/budget/{id}\u0060 (an organization-wide key must add \u0060?workspace_id=\u0060, for example the \u0060workspace_id\u0060 this endpoint returns), or find an account-level policy in \u0060GET /api/v1/guardrails/policies/account\u0060 (organization-wide key only). A workspace-scoped key can read only policies its workspace owns, so it gets 404 for an account-level policy, such as an inherited account default or a policy synced from a v1 guardrail assigned only to members or API keys; look those up with an organization-wide key and \u0060?workspace_id=\u0060. Policies synced from v1 guardrails assigned only to members or API keys can be missing from the account-level list.",
             "example": "0df9e665-d932-5740-b2c7-b52af166bc11"
           },
           "include_byok": {
@@ -51864,7 +51834,7 @@
             "type": "boolean"
           },
           "system": {
-            "$ref": "#/components/schemas/MessagesRequestSystem"
+            "$ref": "#/components/schemas/MessagesMcpToolResultBlockContent"
           },
           "temperature": {
             "type": "number",
@@ -52302,6 +52272,11 @@
             "description": "Unique identifier for the model",
             "example": "openai/gpt-4"
           },
+          "is_open_weight": {
+            "type": "boolean",
+            "description": "Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.",
+            "example": false
+          },
           "knowledge_cutoff": {
             "type": [
               "null",
@@ -52372,11 +52347,18 @@
           "created": 1692901234,
           "default_parameters": null,
           "description": "GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.",
+          "endpoints": [
+            "/api/v1/chat/completions",
+            "/api/v1/completions",
+            "/api/v1/messages",
+            "/api/v1/responses"
+          ],
           "expiration_date": null,
           "id": "openai/gpt-4",
+          "is_open_weight": false,
           "knowledge_cutoff": null,
           "links": {
-            "details": "/api/v1/models/openai/gpt-5.4/endpoints"
+            "details": "/api/v1/models/openai/gpt-4/endpoints"
           },
           "name": "GPT-4",
           "per_request_limits": null,
@@ -52385,17 +52367,6 @@
             "image": "0",
             "prompt": "0.00003",
             "request": "0"
-          },
-          "reasoning": {
-            "default_effort": "medium",
-            "default_enabled": true,
-            "mandatory": false,
-            "supported_efforts": [
-              "high",
-              "medium",
-              "low",
-              "minimal"
-            ]
           },
           "supported_parameters": [
             "temperature",
@@ -53045,6 +53016,7 @@
             ],
             "expiration_date": null,
             "id": "openai/gpt-4",
+            "is_open_weight": false,
             "knowledge_cutoff": null,
             "links": {
               "details": "/api/v1/models/openai/gpt-4/endpoints"
@@ -53120,8 +53092,15 @@
                 "created": 1692901234,
                 "default_parameters": null,
                 "description": "GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.",
+                "endpoints": [
+                  "/api/v1/chat/completions",
+                  "/api/v1/completions",
+                  "/api/v1/messages",
+                  "/api/v1/responses"
+                ],
                 "expiration_date": null,
                 "id": "openai/gpt-4",
+                "is_open_weight": false,
                 "knowledge_cutoff": null,
                 "links": {
                   "details": "/api/v1/models/openai/gpt-4/endpoints"
@@ -53177,8 +53156,15 @@
               "created": 1692901234,
               "default_parameters": null,
               "description": "GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.",
+              "endpoints": [
+                "/api/v1/chat/completions",
+                "/api/v1/completions",
+                "/api/v1/messages",
+                "/api/v1/responses"
+              ],
               "expiration_date": null,
               "id": "openai/gpt-4",
+              "is_open_weight": false,
               "knowledge_cutoff": null,
               "links": {
                 "details": "/api/v1/models/openai/gpt-4/endpoints"
@@ -53194,9 +53180,7 @@
               "supported_parameters": [
                 "temperature",
                 "top_p",
-                "max_tokens",
-                "frequency_penalty",
-                "presence_penalty"
+                "max_tokens"
               ],
               "supported_voices": null,
               "top_provider": {
@@ -60948,7 +60932,7 @@
           },
           "request": {
             "type": "string",
-            "description": "Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit."
+            "description": "Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit."
           },
           "web_search": {
             "type": "string",
@@ -63444,7 +63428,7 @@
           },
           "request": {
             "type": "string",
-            "description": "Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit."
+            "description": "Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit."
           },
           "web_search": {
             "type": "string",
@@ -63771,9 +63755,17 @@
             "type": "number",
             "format": "double"
           },
+          "max_pixels": {
+            "type": "integer",
+            "description": "\u0060input_references\u0060 only: largest accepted pixel count (width x height) of each reference image. Absent when none is declared."
+          },
           "min": {
             "type": "number",
             "format": "double"
+          },
+          "min_edge": {
+            "type": "integer",
+            "description": "\u0060input_references\u0060 only: smallest accepted shorter side of each reference image, in pixels. Absent when none is declared."
           },
           "type": {
             "$ref": "#/components/schemas/RangeType"
@@ -64556,6 +64548,11 @@
             "description": "Unique identifier for the model",
             "example": "openai/gpt-4"
           },
+          "is_open_weight": {
+            "type": "boolean",
+            "description": "Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.",
+            "example": false
+          },
           "knowledge_cutoff": {
             "type": [
               "null",
@@ -64667,11 +64664,18 @@
           "created": 1692901234,
           "default_parameters": null,
           "description": "GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.",
+          "endpoints": [
+            "/api/v1/chat/completions",
+            "/api/v1/completions",
+            "/api/v1/messages",
+            "/api/v1/responses"
+          ],
           "expiration_date": null,
           "id": "openai/gpt-4",
+          "is_open_weight": false,
           "knowledge_cutoff": null,
           "links": {
-            "details": "/api/v1/models/openai/gpt-5.4/endpoints"
+            "details": "/api/v1/models/openai/gpt-4/endpoints"
           },
           "name": "GPT-4",
           "per_request_limits": null,
@@ -64680,17 +64684,6 @@
             "image": "0",
             "prompt": "0.00003",
             "request": "0"
-          },
-          "reasoning": {
-            "default_effort": "medium",
-            "default_enabled": true,
-            "mandatory": false,
-            "supported_efforts": [
-              "high",
-              "medium",
-              "low",
-              "minimal"
-            ]
           },
           "supported_parameters": [
             "temperature",
@@ -64745,8 +64738,15 @@
               "created": 1692901234,
               "default_parameters": null,
               "description": "GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.",
+              "endpoints": [
+                "/api/v1/chat/completions",
+                "/api/v1/completions",
+                "/api/v1/messages",
+                "/api/v1/responses"
+              ],
               "expiration_date": null,
               "id": "openai/gpt-4",
+              "is_open_weight": false,
               "knowledge_cutoff": null,
               "links": {
                 "details": "/api/v1/models/openai/gpt-4/endpoints"
@@ -64762,9 +64762,7 @@
               "supported_parameters": [
                 "temperature",
                 "top_p",
-                "max_tokens",
-                "frequency_penalty",
-                "presence_penalty"
+                "max_tokens"
               ],
               "supported_voices": null,
               "top_provider": {
@@ -65544,7 +65542,7 @@
             "format": "uuid"
           }
         },
-        "description": "Guardrail policy attached to a SCIM group mapping for each policy type, or \u0060null\u0060 when none. Members receive the group policy unless they have a manual assignment or opted out; when a member is in several mapped groups, the least restrictive policy of each type applies. \u0060rate_limit\u0060 is \u0060null\u0060 unless capacity policies are enabled for the account (Enterprise-only feature with a custom plan).",
+        "description": "Guardrail policy attached to a SCIM group mapping for each policy type, or \u0060null\u0060 when none. Members receive the group policy unless they have a manual assignment or opted out; when a member is in several mapped groups, the most restrictive policy of each type applies, and when policies cannot be ranked against each other (for example, a daily and a monthly budget), the policy from the newest mapping applies. \u0060rate_limit\u0060 is \u0060null\u0060 unless capacity policies are enabled for the account (Enterprise-only feature with a custom plan).",
         "example": {
           "budget": "6f1c2d3e-4b5a-4c7d-8e9f-0a1b2c3d4e5f",
           "model_availability": null,
@@ -65562,7 +65560,7 @@
         "type": "object",
         "properties": {
           "data": {
-            "description": "Guardrail policy attached to a SCIM group mapping for each policy type, or \u0060null\u0060 when none. Members receive the group policy unless they have a manual assignment or opted out; when a member is in several mapped groups, the least restrictive policy of each type applies. \u0060rate_limit\u0060 is \u0060null\u0060 unless capacity policies are enabled for the account (Enterprise-only feature with a custom plan).",
+            "description": "Guardrail policy attached to a SCIM group mapping for each policy type, or \u0060null\u0060 when none. Members receive the group policy unless they have a manual assignment or opted out; when a member is in several mapped groups, the most restrictive policy of each type applies, and when policies cannot be ranked against each other (for example, a daily and a monthly budget), the policy from the newest mapping applies. \u0060rate_limit\u0060 is \u0060null\u0060 unless capacity policies are enabled for the account (Enterprise-only feature with a custom plan).",
             "$ref": "#/components/schemas/ScimGroupPolicyAssignment"
           }
         }
@@ -66667,6 +66665,83 @@
           }
         }
       },
+      "SpeechAudioTrack": {
+        "required": [
+          "type",
+          "media_type",
+          "audio"
+        ],
+        "type": "object",
+        "properties": {
+          "audio": {
+            "type": "string",
+            "description": "Base64-encoded audio in the format named by \u0060media_type\u0060.",
+            "example": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYw"
+          },
+          "description": {
+            "type": "string",
+            "description": "The provider\u0027s short description of the track.",
+            "example": "all speech"
+          },
+          "media_type": {
+            "type": "string",
+            "description": "MIME type of the generated audio (for example \u0060audio/mpeg\u0060 for mp3 or \u0060audio/pcm;rate=24000;channels=1\u0060 for pcm).",
+            "example": "audio/mpeg"
+          },
+          "type": {
+            "$ref": "#/components/schemas/SpeechAudioTrackType"
+          }
+        },
+        "description": "One separated track with its audio as base64.",
+        "example": {
+          "audio": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYw",
+          "description": "all speech",
+          "media_type": "audio/mpeg",
+          "type": "speaker"
+        }
+      },
+      "SpeechAudioTrackUrl": {
+        "required": [
+          "type",
+          "media_type",
+          "url",
+          "expires_at"
+        ],
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "The provider\u0027s short description of the track.",
+            "example": "all speech"
+          },
+          "expires_at": {
+            "type": "integer",
+            "description": "Unix timestamp (seconds) when the signed download URL expires.",
+            "example": 1748458800
+          },
+          "media_type": {
+            "type": "string",
+            "description": "MIME type of the generated audio (for example \u0060audio/mpeg\u0060 for mp3 or \u0060audio/pcm;rate=24000;channels=1\u0060 for pcm).",
+            "example": "audio/mpeg"
+          },
+          "type": {
+            "$ref": "#/components/schemas/SpeechAudioTrackUrlType"
+          },
+          "url": {
+            "type": "string",
+            "description": "Signed download URL for the generated audio, valid until \u0060expires_at\u0060 (up to 24 hours).",
+            "example": "https://openrouter.ai/api/v1/audio/speech/media/abcdefghijklmnopqrstuvwxyz0123456789abcdefg"
+          }
+        },
+        "description": "One separated track as a signed download URL.",
+        "example": {
+          "description": "background music",
+          "expires_at": 1748458800,
+          "media_type": "audio/mpeg",
+          "type": "bgm",
+          "url": "https://openrouter.ai/api/v1/audio/speech/media/abcdefghijklmnopqrstuvwxyz0123456789abcdefg"
+        }
+      },
       "SpeechEnumParameter": {
         "required": [
           "type",
@@ -66718,9 +66793,12 @@
           },
           {
             "$ref": "#/components/schemas/SpeechInputModalityOneOf3"
+          },
+          {
+            "$ref": "#/components/schemas/SpeechInputModalityOneOf4"
           }
         ],
-        "description": "An input the model accepts. \u0060audio\u0060 and \u0060image\u0060 are \u0060input_references\u0060 for voice cloning and voice design.",
+        "description": "An input the model accepts. \u0060audio\u0060 and \u0060image\u0060 are \u0060input_references\u0060 for voice cloning and voice design, and \u0060audio\u0060 is also the clip \u0060separate_tracks\u0060 splits; \u0060video\u0060 is a reference video the generated audio is made for.",
         "example": {
           "type": "text"
         },
@@ -66729,7 +66807,8 @@
           "mapping": {
             "text": "#/components/schemas/SpeechInputModalityOneOf1",
             "audio": "#/components/schemas/SpeechInputModalityOneOf2",
-            "image": "#/components/schemas/SpeechInputModalityOneOf3"
+            "image": "#/components/schemas/SpeechInputModalityOneOf3",
+            "video": "#/components/schemas/SpeechInputModalityOneOf4"
           }
         }
       },
@@ -66743,6 +66822,9 @@
           },
           {
             "$ref": "#/components/schemas/SpeechInputReferenceImage"
+          },
+          {
+            "$ref": "#/components/schemas/SpeechInputReferenceVideo"
           }
         ],
         "description": "Reference content part for stateless voice cloning or voice design",
@@ -66757,7 +66839,8 @@
           "mapping": {
             "image_url": "#/components/schemas/SpeechInputReferenceImage",
             "input_audio": "#/components/schemas/SpeechInputReferenceAudio",
-            "text": "#/components/schemas/SpeechInputReferenceText"
+            "text": "#/components/schemas/SpeechInputReferenceText",
+            "video_url": "#/components/schemas/SpeechInputReferenceVideo"
           }
         },
         "discriminator": {
@@ -66765,7 +66848,8 @@
           "mapping": {
             "input_audio": "#/components/schemas/SpeechInputReferenceAudio",
             "text": "#/components/schemas/SpeechInputReferenceText",
-            "image_url": "#/components/schemas/SpeechInputReferenceImage"
+            "image_url": "#/components/schemas/SpeechInputReferenceImage",
+            "video_url": "#/components/schemas/SpeechInputReferenceVideo"
           }
         }
       },
@@ -66883,6 +66967,48 @@
         "example": {
           "text": "I used to rule the world.",
           "type": "text"
+        }
+      },
+      "SpeechInputReferenceVideo": {
+        "required": [
+          "type",
+          "video_url"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/VideoUrlType"
+          },
+          "video_url": {
+            "description": "Reference video input object",
+            "$ref": "#/components/schemas/SpeechInputReferenceVideoInput"
+          }
+        },
+        "description": "Reference video the generated audio is made for (sound and voice matched to the footage, same length as the clip). At most one per request; it may come with one to three \u0060input_audio\u0060 parts (voices for the footage, with \u0060input\u0060 giving the words they speak) but never with an \u0060image_url\u0060 part. Only routed to endpoints that support video references, which bill at their video rate.",
+        "example": {
+          "type": "video_url",
+          "video_url": {
+            "url": "https://example.com/clip.mp4"
+          }
+        }
+      },
+      "SpeechInputReferenceVideoInput": {
+        "required": [
+          "url"
+        ],
+        "type": "object",
+        "properties": {
+          "url": {
+            "maxLength": 2048,
+            "minLength": 1,
+            "type": "string",
+            "description": "Public http(s) URL of the reference video. The provider downloads it; OpenRouter does not fetch it, and data URIs are rejected.",
+            "example": "https://example.com/clip.mp4"
+          }
+        },
+        "description": "Reference video input object",
+        "example": {
+          "url": "https://example.com/clip.mp4"
         }
       },
       "SpeechModelEndpoint": {
@@ -67291,7 +67417,7 @@
             "items": {
               "$ref": "#/components/schemas/SpeechInputReference"
             },
-            "description": "Reference content for stateless voice cloning or voice design. Audio mode: one to three \u0060input_audio\u0060 parts, each optionally paired with a \u0060text\u0060 part carrying its transcript (a single clip accepts its transcript before or after it; with multiple clips each transcript immediately follows its clip), plus at most one \u0060image_url\u0060 part as a scene image on providers that condition the cloned voice on its setting; only routed to endpoints that support voice cloning (and multiple references or image references when those parts are sent). Image mode: exactly one \u0060image_url\u0060 part; only routed to endpoints that support image references. An empty array is treated as no reference.",
+            "description": "Reference content for stateless voice cloning or voice design. Audio mode: one to three \u0060input_audio\u0060 parts, each optionally paired with a \u0060text\u0060 part carrying its transcript (a single clip accepts its transcript before or after it; with multiple clips each transcript immediately follows its clip), plus at most one \u0060image_url\u0060 part as a scene image on providers that condition the cloned voice on its setting; only routed to endpoints that support voice cloning (and multiple references or image references when those parts are sent). Image mode: exactly one \u0060image_url\u0060 part; only routed to endpoints that support image references. Video mode: exactly one \u0060video_url\u0060 part with a public http(s) URL, optionally with one to three \u0060input_audio\u0060 parts (and their \u0060text\u0060 transcripts) grouped as in audio mode, and no \u0060image_url\u0060 part; Seed Audio 1.5 ignores those transcripts, so the words the voices speak go in \u0060input\u0060; only routed to endpoints that support video references (and voice cloning when clips are sent, plus multiple references for two or three clips). An empty array is treated as no reference.",
             "example": [
               {
                 "input_audio": {
@@ -67307,7 +67433,7 @@
           },
           "instructions": {
             "type": "string",
-            "description": "Delivery instructions for the whole request, such as tone, pacing, or emotion. Supported by OpenAI gpt-4o-mini-tts, Gemini TTS, and Fish Audio models. Ignored by other providers.",
+            "description": "Delivery instructions for the whole request, such as tone, pacing, or emotion. For the selected endpoint in the [Speech Models API](https://openrouter.ai/docs/guides/overview/multimodal/tts#via-the-speech-models-api), look for \u0060supported_parameters.instructions\u0060 in the \u0060output_modalities\u0060 entry with \u0060type: speech\u0060.",
             "example": "Speak in a warm and friendly tone."
           },
           "model": {
@@ -67324,6 +67450,11 @@
           "response_format": {
             "$ref": "#/components/schemas/SpeechRequestResponseFormat"
           },
+          "separate_tracks": {
+            "type": "boolean",
+            "description": "Split one existing audio clip into separate tracks (speech, sound effects, background music) instead of generating speech. Requires exactly one \u0060input_audio\u0060 part in \u0060input_references\u0060 and no other parts, \u0060voice\u0060 or \u0060timestamp_granularities\u0060, and \u0060speed\u0060 omitted or \u00601\u0060; \u0060input\u0060 describes how to split the clip (for example \u0022all speech in one track, background music in one track, all sound effects in one track\u0022). The response is always JSON (\u0060SpeechSeparatedTracksResponse\u0060): \u0060{tracks: [{type, description, audio, media_type}]}\u0060 with base64 audio, or \u0060url\u0060 and \u0060expires_at\u0060 per track when \u0060output_delivery\u0060 is \u0060url\u0060. The audio defaults to \u0060mp3\u0060 unless \u0060response_format\u0060 is set. The whole output is buffered and capped at 10 MiB of decoded audio across all tracks inline, or 32 MiB with \u0060url\u0060 delivery. With \u0060output_delivery: \u0022url\u0022\u0060, tracks fall back to inline base64 \u0060audio\u0060 (no \u0060url\u0060) under the 10 MiB inline cap when a signed URL cannot be issued (zero-data-retention, missing workspace, or storage failure), so the 32 MiB cap only applies when storage is available. Only routed to endpoints that price track separation (\u0060supported_parameters.separate_tracks\u0060 on the speech models list). Generated SDKs type the 200 response as binary audio; call the HTTP endpoint directly and parse the JSON.",
+            "example": true
+          },
           "session_id": {
             "maxLength": 256,
             "type": "string",
@@ -67335,6 +67466,19 @@
             "description": "Playback speed multiplier. Honored by models that support it (e.g. OpenAI TTS). Other providers either ignore it or return a 400 for a non-default value when the model has no speed control.",
             "format": "double",
             "example": 1
+          },
+          "stream_format": {
+            "$ref": "#/components/schemas/SpeechRequestStreamFormat"
+          },
+          "timestamp_granularities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpeechRequestTimestampGranularitiesItem"
+            },
+            "description": "Timings to return with the audio. With the default \u0060stream_format: \u0022audio\u0022\u0060, the response is buffered JSON instead of raw audio bytes: \u0060{audio, media_type, words?, characters?}\u0060 with base64 audio, or \u0060{url, expires_at, media_type, words?, characters?}\u0060 when \u0060output_delivery\u0060 is \u0060url\u0060. If a signed URL cannot be issued (ZDR, no workspace, or storage failure), timed \u0060url\u0060 requests fall back to the inline \u0060{audio, media_type, ...}\u0060 envelope with no \u0060url\u0060. Buffered timed responses are sent once the whole audio is generated and are capped at 10 MiB of decoded audio (the provider timed response, including its alignment data, is capped too); longer outputs return an error, so use a shorter input, a smaller audio format, or \u0060stream_format: \u0022sse\u0022\u0060. With \u0060stream_format: \u0022sse\u0022\u0060, the response is \u0060text/event-stream\u0060 (\u0060speech.audio.delta\u0060, \u0060speech.timestamps.delta\u0060, \u0060speech.audio.done\u0060, and \u0060error\u0060 on mid-stream failure) with the effective audio media type in \u0060X-Audio-Media-Type\u0060 and no 10 MiB cap. The audio defaults to \u0060mp3\u0060 unless \u0060response_format\u0060 is set. Each timing entry is \u0060{text, start, end}\u0060 in seconds. Only routed to endpoints that support every requested granularity for the requested \u0060stream_format\u0060. Generated SDKs still type the 200 response as binary audio for compatibility; call the HTTP endpoint directly and parse JSON (for \u0060stream_format: \u0022audio\u0022\u0060) or \u0060text/event-stream\u0060 (for \u0060stream_format: \u0022sse\u0022\u0060). An empty array is treated as no timings.",
+            "example": [
+              "word"
+            ]
           },
           "trace": {
             "description": "Metadata for observability and tracing. Known keys (trace_id, trace_name, span_name, generation_name, parent_span_id) have special handling. Additional keys are passed through as custom metadata to configured broadcast destinations.",
@@ -67362,6 +67506,32 @@
           "voice": "en_paul_neutral"
         }
       },
+      "SpeechSeparatedTracksResponse": {
+        "required": [
+          "tracks"
+        ],
+        "type": "object",
+        "properties": {
+          "tracks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpeechSeparatedTracksResponseTracksItem"
+            },
+            "description": "The separated tracks in provider order (up to six). Each carries base64 \u0060audio\u0060, or \u0060url\u0060 and \u0060expires_at\u0060 when \u0060output_delivery\u0060 is \u0060url\u0060 and a signed URL could be issued."
+          }
+        },
+        "description": "JSON response for a request with \u0060separate_tracks\u0060: one entry per separated track.",
+        "example": {
+          "tracks": [
+            {
+              "audio": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYw",
+              "description": "all speech",
+              "media_type": "audio/mpeg",
+              "type": "speaker"
+            }
+          ]
+        }
+      },
       "SpeechSupportedParameters": {
         "type": "object",
         "properties": {
@@ -67371,9 +67541,18 @@
           "response_format": {
             "$ref": "#/components/schemas/SpeechEnumParameter"
           },
+          "separate_tracks": {
+            "$ref": "#/components/schemas/SpeechSupportedParametersSeparateTracks"
+          },
           "speed": {
             "description": "The accepted \u0060speed\u0060 range. Absent: the provider documents no range; some providers still forward \u0060speed\u0060.",
             "$ref": "#/components/schemas/SpeechRangeParameter"
+          },
+          "stream_format": {
+            "$ref": "#/components/schemas/SpeechSupportedParametersStreamFormat"
+          },
+          "timestamp_granularities": {
+            "$ref": "#/components/schemas/SpeechSupportedParametersTimestampGranularities"
           },
           "voice": {
             "description": "\u0060enum\u0060 lists the documented voices in \u0060values\u0060; some providers also accept voice IDs not listed there (custom or cloned voices). \u0060unknown\u0060 means the field is accepted but no voices are listed.",
@@ -67396,12 +67575,150 @@
             "min": 0.25,
             "type": "range"
           },
+          "stream_format": {
+            "type": "enum",
+            "values": [
+              "audio",
+              "sse"
+            ]
+          },
+          "timestamp_granularities": {
+            "type": "enum",
+            "values": [
+              "word",
+              "character"
+            ]
+          },
           "voice": {
             "type": "enum",
             "values": [
               "alloy",
               "coral"
             ]
+          }
+        }
+      },
+      "SpeechTimedAudioResponse": {
+        "required": [
+          "audio",
+          "media_type"
+        ],
+        "type": "object",
+        "properties": {
+          "audio": {
+            "type": "string",
+            "description": "Base64-encoded audio in the format named by \u0060media_type\u0060.",
+            "example": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYw"
+          },
+          "characters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpeechTimestamp"
+            },
+            "description": "Character timings, present when \u0060timestamp_granularities\u0060 includes \u0060character\u0060."
+          },
+          "media_type": {
+            "type": "string",
+            "description": "MIME type of the generated audio (for example \u0060audio/mpeg\u0060 for mp3 or \u0060audio/pcm;rate=24000;channels=1\u0060 for pcm).",
+            "example": "audio/mpeg"
+          },
+          "words": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpeechTimestamp"
+            },
+            "description": "Word timings, present when \u0060timestamp_granularities\u0060 includes \u0060word\u0060. Grouped from character timings by splitting on whitespace, so unspaced scripts (such as Japanese or Chinese) may return one span per unspaced run."
+          }
+        },
+        "description": "JSON response for a request with \u0060timestamp_granularities\u0060: the audio as base64 plus the requested timings.",
+        "example": {
+          "audio": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYw",
+          "media_type": "audio/mpeg",
+          "words": [
+            {
+              "end": 0.42,
+              "start": 0,
+              "text": "Hello"
+            }
+          ]
+        }
+      },
+      "SpeechTimedUrlResponse": {
+        "required": [
+          "url",
+          "expires_at",
+          "media_type"
+        ],
+        "type": "object",
+        "properties": {
+          "expires_at": {
+            "type": "integer",
+            "description": "Unix timestamp (seconds) when the signed download URL expires.",
+            "example": 1748458800
+          },
+          "media_type": {
+            "type": "string",
+            "description": "MIME type of the generated audio (for example \u0060audio/mpeg\u0060 for mp3 or \u0060audio/pcm;rate=24000;channels=1\u0060 for pcm).",
+            "example": "audio/mpeg"
+          },
+          "url": {
+            "type": "string",
+            "description": "Signed download URL for the generated audio, valid until \u0060expires_at\u0060 (up to 24 hours).",
+            "example": "https://openrouter.ai/api/v1/audio/speech/media/abcdefghijklmnopqrstuvwxyz0123456789abcdefg"
+          },
+          "characters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpeechTimestamp"
+            },
+            "description": "Character timings, present when \u0060timestamp_granularities\u0060 includes \u0060character\u0060."
+          },
+          "words": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpeechTimestamp"
+            },
+            "description": "Word timings, present when \u0060timestamp_granularities\u0060 includes \u0060word\u0060. Grouped from character timings by splitting on whitespace, so unspaced scripts (such as Japanese or Chinese) may return one span per unspaced run."
+          }
+        },
+        "description": "Signed download URL response for a request with \u0060timestamp_granularities\u0060, plus the requested timings.",
+        "example": {
+          "characters": [
+            {
+              "end": 0.064,
+              "start": 0,
+              "text": "H"
+            }
+          ],
+          "expires_at": 1748458800,
+          "media_type": "audio/mpeg",
+          "url": "https://openrouter.ai/api/v1/audio/speech/media/abcdefghijklmnopqrstuvwxyz0123456789abcdefg"
+        }
+      },
+      "SpeechTimestamp": {
+        "required": [
+          "text",
+          "start",
+          "end"
+        ],
+        "type": "object",
+        "properties": {
+          "end": {
+            "type": "number",
+            "description": "End time in seconds from the beginning of the audio",
+            "format": "double",
+            "example": 0.42
+          },
+          "start": {
+            "type": "number",
+            "description": "Start time in seconds from the beginning of the audio",
+            "format": "double",
+            "example": 0
+          },
+          "text": {
+            "type": "string",
+            "description": "The aligned input word or character (follows the input text, not normalized spoken text)",
+            "example": "Hello"
           }
         }
       },
@@ -78332,6 +78649,19 @@
         ],
         "description": "Approval policy for tool calls. Defaults to always: a call that needs approval ends the response with an mcp_approval_request item, answered with an mcp_approval_response on the next request."
       },
+      "MessagesMcpToolResultBlockContent": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnthropicTextBlockParam"
+            }
+          }
+        ]
+      },
       "MessagesMessageParamContent": {
         "anyOf": [
           {
@@ -78370,7 +78700,9 @@
                 "openrouter_shell_tool_result": "#/components/schemas/MessagesMessageParamContentAnyOf2ItemMessagesShellToolResultBlock",
                 "openrouter_bash_tool_result": "#/components/schemas/MessagesMessageParamContentAnyOf2ItemMessagesBashToolResultBlock",
                 "openrouter_tool_search_result": "#/components/schemas/MessagesMessageParamContentAnyOf2ItemOrAnthropicToolSearchResultParam",
-                "tool_search_tool_result": "#/components/schemas/MessagesMessageParamContentAnyOf2ItemMessagesToolSearchToolResultBlock"
+                "tool_search_tool_result": "#/components/schemas/MessagesMessageParamContentAnyOf2ItemMessagesToolSearchToolResultBlock",
+                "mcp_tool_use": "#/components/schemas/MessagesMessageParamContentAnyOf2ItemMessagesMcpToolUseBlock",
+                "mcp_tool_result": "#/components/schemas/MessagesMessageParamContentAnyOf2ItemMessagesMcpToolResultBlock"
               }
             },
             "x-client-array-item-dispatch": true
@@ -78446,19 +78778,6 @@
           },
           {
             "type": "null"
-          }
-        ]
-      },
-      "MessagesRequestSystem": {
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AnthropicTextBlockParam"
-            }
           }
         ]
       },
@@ -79566,6 +79885,81 @@
             "$ref": "#/components/schemas/ImageType"
           }
         }
+      },
+      "SpeechInputModalityOneOf4": {
+        "required": [
+          "type",
+          "supported_inputs"
+        ],
+        "type": "object",
+        "properties": {
+          "supported_inputs": {
+            "$ref": "#/components/schemas/SpeechInputModalityOneOf4SupportedInputs"
+          },
+          "type": {
+            "$ref": "#/components/schemas/VideoType"
+          }
+        }
+      },
+      "SpeechSeparatedTracksResponseTracksItem": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/SpeechAudioTrack"
+          },
+          {
+            "$ref": "#/components/schemas/SpeechAudioTrackUrl"
+          }
+        ]
+      },
+      "SpeechSupportedParametersSeparateTracks": {
+        "required": [
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/UnknownType"
+          }
+        },
+        "description": "Present when the endpoint accepts \u0060separate_tracks\u0060 (split one audio clip into speech, sound effect and music tracks). Absent: track separation is not supported."
+      },
+      "SpeechSupportedParametersStreamFormat": {
+        "required": [
+          "type",
+          "values"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/EnumValueType"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "The \u0060stream_format\u0060 values the endpoint supports (\u0060audio\u0060, \u0060sse\u0060)."
+      },
+      "SpeechSupportedParametersTimestampGranularities": {
+        "required": [
+          "type",
+          "values"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/EnumValueType"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "The \u0060timestamp_granularities\u0060 values the endpoint can return (\u0060word\u0060, \u0060character\u0060). Absent: timings are not supported."
       },
       "StoredPromptTemplateVariablesAdditionalProperties": {
         "anyOf": [
@@ -81612,6 +82006,9 @@
               "$ref": "#/components/schemas/OrAnthropicContentBlock"
             }
           },
+          "context_management": {
+            "$ref": "#/components/schemas/BatchResultResponseBodyAnyOf3ContextManagement"
+          },
           "id": {
             "type": "string"
           },
@@ -81627,8 +82024,23 @@
           "model": {
             "type": "string"
           },
+          "openrouter_metadata": {
+            "$ref": "#/components/schemas/OpenRouterMetadata"
+          },
+          "provider": {
+            "type": "string"
+          },
           "role": {
             "$ref": "#/components/schemas/AssistantRole"
+          },
+          "safeguard_results": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/AnthropicSafeguardResult"
+            }
           },
           "stop_details": {
             "description": "Structured information about a refusal",
@@ -81955,7 +82367,9 @@
             "openrouter_shell_tool_result": "#/components/schemas/MessagesMessageParamContentAnyOf2ItemMessagesShellToolResultBlock",
             "openrouter_bash_tool_result": "#/components/schemas/MessagesMessageParamContentAnyOf2ItemMessagesBashToolResultBlock",
             "openrouter_tool_search_result": "#/components/schemas/MessagesMessageParamContentAnyOf2ItemOrAnthropicToolSearchResultParam",
-            "tool_search_tool_result": "#/components/schemas/MessagesMessageParamContentAnyOf2ItemMessagesToolSearchToolResultBlock"
+            "tool_search_tool_result": "#/components/schemas/MessagesMessageParamContentAnyOf2ItemMessagesToolSearchToolResultBlock",
+            "mcp_tool_use": "#/components/schemas/MessagesMessageParamContentAnyOf2ItemMessagesMcpToolUseBlock",
+            "mcp_tool_result": "#/components/schemas/MessagesMessageParamContentAnyOf2ItemMessagesMcpToolResultBlock"
           }
         },
         "x-client-original-tagged-union": {
@@ -82013,6 +82427,12 @@
             },
             {
               "$ref": "#/components/schemas/MessagesToolSearchToolResultBlock"
+            },
+            {
+              "$ref": "#/components/schemas/MessagesMcpToolUseBlock"
+            },
+            {
+              "$ref": "#/components/schemas/MessagesMcpToolResultBlock"
             }
           ],
           "discriminator": {
@@ -82035,7 +82455,9 @@
               "openrouter_shell_tool_result": "#/components/schemas/MessagesShellToolResultBlock",
               "openrouter_bash_tool_result": "#/components/schemas/MessagesBashToolResultBlock",
               "openrouter_tool_search_result": "#/components/schemas/OrAnthropicToolSearchResultParam",
-              "tool_search_tool_result": "#/components/schemas/MessagesToolSearchToolResultBlock"
+              "tool_search_tool_result": "#/components/schemas/MessagesToolSearchToolResultBlock",
+              "mcp_tool_use": "#/components/schemas/MessagesMcpToolUseBlock",
+              "mcp_tool_result": "#/components/schemas/MessagesMcpToolResultBlock"
             }
           }
         },
@@ -82481,78 +82903,6 @@
             "type": "null"
           }
         ]
-      },
-      "BatchResultResponseBodyAnyOf3Usage": {
-        "required": [
-          "input_tokens",
-          "output_tokens",
-          "output_tokens_details",
-          "cache_creation_input_tokens",
-          "cache_read_input_tokens",
-          "cache_creation",
-          "inference_geo",
-          "server_tool_use",
-          "service_tier"
-        ],
-        "type": "object",
-        "properties": {
-          "cache_creation": {
-            "$ref": "#/components/schemas/AnthropicCacheCreation"
-          },
-          "cache_creation_input_tokens": {
-            "type": [
-              "null",
-              "integer"
-            ]
-          },
-          "cache_read_input_tokens": {
-            "type": [
-              "null",
-              "integer"
-            ]
-          },
-          "inference_geo": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "input_tokens": {
-            "type": "integer"
-          },
-          "output_tokens": {
-            "type": "integer"
-          },
-          "output_tokens_details": {
-            "$ref": "#/components/schemas/AnthropicOutputTokensDetails"
-          },
-          "server_tool_use": {
-            "$ref": "#/components/schemas/AnthropicServerToolUsage"
-          },
-          "service_tier": {
-            "$ref": "#/components/schemas/AnthropicServiceTier"
-          },
-          "iterations": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AnthropicUsageIteration"
-            }
-          },
-          "speed": {
-            "$ref": "#/components/schemas/AnthropicSpeed"
-          }
-        },
-        "example": {
-          "cache_creation": null,
-          "cache_creation_input_tokens": null,
-          "cache_read_input_tokens": null,
-          "inference_geo": null,
-          "input_tokens": 100,
-          "output_tokens": 50,
-          "output_tokens_details": null,
-          "server_tool_use": null,
-          "service_tier": "standard"
-        }
       },
       "BatchResultResponseBodyAnyOf4DataItemEmbedding": {
         "anyOf": [
@@ -87138,7 +87488,7 @@
             "$ref": "#/components/schemas/SpeechReferenceCount"
           }
         },
-        "description": "\u0060references\u0060 is how many audio clips a request may send. With more than one, some providers require the text to address every clip with an \u0060@AudioN\u0060 placeholder."
+        "description": "\u0060references\u0060 is how many audio clips a request may send. With more than one, some providers require the text to address every clip with an \u0060@AudioN\u0060 placeholder. An endpoint may accept a clip only for voice cloning, only for \u0060separate_tracks\u0060, or both: check \u0060supported_parameters\u0060 for \u0060separate_tracks\u0060 and \u0060voice\u0060 before cloning a voice."
       },
       "SpeechInputModalityOneOf3SupportedInputs": {
         "required": [
@@ -87153,6 +87503,18 @@
             "$ref": "#/components/schemas/SpeechReferenceCount"
           }
         }
+      },
+      "SpeechInputModalityOneOf4SupportedInputs": {
+        "required": [
+          "references"
+        ],
+        "type": "object",
+        "properties": {
+          "references": {
+            "$ref": "#/components/schemas/SpeechReferenceCount"
+          }
+        },
+        "description": "\u0060references\u0060 is how many \u0060video_url\u0060 parts a request may send. A video may come with \u0060input_audio\u0060 clips, never with an image, but only on an endpoint that accepts both itself: the model lists each modality from any endpoint, so check the endpoint\u0027s own \u0060audio\u0060 modality for its clip limit; and the request bills at the endpoint\u0027s video rate."
       },
       "UsageAllOf2CostDetails": {
         "required": [
@@ -87259,6 +87621,104 @@
           "total_tokens": {
             "type": "integer",
             "description": "Sum of the above two fields"
+          }
+        }
+      },
+      "BatchResultResponseBodyAnyOf3ContextManagement": {
+        "required": [
+          "applied_edits"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "applied_edits": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BatchResultResponseBodyAnyOf3ContextManagementAppliedEditsItem"
+            }
+          }
+        }
+      },
+      "BatchResultResponseBodyAnyOf3Usage": {
+        "required": [
+          "input_tokens",
+          "output_tokens",
+          "output_tokens_details",
+          "cache_creation_input_tokens",
+          "cache_read_input_tokens",
+          "cache_creation",
+          "inference_geo",
+          "server_tool_use",
+          "service_tier"
+        ],
+        "type": "object",
+        "properties": {
+          "cache_creation": {
+            "$ref": "#/components/schemas/AnthropicCacheCreation"
+          },
+          "cache_creation_input_tokens": {
+            "type": [
+              "null",
+              "integer"
+            ]
+          },
+          "cache_read_input_tokens": {
+            "type": [
+              "null",
+              "integer"
+            ]
+          },
+          "cost": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "cost_details": {
+            "description": "Breakdown of upstream inference costs",
+            "$ref": "#/components/schemas/CostDetails"
+          },
+          "deferred_tools_details": {
+            "$ref": "#/components/schemas/BatchResultResponseBodyAnyOf3UsageDeferredToolsDetails"
+          },
+          "inference_geo": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "input_tokens": {
+            "type": "integer"
+          },
+          "is_byok": {
+            "type": "boolean"
+          },
+          "iterations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnthropicUsageIteration"
+            }
+          },
+          "output_tokens": {
+            "type": "integer"
+          },
+          "output_tokens_details": {
+            "$ref": "#/components/schemas/AnthropicOutputTokensDetails"
+          },
+          "server_tool_use": {
+            "$ref": "#/components/schemas/OrAnthropicServerToolUsage"
+          },
+          "service_tier": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "speed": {
+            "$ref": "#/components/schemas/AnthropicSpeed"
           }
         }
       },
@@ -88649,6 +89109,46 @@
           }
         },
         "description": "Usage for server-side tool execution (e.g., web search)"
+      },
+      "BatchResultResponseBodyAnyOf3ContextManagementAppliedEditsItem": {
+        "required": [
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": {}
+      },
+      "BatchResultResponseBodyAnyOf3UsageDeferredToolsDetails": {
+        "required": [
+          "turns",
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "type": "object",
+        "properties": {
+          "completion_tokens": {
+            "type": "integer",
+            "description": "Completion tokens summed over every upstream call"
+          },
+          "prompt_tokens": {
+            "type": "integer",
+            "description": "Prompt tokens summed over every upstream call"
+          },
+          "total_tokens": {
+            "type": "integer",
+            "description": "Sum of the above two fields"
+          },
+          "turns": {
+            "exclusiveMinimum": 0,
+            "type": "integer",
+            "description": "Upstream model calls the run made"
+          }
+        }
       },
       "BatchResultResponseBodyAnyOf4UsagePromptTokensDetails": {
         "type": "object",
@@ -90166,8 +90666,15 @@
                 "created": 1692901234,
                 "default_parameters": null,
                 "description": "GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.",
+                "endpoints": [
+                  "/api/v1/chat/completions",
+                  "/api/v1/completions",
+                  "/api/v1/messages",
+                  "/api/v1/responses"
+                ],
                 "expiration_date": null,
                 "id": "openai/gpt-4",
+                "is_open_weight": false,
                 "knowledge_cutoff": null,
                 "links": {
                   "details": "/api/v1/models/openai/gpt-4/endpoints"
@@ -90461,8 +90968,15 @@
                 "created": 1692901234,
                 "default_parameters": null,
                 "description": "GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.",
+                "endpoints": [
+                  "/api/v1/chat/completions",
+                  "/api/v1/completions",
+                  "/api/v1/messages",
+                  "/api/v1/responses"
+                ],
                 "expiration_date": null,
                 "id": "openai/gpt-4",
+                "is_open_weight": false,
                 "knowledge_cutoff": null,
                 "links": {
                   "details": "/api/v1/models/openai/gpt-4/endpoints"
@@ -91304,7 +91818,7 @@
               "null",
               "string"
             ],
-            "description": "ID of the budget that applies at this layer: a guardrail policy ID (look it up with \u0060GET /api/v1/guardrails/policies\u0060) or, for accounts still on v1 guardrails, a guardrail ID. Null for the \u0060workspace\u0060 and \u0060key_limit\u0060 scopes.",
+            "description": "ID of the guardrail policy whose budget applies at this layer. A budget still managed through v1 guardrails reports its synced policy ID, not its guardrail ID. Null for the \u0060workspace\u0060 and \u0060key_limit\u0060 scopes. Look up a policy ID with a management key that has guardrail read access (for a Custom key, select the \u0060guardrails:read\u0060 grant): \u0060GET /api/v1/guardrails/policies/budget/{id}\u0060 (an organization-wide key must add \u0060?workspace_id=\u0060, for example the \u0060workspace_id\u0060 this endpoint returns), or find an account-level policy in \u0060GET /api/v1/guardrails/policies/account\u0060 (organization-wide key only). A workspace-scoped key can read only policies its workspace owns, so it gets 404 for an account-level policy, such as an inherited account default or a policy synced from a v1 guardrail assigned only to members or API keys; look those up with an organization-wide key and \u0060?workspace_id=\u0060. Policies synced from v1 guardrails assigned only to members or API keys can be missing from the account-level list.",
             "example": "0df9e665-d932-5740-b2c7-b52af166bc11"
           },
           "include_byok": {
@@ -101391,6 +101905,29 @@
           }
         ]
       },
+      "ImageEndpointInputImageRole": {
+        "enum": [
+          "edit",
+          "reference"
+        ],
+        "type": "string",
+        "description": "How this endpoint uses input_references: edit transforms the input image; reference guides a new generation.",
+        "example": "edit",
+        "x-ms-enum": {
+          "name": "ImageEndpointInputImageRole",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "edit",
+              "name": "Edit"
+            },
+            {
+              "value": "reference",
+              "name": "Reference"
+            }
+          ]
+        }
+      },
       "ImageGenerationLayerBackground": {
         "enum": [
           "opaque",
@@ -102504,6 +103041,38 @@
             {
               "value": "openrouter_bash_tool_result",
               "name": "OpenrouterBashToolResult"
+            }
+          ]
+        }
+      },
+      "McpToolResultType": {
+        "enum": [
+          "mcp_tool_result"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "McpToolResultType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "mcp_tool_result",
+              "name": "McpToolResult"
+            }
+          ]
+        }
+      },
+      "McpToolUseType": {
+        "enum": [
+          "mcp_tool_use"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "McpToolUseType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "mcp_tool_use",
+              "name": "McpToolUse"
             }
           ]
         }
@@ -105683,6 +106252,72 @@
           ]
         }
       },
+      "SpeechAudioTrackType": {
+        "enum": [
+          "speaker",
+          "sfx",
+          "bgm",
+          "composite"
+        ],
+        "type": "string",
+        "description": "What the track holds: \u0060speaker\u0060 (speech), \u0060sfx\u0060 (sound effects), \u0060bgm\u0060 (background music), or \u0060composite\u0060 (several categories merged because the prompt asked for it).",
+        "example": "speaker",
+        "x-ms-enum": {
+          "name": "SpeechAudioTrackType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "speaker",
+              "name": "Speaker"
+            },
+            {
+              "value": "sfx",
+              "name": "Sfx"
+            },
+            {
+              "value": "bgm",
+              "name": "Bgm"
+            },
+            {
+              "value": "composite",
+              "name": "Composite"
+            }
+          ]
+        }
+      },
+      "SpeechAudioTrackUrlType": {
+        "enum": [
+          "speaker",
+          "sfx",
+          "bgm",
+          "composite"
+        ],
+        "type": "string",
+        "description": "What the track holds: \u0060speaker\u0060 (speech), \u0060sfx\u0060 (sound effects), \u0060bgm\u0060 (background music), or \u0060composite\u0060 (several categories merged because the prompt asked for it).",
+        "example": "speaker",
+        "x-ms-enum": {
+          "name": "SpeechAudioTrackUrlType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "speaker",
+              "name": "Speaker"
+            },
+            {
+              "value": "sfx",
+              "name": "Sfx"
+            },
+            {
+              "value": "bgm",
+              "name": "Bgm"
+            },
+            {
+              "value": "composite",
+              "name": "Composite"
+            }
+          ]
+        }
+      },
       "SpeechType": {
         "enum": [
           "speech"
@@ -105721,7 +106356,7 @@
           "url"
         ],
         "type": "string",
-        "description": "\u0060stream\u0060 (default) streams the audio bytes directly in the response body. \u0060url\u0060 stores the generated audio in OpenRouter storage and returns a JSON response with a signed download \u0060url\u0060, \u0060expires_at\u0060, and \u0060media_type\u0060. The URL is a bearer link: anyone holding it can download the audio until it expires, up to 24 hours after the audio was stored (use \u0060expires_at\u0060); the stored copy is deleted by the storage lifecycle within the following day. Falls back to streaming raw audio bytes when a URL cannot be issued because zero-data-retention applies (account settings, guardrails, \u0060provider.zdr\u0060, or a ZDR endpoint) or the request has no workspace.",
+        "description": "\u0060stream\u0060 (default) streams the audio bytes directly in the response body (returns inline base64 JSON when \u0060timestamp_granularities\u0060 is nonempty and \u0060stream_format\u0060 is \u0060\u0022audio\u0022\u0060, or \u0060text/event-stream\u0060 events when \u0060stream_format\u0060 is \u0060\u0022sse\u0022\u0060). \u0060url\u0060 stores the generated audio in OpenRouter storage and returns a JSON response with a signed download \u0060url\u0060, \u0060expires_at\u0060, and \u0060media_type\u0060 (plus \u0060words\u0060 and/or \u0060characters\u0060 when \u0060timestamp_granularities\u0060 is nonempty). The URL is a bearer link: anyone holding it can download the audio until it expires, up to 24 hours after the audio was stored (use \u0060expires_at\u0060); the stored copy is deleted by the storage lifecycle within the following day. When a URL cannot be issued (zero-data-retention via account settings, guardrails, \u0060provider.zdr\u0060, or a ZDR endpoint; no workspace; or storage failure), untimed requests fall back to streaming raw audio bytes (except on a storage failure for responses larger than 10 MiB, which returns an error), and timed requests fall back to inline base64 JSON (\u0060{audio, media_type, words?, characters?}\u0060) with no \u0060url\u0060.",
         "example": "stream",
         "x-ms-enum": {
           "name": "SpeechRequestOutputDelivery",
@@ -105745,7 +106380,7 @@
           "wav"
         ],
         "type": "string",
-        "description": "Audio output format",
+        "description": "Audio output format. Defaults to \u0060pcm\u0060, or to \u0060mp3\u0060 when \u0060timestamp_granularities\u0060 is nonempty.",
         "example": "pcm",
         "x-ms-enum": {
           "name": "SpeechRequestResponseFormat",
@@ -105762,6 +106397,50 @@
             {
               "value": "wav",
               "name": "Wav"
+            }
+          ]
+        }
+      },
+      "SpeechRequestStreamFormat": {
+        "enum": [
+          "audio",
+          "sse"
+        ],
+        "type": "string",
+        "description": "Wire framing for inline responses. \u0060audio\u0060 (default) returns raw audio bytes (or a buffered JSON envelope when \u0060timestamp_granularities\u0060 is nonempty). \u0060sse\u0060 streams \u0060text/event-stream\u0060 events (\u0060speech.audio.delta\u0060, \u0060speech.timestamps.delta\u0060 when \u0060timestamp_granularities\u0060 is nonempty, \u0060speech.audio.done\u0060, and \u0060error\u0060 on mid-stream failure) with the effective audio media type in \u0060X-Audio-Media-Type\u0060. Cannot be combined with \u0060output_delivery: \u0022url\u0022\u0060. Only routed to endpoints that advertise \u0060sse\u0060 in \u0060supported_parameters.stream_format\u0060 (and every requested granularity when \u0060timestamp_granularities\u0060 is nonempty). Generated SDKs still type the 200 response as binary audio for compatibility; when using \u0060stream_format: \u0022sse\u0022\u0060, call the HTTP endpoint directly and parse \u0060text/event-stream\u0060.",
+        "example": "audio",
+        "x-ms-enum": {
+          "name": "SpeechRequestStreamFormat",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "audio",
+              "name": "Audio"
+            },
+            {
+              "value": "sse",
+              "name": "Sse"
+            }
+          ]
+        }
+      },
+      "SpeechRequestTimestampGranularitiesItem": {
+        "enum": [
+          "word",
+          "character"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "SpeechRequestTimestampGranularitiesItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "word",
+              "name": "Word"
+            },
+            {
+              "value": "character",
+              "name": "Character"
             }
           ]
         }
@@ -129309,6 +129988,90 @@
           }
         ]
       },
+      "MessagesMessageParamContentAnyOf2ItemMessagesMcpToolUseBlock": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/MessagesMessageParamContentAnyOf2Item"
+          },
+          {
+            "required": [
+              "type",
+              "id",
+              "name",
+              "server_name"
+            ],
+            "type": "object",
+            "properties": {
+              "cache_control": {
+                "description": "Enable automatic prompt caching. When set at the top level, the system automatically applies cache breakpoints to the last cacheable block in the request. When set on an individual content block, it marks an explicit cache breakpoint; block-level markers also work on OpenAI models that support explicit prompt caching \u2014 OpenRouter converts them to the provider\u0027s native format.",
+                "$ref": "#/components/schemas/AnthropicCacheControlDirective"
+              },
+              "id": {
+                "type": "string"
+              },
+              "input": {},
+              "name": {
+                "type": "string"
+              },
+              "server_name": {
+                "type": "string"
+              },
+              "type": {
+                "$ref": "#/components/schemas/McpToolUseType"
+              }
+            },
+            "description": "MCP tool call emitted by an upstream Anthropic assistant turn for replay.",
+            "example": {
+              "id": "mcptoolu_01abc",
+              "input": {
+                "city": "Paris"
+              },
+              "name": "get_forecast",
+              "server_name": "weather",
+              "type": "mcp_tool_use"
+            }
+          }
+        ]
+      },
+      "MessagesMessageParamContentAnyOf2ItemMessagesMcpToolResultBlock": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/MessagesMessageParamContentAnyOf2Item"
+          },
+          {
+            "required": [
+              "type",
+              "tool_use_id"
+            ],
+            "type": "object",
+            "properties": {
+              "cache_control": {
+                "description": "Enable automatic prompt caching. When set at the top level, the system automatically applies cache breakpoints to the last cacheable block in the request. When set on an individual content block, it marks an explicit cache breakpoint; block-level markers also work on OpenAI models that support explicit prompt caching \u2014 OpenRouter converts them to the provider\u0027s native format.",
+                "$ref": "#/components/schemas/AnthropicCacheControlDirective"
+              },
+              "content": {
+                "$ref": "#/components/schemas/MessagesMcpToolResultBlockContent"
+              },
+              "is_error": {
+                "type": "boolean"
+              },
+              "tool_use_id": {
+                "type": "string"
+              },
+              "type": {
+                "$ref": "#/components/schemas/McpToolResultType"
+              }
+            },
+            "description": "MCP tool result block paired with a prior \u0060mcp_tool_use\u0060 block for replay.",
+            "example": {
+              "content": "Sunny, 21C",
+              "is_error": false,
+              "tool_use_id": "mcptoolu_01abc",
+              "type": "mcp_tool_result"
+            }
+          }
+        ]
+      },
       "MessagesRequestContextManagementEditsItemOneOf1TriggerAnthropicInputTokensTrigger": {
         "allOf": [
           {
@@ -129492,6 +130255,38 @@
             }
           }
         ]
+      }
+    },
+    "responses": {
+      "SpeechSeparatedTracks": {
+        "description": "Speech request with \u0060separate_tracks\u0060: one entry per separated track, each with base64 audio or a signed download URL.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SpeechSeparatedTracksResponse"
+            }
+          }
+        }
+      },
+      "SpeechTimedAudio": {
+        "description": "Speech request with \u0060timestamp_granularities\u0060: base64 audio plus the requested timings.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SpeechTimedAudioResponse"
+            }
+          }
+        }
+      },
+      "SpeechTimedUrl": {
+        "description": "Speech request with \u0060timestamp_granularities\u0060 and \u0060output_delivery: url\u0060: the signed download URL plus the requested timings.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SpeechTimedUrlResponse"
+            }
+          }
+        }
       }
     },
     "securitySchemes": {
@@ -130198,6 +130993,41 @@
         "type": "input_tokens",
         "value": 100000
       }
+    },
+    "AnthropicServiceTier": {
+      "example": "standard",
+      "anyOf": [
+        {
+          "enum": [
+            "standard",
+            "priority",
+            "batch"
+          ],
+          "type": "string",
+          "example": "standard",
+          "x-ms-enum": {
+            "name": "AnthropicServiceTier",
+            "modelAsString": false,
+            "values": [
+              {
+                "value": "standard",
+                "name": "Standard"
+              },
+              {
+                "value": "priority",
+                "name": "Priority"
+              },
+              {
+                "value": "batch",
+                "name": "Batch"
+              }
+            ]
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "AnthropicToolUsesTrigger": {
       "required": [
@@ -135346,6 +136176,76 @@
         "type": "error"
       }
     },
+    "MessagesMcpToolResultBlock": {
+      "required": [
+        "type",
+        "tool_use_id"
+      ],
+      "type": "object",
+      "properties": {
+        "cache_control": {
+          "description": "Enable automatic prompt caching. When set at the top level, the system automatically applies cache breakpoints to the last cacheable block in the request. When set on an individual content block, it marks an explicit cache breakpoint; block-level markers also work on OpenAI models that support explicit prompt caching \u2014 OpenRouter converts them to the provider\u0027s native format.",
+          "$ref": "#/components/schemas/AnthropicCacheControlDirective"
+        },
+        "content": {
+          "$ref": "#/components/schemas/MessagesMcpToolResultBlockContent"
+        },
+        "is_error": {
+          "type": "boolean"
+        },
+        "tool_use_id": {
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/components/schemas/McpToolResultType"
+        }
+      },
+      "description": "MCP tool result block paired with a prior \u0060mcp_tool_use\u0060 block for replay.",
+      "example": {
+        "content": "Sunny, 21C",
+        "is_error": false,
+        "tool_use_id": "mcptoolu_01abc",
+        "type": "mcp_tool_result"
+      }
+    },
+    "MessagesMcpToolUseBlock": {
+      "required": [
+        "type",
+        "id",
+        "name",
+        "server_name"
+      ],
+      "type": "object",
+      "properties": {
+        "cache_control": {
+          "description": "Enable automatic prompt caching. When set at the top level, the system automatically applies cache breakpoints to the last cacheable block in the request. When set on an individual content block, it marks an explicit cache breakpoint; block-level markers also work on OpenAI models that support explicit prompt caching \u2014 OpenRouter converts them to the provider\u0027s native format.",
+          "$ref": "#/components/schemas/AnthropicCacheControlDirective"
+        },
+        "id": {
+          "type": "string"
+        },
+        "input": {},
+        "name": {
+          "type": "string"
+        },
+        "server_name": {
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/components/schemas/McpToolUseType"
+        }
+      },
+      "description": "MCP tool call emitted by an upstream Anthropic assistant turn for replay.",
+      "example": {
+        "id": "mcptoolu_01abc",
+        "input": {
+          "city": "Paris"
+        },
+        "name": "get_forecast",
+        "server_name": "weather",
+        "type": "mcp_tool_use"
+      }
+    },
     "MessagesPingEvent": {
       "required": [
         "type"
@@ -135847,8 +136747,15 @@
           "created": 1692901234,
           "default_parameters": null,
           "description": "GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.",
+          "endpoints": [
+            "/api/v1/chat/completions",
+            "/api/v1/completions",
+            "/api/v1/messages",
+            "/api/v1/responses"
+          ],
           "expiration_date": null,
           "id": "openai/gpt-4",
+          "is_open_weight": false,
           "knowledge_cutoff": null,
           "links": {
             "details": "/api/v1/models/openai/gpt-4/endpoints"
@@ -137677,6 +138584,37 @@
             "$ref": "#/components/schemas/ScalarFilterValue"
           }
         }
+      }
+    },
+    "SpeechSignedUrlResponse": {
+      "required": [
+        "url",
+        "expires_at",
+        "media_type"
+      ],
+      "type": "object",
+      "properties": {
+        "expires_at": {
+          "type": "integer",
+          "description": "Unix timestamp (seconds) when the signed download URL expires.",
+          "example": 1748458800
+        },
+        "media_type": {
+          "type": "string",
+          "description": "MIME type of the generated audio (for example \u0060audio/mpeg\u0060 for mp3 or \u0060audio/pcm;rate=24000;channels=1\u0060 for pcm).",
+          "example": "audio/mpeg"
+        },
+        "url": {
+          "type": "string",
+          "description": "Signed download URL for the generated audio, valid until \u0060expires_at\u0060 (up to 24 hours).",
+          "example": "https://openrouter.ai/api/v1/audio/speech/media/abcdefghijklmnopqrstuvwxyz0123456789abcdefg"
+        }
+      },
+      "description": "JSON response containing a signed download URL for generated speech audio.",
+      "example": {
+        "expires_at": 1748458800,
+        "media_type": "audio/mpeg",
+        "url": "https://openrouter.ai/api/v1/audio/speech/media/abcdefghijklmnopqrstuvwxyz0123456789abcdefg"
       }
     },
     "StopServerToolsWhen": {
@@ -139601,6 +140539,19 @@
         }
       }
     },
+    "MessagesRequestSystem": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/AnthropicTextBlockParam"
+          }
+        }
+      ]
+    },
     "MessagesResultAllOf2": {
       "type": "object",
       "properties": {
@@ -140651,6 +141602,25 @@
     "SpeechRequestProviderOrderItem": {
       "type": "string",
       "x-client-inline-scalar": true
+    },
+    "SpeechTimedUrlResponseAllOf2": {
+      "type": "object",
+      "properties": {
+        "characters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/SpeechTimestamp"
+          },
+          "description": "Character timings, present when \u0060timestamp_granularities\u0060 includes \u0060character\u0060."
+        },
+        "words": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/SpeechTimestamp"
+          },
+          "description": "Word timings, present when \u0060timestamp_granularities\u0060 includes \u0060word\u0060. Grouped from character timings by splitting on whitespace, so unspaced scripts (such as Japanese or Chinese) may return one span per unspaced run."
+        }
+      }
     },
     "StreamEventsResponseCompletedAllOf2": {
       "type": "object",
@@ -142119,20 +143089,6 @@
           "items": {
             "$ref": "#/components/schemas/ServerToolNativeModel"
           }
-        }
-      }
-    },
-    "BatchResultResponseBodyAnyOf3UsageAllOf2": {
-      "type": "object",
-      "properties": {
-        "iterations": {
-          "type": "array",
-          "items": {
-            "$ref": "#/components/schemas/AnthropicUsageIteration"
-          }
-        },
-        "speed": {
-          "$ref": "#/components/schemas/AnthropicSpeed"
         }
       }
     },

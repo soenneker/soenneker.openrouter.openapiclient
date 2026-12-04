@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.OpenRouter.OpenApiClient.Models
 {
     /// <summary>
-    /// Composed type wrapper for classes <see cref="global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechInputModalityOneOf1"/>, <see cref="global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechInputModalityOneOf2"/>, <see cref="global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechInputModalityOneOf3"/>
+    /// Composed type wrapper for classes <see cref="global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechInputModalityOneOf1"/>, <see cref="global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechInputModalityOneOf2"/>, <see cref="global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechInputModalityOneOf3"/>, <see cref="global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechInputModalityOneOf4"/>
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SpeechInputModality : IComposedTypeWrapper, IParsable
@@ -42,6 +42,14 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 #else
         public global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechInputModalityOneOf3 SpeechInputModalityOneOf3 { get; set; }
 #endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechInputModalityOneOf4"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechInputModalityOneOf4? SpeechInputModalityOneOf4 { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechInputModalityOneOf4 SpeechInputModalityOneOf4 { get; set; }
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -64,21 +72,28 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             {
                 
             }
+            else if("video".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
             
             var unionPayload = parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue);
-            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema17453(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema17461(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema17468(unionPayload) } : null;
+            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema17540(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema17548(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema17555(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema17567(unionPayload) } : null;
             bool? matchesUnionBranch0 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![0] : (bool?)false;
             bool? matchesUnionBranch1 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![1] : (bool?)false;
             bool? matchesUnionBranch2 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![2] : (bool?)false;
+            bool? matchesUnionBranch3 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![3] : (bool?)false;
             int matchingUnionBranches = 0;
             if (matchesUnionBranch0 != false) matchingUnionBranches++;
             if (matchesUnionBranch1 != false) matchingUnionBranches++;
             if (matchesUnionBranch2 != false) matchingUnionBranches++;
-            bool noSelectedUnionBranch = result.SpeechInputModalityOneOf1 == null && result.SpeechInputModalityOneOf2 == null && result.SpeechInputModalityOneOf3 == null;
+            if (matchesUnionBranch3 != false) matchingUnionBranches++;
+            bool noSelectedUnionBranch = result.SpeechInputModalityOneOf1 == null && result.SpeechInputModalityOneOf2 == null && result.SpeechInputModalityOneOf3 == null && result.SpeechInputModalityOneOf4 == null;
             if (noSelectedUnionBranch && matchesUnionBranch0 == true && matchingUnionBranches == 1) result.SpeechInputModalityOneOf1 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechInputModalityOneOf1(), parseNode);
             if (noSelectedUnionBranch && matchesUnionBranch1 == true && matchingUnionBranches == 1) result.SpeechInputModalityOneOf2 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechInputModalityOneOf2(), parseNode);
             if (noSelectedUnionBranch && matchesUnionBranch2 == true && matchingUnionBranches == 1) result.SpeechInputModalityOneOf3 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechInputModalityOneOf3(), parseNode);
-            if (result.SpeechInputModalityOneOf1 == null && result.SpeechInputModalityOneOf2 == null && result.SpeechInputModalityOneOf3 == null) result.UnrecognizedValue = unionPayload;
+            if (noSelectedUnionBranch && matchesUnionBranch3 == true && matchingUnionBranches == 1) result.SpeechInputModalityOneOf4 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechInputModalityOneOf4(), parseNode);
+            if (result.SpeechInputModalityOneOf1 == null && result.SpeechInputModalityOneOf2 == null && result.SpeechInputModalityOneOf3 == null && result.SpeechInputModalityOneOf4 == null) result.UnrecognizedValue = unionPayload;
 return result;
         }
         /// <summary>
@@ -101,6 +116,10 @@ return result;
             {
                 return SpeechInputModalityOneOf3.GetFieldDeserializers();
             }
+            else if(SpeechInputModalityOneOf4 != null)
+            {
+                return SpeechInputModalityOneOf4.GetFieldDeserializers();
+            }
             return new Dictionary<string, Action<IParseNode>>();
         }
         /// <summary>
@@ -110,14 +129,16 @@ return result;
         public virtual void Serialize(ISerializationWriter writer)
         {
             if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
-            if (SpeechInputModalityOneOf1 == null && SpeechInputModalityOneOf2 == null && SpeechInputModalityOneOf3 == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
+            if (SpeechInputModalityOneOf1 == null && SpeechInputModalityOneOf2 == null && SpeechInputModalityOneOf3 == null && SpeechInputModalityOneOf4 == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
             int selectedUnionBranches = 0;
             if (SpeechInputModalityOneOf1 != null) selectedUnionBranches++;
             if (SpeechInputModalityOneOf2 != null) selectedUnionBranches++;
             if (SpeechInputModalityOneOf3 != null) selectedUnionBranches++;
+            if (SpeechInputModalityOneOf4 != null) selectedUnionBranches++;
             if (SpeechInputModalityOneOf1 != null && selectedUnionBranches == 1) { if (SpeechInputModalityOneOf1 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SpeechInputModalityOneOf1); return; }
             if (SpeechInputModalityOneOf2 != null && selectedUnionBranches == 1) { if (SpeechInputModalityOneOf2 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SpeechInputModalityOneOf2); return; }
             if (SpeechInputModalityOneOf3 != null && selectedUnionBranches == 1) { if (SpeechInputModalityOneOf3 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SpeechInputModalityOneOf3); return; }
+            if (SpeechInputModalityOneOf4 != null && selectedUnionBranches == 1) { if (SpeechInputModalityOneOf4 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SpeechInputModalityOneOf4); return; }
 
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             if(SpeechInputModalityOneOf1 != null)
@@ -134,6 +155,11 @@ return result;
             {
                 if (SpeechInputModalityOneOf3 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
                 writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechInputModalityOneOf3>(null, SpeechInputModalityOneOf3);
+            }
+            else if(SpeechInputModalityOneOf4 != null)
+            {
+                if (SpeechInputModalityOneOf4 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechInputModalityOneOf4>(null, SpeechInputModalityOneOf4);
             }
         }
     }

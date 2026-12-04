@@ -270,12 +270,12 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <summary>The system property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.OpenRouter.OpenApiClient.Models.MessagesRequestSystem? System { get => _explicitNullValueSystem; set { _explicitNullValueSystem = value; AdditionalData?.Remove("system"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("system"); else _explicitNullProperties?.Remove("system"); } }
-        private global::Soenneker.OpenRouter.OpenApiClient.Models.MessagesRequestSystem? _explicitNullValueSystem = default!;
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.MessagesMcpToolResultBlockContent? System { get => _explicitNullValueSystem; set { _explicitNullValueSystem = value; AdditionalData?.Remove("system"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("system"); else _explicitNullProperties?.Remove("system"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.MessagesMcpToolResultBlockContent? _explicitNullValueSystem = default!;
 #nullable restore
 #else
-        public global::Soenneker.OpenRouter.OpenApiClient.Models.MessagesRequestSystem System { get => _explicitNullValueSystem; set { _explicitNullValueSystem = value; AdditionalData?.Remove("system"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("system"); else _explicitNullProperties?.Remove("system"); } }
-        private global::Soenneker.OpenRouter.OpenApiClient.Models.MessagesRequestSystem _explicitNullValueSystem = default!;
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.MessagesMcpToolResultBlockContent System { get => _explicitNullValueSystem; set { _explicitNullValueSystem = value; AdditionalData?.Remove("system"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("system"); else _explicitNullProperties?.Remove("system"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.MessagesMcpToolResultBlockContent _explicitNullValueSystem = default!;
 #endif
         /// <summary>The temperature property</summary>
         public double? Temperature { get => _explicitNullValueTemperature; set { _explicitNullValueTemperature = value; AdditionalData?.Remove("temperature"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("temperature"); else _explicitNullProperties?.Remove("temperature"); } }
@@ -381,7 +381,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 { "stop_sequences", n => { StopSequences = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "stop_server_tools_when", n => { StopServerToolsWhen = n.GetCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.StopServerToolsWhenCondition>(global::Soenneker.OpenRouter.OpenApiClient.Models.StopServerToolsWhenCondition.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "stream", n => { Stream = n.GetBoolValue(); } },
-                { "system", n => { System = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.MessagesRequestSystem>(global::Soenneker.OpenRouter.OpenApiClient.Models.MessagesRequestSystem.CreateFromDiscriminatorValue); } },
+                { "system", n => { System = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.MessagesMcpToolResultBlockContent>(global::Soenneker.OpenRouter.OpenApiClient.Models.MessagesMcpToolResultBlockContent.CreateFromDiscriminatorValue); } },
                 { "temperature", n => { Temperature = n.GetDoubleValue(); } },
                 { "thinking", n => { Thinking = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.MessagesRequestThinking>(global::Soenneker.OpenRouter.OpenApiClient.Models.MessagesRequestThinking.CreateFromDiscriminatorValue); } },
                 { "tool_choice", n => { ToolChoice = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.MessagesRequestToolChoice>(global::Soenneker.OpenRouter.OpenApiClient.Models.MessagesRequestToolChoice.CreateFromDiscriminatorValue); } },
@@ -419,7 +419,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteCollectionOfPrimitiveValues<string>("stop_sequences", StopSequences);
             writer.WriteCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.StopServerToolsWhenCondition>("stop_server_tools_when", StopServerToolsWhen);
             writer.WriteBoolValue("stream", Stream);
-            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.MessagesRequestSystem>("system", System);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.MessagesMcpToolResultBlockContent>("system", System);
             writer.WriteDoubleValue("temperature", Temperature);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.MessagesRequestThinking>("thinking", Thinking);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.MessagesRequestToolChoice>("tool_choice", ToolChoice);

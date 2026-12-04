@@ -55,6 +55,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 "compaction" => new global::Soenneker.OpenRouter.OpenApiClient.Models.MessagesMessageParamContentAnyOf2ItemOneOf11Variant(),
                 "document" => new global::Soenneker.OpenRouter.OpenApiClient.Models.MessagesMessageParamContentAnyOf2ItemAnthropicDocumentBlockParam(),
                 "image" => new global::Soenneker.OpenRouter.OpenApiClient.Models.MessagesMessageParamContentAnyOf2ItemAnthropicImageBlockParam(),
+                "mcp_tool_result" => new global::Soenneker.OpenRouter.OpenApiClient.Models.MessagesMessageParamContentAnyOf2ItemMessagesMcpToolResultBlock(),
+                "mcp_tool_use" => new global::Soenneker.OpenRouter.OpenApiClient.Models.MessagesMessageParamContentAnyOf2ItemMessagesMcpToolUseBlock(),
                 "openrouter_bash_tool_result" => new global::Soenneker.OpenRouter.OpenApiClient.Models.MessagesMessageParamContentAnyOf2ItemMessagesBashToolResultBlock(),
                 "openrouter_shell_tool_result" => new global::Soenneker.OpenRouter.OpenApiClient.Models.MessagesMessageParamContentAnyOf2ItemMessagesShellToolResultBlock(),
                 "openrouter_tool_search_result" => new global::Soenneker.OpenRouter.OpenApiClient.Models.MessagesMessageParamContentAnyOf2ItemOrAnthropicToolSearchResultParam(),

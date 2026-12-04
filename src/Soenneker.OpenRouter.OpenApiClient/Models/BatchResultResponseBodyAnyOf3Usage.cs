@@ -23,10 +23,18 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("cache_creation_input_tokens") is { } nullNodeCacheCreationInputTokens && nullNodeCacheCreationInputTokens.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CacheCreationInputTokens = null;
             if (parseNode.GetChildNode("cache_read_input_tokens") is null) { _explicitNullValueCacheReadInputTokens = default!; _explicitNullProperties?.Remove("cache_read_input_tokens"); }
             else if (parseNode.GetChildNode("cache_read_input_tokens") is { } nullNodeCacheReadInputTokens && nullNodeCacheReadInputTokens.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CacheReadInputTokens = null;
+            if (parseNode.GetChildNode("cost") is null) { _explicitNullValueCost = default!; _explicitNullProperties?.Remove("cost"); }
+            else if (parseNode.GetChildNode("cost") is { } nullNodeCost && nullNodeCost.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Cost = null;
+            if (parseNode.GetChildNode("cost_details") is null) { _explicitNullValueCostDetails = default!; _explicitNullProperties?.Remove("cost_details"); }
+            else if (parseNode.GetChildNode("cost_details") is { } nullNodeCostDetails && nullNodeCostDetails.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CostDetails = null;
+            if (parseNode.GetChildNode("deferred_tools_details") is null) { _explicitNullValueDeferredToolsDetails = default!; _explicitNullProperties?.Remove("deferred_tools_details"); }
+            else if (parseNode.GetChildNode("deferred_tools_details") is { } nullNodeDeferredToolsDetails && nullNodeDeferredToolsDetails.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DeferredToolsDetails = null;
             if (parseNode.GetChildNode("inference_geo") is null) { _explicitNullValueInferenceGeo = default!; _explicitNullProperties?.Remove("inference_geo"); }
             else if (parseNode.GetChildNode("inference_geo") is { } nullNodeInferenceGeo && nullNodeInferenceGeo.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InferenceGeo = null;
             if (parseNode.GetChildNode("input_tokens") is null) { _explicitNullValueInputTokens = default!; _explicitNullProperties?.Remove("input_tokens"); }
             else if (parseNode.GetChildNode("input_tokens") is { } nullNodeInputTokens && nullNodeInputTokens.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InputTokens = null;
+            if (parseNode.GetChildNode("is_byok") is null) { _explicitNullValueIsByok = default!; _explicitNullProperties?.Remove("is_byok"); }
+            else if (parseNode.GetChildNode("is_byok") is { } nullNodeIsByok && nullNodeIsByok.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsByok = null;
             if (parseNode.GetChildNode("iterations") is null) { _explicitNullValueIterations = default!; _explicitNullProperties?.Remove("iterations"); }
             else if (parseNode.GetChildNode("iterations") is { } nullNodeIterations && nullNodeIterations.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Iterations = null;
             if (parseNode.GetChildNode("output_tokens") is null) { _explicitNullValueOutputTokens = default!; _explicitNullProperties?.Remove("output_tokens"); }
@@ -59,6 +67,29 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <summary>The cache_read_input_tokens property</summary>
         public int? CacheReadInputTokens { get => _explicitNullValueCacheReadInputTokens; set { _explicitNullValueCacheReadInputTokens = value; AdditionalData?.Remove("cache_read_input_tokens"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cache_read_input_tokens"); else _explicitNullProperties?.Remove("cache_read_input_tokens"); } }
         private int? _explicitNullValueCacheReadInputTokens = default!;
+        /// <summary>The cost property</summary>
+        public double? Cost { get => _explicitNullValueCost; set { _explicitNullValueCost = value; AdditionalData?.Remove("cost"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cost"); else _explicitNullProperties?.Remove("cost"); } }
+        private double? _explicitNullValueCost = default!;
+        /// <summary>Breakdown of upstream inference costs</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.CostDetails? CostDetails { get => _explicitNullValueCostDetails; set { _explicitNullValueCostDetails = value; AdditionalData?.Remove("cost_details"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cost_details"); else _explicitNullProperties?.Remove("cost_details"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.CostDetails? _explicitNullValueCostDetails = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.CostDetails CostDetails { get => _explicitNullValueCostDetails; set { _explicitNullValueCostDetails = value; AdditionalData?.Remove("cost_details"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cost_details"); else _explicitNullProperties?.Remove("cost_details"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.CostDetails _explicitNullValueCostDetails = default!;
+#endif
+        /// <summary>The deferred_tools_details property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf3UsageDeferredToolsDetails? DeferredToolsDetails { get => _explicitNullValueDeferredToolsDetails; set { _explicitNullValueDeferredToolsDetails = value; AdditionalData?.Remove("deferred_tools_details"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deferred_tools_details"); else _explicitNullProperties?.Remove("deferred_tools_details"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf3UsageDeferredToolsDetails? _explicitNullValueDeferredToolsDetails = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf3UsageDeferredToolsDetails DeferredToolsDetails { get => _explicitNullValueDeferredToolsDetails; set { _explicitNullValueDeferredToolsDetails = value; AdditionalData?.Remove("deferred_tools_details"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deferred_tools_details"); else _explicitNullProperties?.Remove("deferred_tools_details"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf3UsageDeferredToolsDetails _explicitNullValueDeferredToolsDetails = default!;
+#endif
         /// <summary>The inference_geo property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -72,6 +103,9 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <summary>The input_tokens property</summary>
         public int? InputTokens { get => _explicitNullValueInputTokens; set { _explicitNullValueInputTokens = value; AdditionalData?.Remove("input_tokens"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("input_tokens"); else _explicitNullProperties?.Remove("input_tokens"); } }
         private int? _explicitNullValueInputTokens = default!;
+        /// <summary>The is_byok property</summary>
+        public bool? IsByok { get => _explicitNullValueIsByok; set { _explicitNullValueIsByok = value; AdditionalData?.Remove("is_byok"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_byok"); else _explicitNullProperties?.Remove("is_byok"); } }
+        private bool? _explicitNullValueIsByok = default!;
         /// <summary>The iterations property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -98,22 +132,22 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <summary>The server_tool_use property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicServerToolUsage? ServerToolUse { get => _explicitNullValueServerToolUse; set { _explicitNullValueServerToolUse = value; AdditionalData?.Remove("server_tool_use"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("server_tool_use"); else _explicitNullProperties?.Remove("server_tool_use"); } }
-        private global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicServerToolUsage? _explicitNullValueServerToolUse = default!;
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.OrAnthropicServerToolUsage? ServerToolUse { get => _explicitNullValueServerToolUse; set { _explicitNullValueServerToolUse = value; AdditionalData?.Remove("server_tool_use"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("server_tool_use"); else _explicitNullProperties?.Remove("server_tool_use"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.OrAnthropicServerToolUsage? _explicitNullValueServerToolUse = default!;
 #nullable restore
 #else
-        public global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicServerToolUsage ServerToolUse { get => _explicitNullValueServerToolUse; set { _explicitNullValueServerToolUse = value; AdditionalData?.Remove("server_tool_use"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("server_tool_use"); else _explicitNullProperties?.Remove("server_tool_use"); } }
-        private global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicServerToolUsage _explicitNullValueServerToolUse = default!;
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.OrAnthropicServerToolUsage ServerToolUse { get => _explicitNullValueServerToolUse; set { _explicitNullValueServerToolUse = value; AdditionalData?.Remove("server_tool_use"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("server_tool_use"); else _explicitNullProperties?.Remove("server_tool_use"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.OrAnthropicServerToolUsage _explicitNullValueServerToolUse = default!;
 #endif
         /// <summary>The service_tier property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicServiceTier? ServiceTier { get => _explicitNullValueServiceTier; set { _explicitNullValueServiceTier = value; AdditionalData?.Remove("service_tier"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("service_tier"); else _explicitNullProperties?.Remove("service_tier"); } }
-        private global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicServiceTier? _explicitNullValueServiceTier = default!;
+        public string? ServiceTier { get => _explicitNullValueServiceTier; set { _explicitNullValueServiceTier = value; AdditionalData?.Remove("service_tier"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("service_tier"); else _explicitNullProperties?.Remove("service_tier"); } }
+        private string? _explicitNullValueServiceTier = default!;
 #nullable restore
 #else
-        public global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicServiceTier ServiceTier { get => _explicitNullValueServiceTier; set { _explicitNullValueServiceTier = value; AdditionalData?.Remove("service_tier"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("service_tier"); else _explicitNullProperties?.Remove("service_tier"); } }
-        private global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicServiceTier _explicitNullValueServiceTier = default!;
+        public string ServiceTier { get => _explicitNullValueServiceTier; set { _explicitNullValueServiceTier = value; AdditionalData?.Remove("service_tier"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("service_tier"); else _explicitNullProperties?.Remove("service_tier"); } }
+        private string _explicitNullValueServiceTier = default!;
 #endif
         /// <summary>The speed property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -148,18 +182,22 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(15)
             {
                 { "cache_creation", n => { CacheCreation = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicCacheCreation>(global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicCacheCreation.CreateFromDiscriminatorValue); } },
                 { "cache_creation_input_tokens", n => { CacheCreationInputTokens = n.GetIntValue(); } },
                 { "cache_read_input_tokens", n => { CacheReadInputTokens = n.GetIntValue(); } },
+                { "cost", n => { Cost = n.GetDoubleValue(); } },
+                { "cost_details", n => { CostDetails = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.CostDetails>(global::Soenneker.OpenRouter.OpenApiClient.Models.CostDetails.CreateFromDiscriminatorValue); } },
+                { "deferred_tools_details", n => { DeferredToolsDetails = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf3UsageDeferredToolsDetails>(global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf3UsageDeferredToolsDetails.CreateFromDiscriminatorValue); } },
                 { "inference_geo", n => { InferenceGeo = n.GetStringValue(); } },
                 { "input_tokens", n => { InputTokens = n.GetIntValue(); } },
+                { "is_byok", n => { IsByok = n.GetBoolValue(); } },
                 { "iterations", n => { Iterations = n.GetCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicUsageIteration>(global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicUsageIteration.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "output_tokens", n => { OutputTokens = n.GetIntValue(); } },
                 { "output_tokens_details", n => { OutputTokensDetails = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicOutputTokensDetails>(global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicOutputTokensDetails.CreateFromDiscriminatorValue); } },
-                { "server_tool_use", n => { ServerToolUse = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicServerToolUsage>(global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicServerToolUsage.CreateFromDiscriminatorValue); } },
-                { "service_tier", n => { ServiceTier = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicServiceTier>(global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicServiceTier.CreateFromDiscriminatorValue); } },
+                { "server_tool_use", n => { ServerToolUse = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.OrAnthropicServerToolUsage>(global::Soenneker.OpenRouter.OpenApiClient.Models.OrAnthropicServerToolUsage.CreateFromDiscriminatorValue); } },
+                { "service_tier", n => { ServiceTier = n.GetStringValue(); } },
                 { "speed", n => { Speed = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicSpeed>(global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicSpeed.CreateFromDiscriminatorValue); } },
             };
         }
@@ -173,13 +211,17 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicCacheCreation>("cache_creation", CacheCreation);
             writer.WriteIntValue("cache_creation_input_tokens", CacheCreationInputTokens);
             writer.WriteIntValue("cache_read_input_tokens", CacheReadInputTokens);
+            writer.WriteDoubleValue("cost", Cost);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.CostDetails>("cost_details", CostDetails);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf3UsageDeferredToolsDetails>("deferred_tools_details", DeferredToolsDetails);
             writer.WriteStringValue("inference_geo", InferenceGeo);
             writer.WriteIntValue("input_tokens", InputTokens);
+            writer.WriteBoolValue("is_byok", IsByok);
             writer.WriteCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicUsageIteration>("iterations", Iterations);
             writer.WriteIntValue("output_tokens", OutputTokens);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicOutputTokensDetails>("output_tokens_details", OutputTokensDetails);
-            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicServerToolUsage>("server_tool_use", ServerToolUse);
-            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicServiceTier>("service_tier", ServiceTier);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.OrAnthropicServerToolUsage>("server_tool_use", ServerToolUse);
+            writer.WriteStringValue("service_tier", ServiceTier);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.AnthropicSpeed>("speed", Speed);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
