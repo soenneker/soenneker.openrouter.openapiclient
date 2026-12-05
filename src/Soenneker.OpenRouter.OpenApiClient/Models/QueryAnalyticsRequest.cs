@@ -17,6 +17,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("api_key_tag_key") is null) { _explicitNullValueApiKeyTagKey = default!; _explicitNullProperties?.Remove("api_key_tag_key"); }
+            else if (parseNode.GetChildNode("api_key_tag_key") is { } nullNodeApiKeyTagKey && nullNodeApiKeyTagKey.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ApiKeyTagKey = null;
             if (parseNode.GetChildNode("classifier_dimensions") is null) { _explicitNullValueClassifierDimensions = default!; _explicitNullProperties?.Remove("classifier_dimensions"); }
             else if (parseNode.GetChildNode("classifier_dimensions") is { } nullNodeClassifierDimensions && nullNodeClassifierDimensions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ClassifierDimensions = null;
             if (parseNode.GetChildNode("classifier_filters") is null) { _explicitNullValueClassifierFilters = default!; _explicitNullProperties?.Remove("classifier_filters"); }
@@ -41,6 +43,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Tag key to group by when `dimensions` includes `api_key_tag`, e.g. `team`. Each API key has at most one value per tag key, so groups do not overlap: keys with the tag group under its value, and keys with the tag but no value under the key name. Keys without the tag are left out of the results. Without this field, each `key:value` tag is its own group and a key with several tags counts toward each.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ApiKeyTagKey { get => _explicitNullValueApiKeyTagKey; set { _explicitNullValueApiKeyTagKey = value; AdditionalData?.Remove("api_key_tag_key"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("api_key_tag_key"); else _explicitNullProperties?.Remove("api_key_tag_key"); } }
+        private string? _explicitNullValueApiKeyTagKey = default!;
+#nullable restore
+#else
+        public string ApiKeyTagKey { get => _explicitNullValueApiKeyTagKey; set { _explicitNullValueApiKeyTagKey = value; AdditionalData?.Remove("api_key_tag_key"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("api_key_tag_key"); else _explicitNullProperties?.Remove("api_key_tag_key"); } }
+        private string _explicitNullValueApiKeyTagKey = default!;
+#endif
         /// <summary>Group results by custom classifier tags, breaking down metrics by the specified dimension values. Requires an active classifier on the workspace.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -150,8 +162,9 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(10)
+            return new Dictionary<string, Action<IParseNode>>(11)
             {
+                { "api_key_tag_key", n => { ApiKeyTagKey = n.GetStringValue(); } },
                 { "classifier_dimensions", n => { ClassifierDimensions = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.QueryAnalyticsRequestClassifierDimensions>(global::Soenneker.OpenRouter.OpenApiClient.Models.QueryAnalyticsRequestClassifierDimensions.CreateFromDiscriminatorValue); } },
                 { "classifier_filters", n => { ClassifierFilters = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.QueryAnalyticsRequestClassifierFilters>(global::Soenneker.OpenRouter.OpenApiClient.Models.QueryAnalyticsRequestClassifierFilters.CreateFromDiscriminatorValue); } },
                 { "dimensions", n => { Dimensions = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -171,6 +184,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("api_key_tag_key", ApiKeyTagKey);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.QueryAnalyticsRequestClassifierDimensions>("classifier_dimensions", ClassifierDimensions);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.QueryAnalyticsRequestClassifierFilters>("classifier_filters", ClassifierFilters);
             writer.WriteCollectionOfPrimitiveValues<string>("dimensions", Dimensions);

@@ -47,7 +47,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Batches
         {
         }
         /// <summary>
-        /// Lists batches in the workspace of the authenticating API key, newest first. To fetch the next page, pass the previous page&apos;s `last_id` as `after`. List items omit `results`. Use `GET /batches/{id}` to get them. See the [Batch API Quickstart](https://openrouter.ai/docs/batch-quickstart).
+        /// Lists batches in the workspace of the authenticating API key, newest first. To fetch the next page, pass the previous page&apos;s `last_id` as `after`. In list items, `results` is always `null`. Use `GET /batches/{id}` to retrieve results. See the [Batch API Quickstart](https://openrouter.ai/docs/batch-quickstart).
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenRouter.OpenApiClient.Models.BatchListResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -125,7 +125,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Batches
             return await RequestAdapter.SendAsync<global::Soenneker.OpenRouter.OpenApiClient.Models.BatchObject>(requestInfo, global::Soenneker.OpenRouter.OpenApiClient.Models.BatchObject.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists batches in the workspace of the authenticating API key, newest first. To fetch the next page, pass the previous page&apos;s `last_id` as `after`. List items omit `results`. Use `GET /batches/{id}` to get them. See the [Batch API Quickstart](https://openrouter.ai/docs/batch-quickstart).
+        /// Lists batches in the workspace of the authenticating API key, newest first. To fetch the next page, pass the previous page&apos;s `last_id` as `after`. In list items, `results` is always `null`. Use `GET /batches/{id}` to retrieve results. See the [Batch API Quickstart](https://openrouter.ai/docs/batch-quickstart).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -175,7 +175,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Batches
             return new global::Soenneker.OpenRouter.OpenApiClient.Batches.BatchesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists batches in the workspace of the authenticating API key, newest first. To fetch the next page, pass the previous page&apos;s `last_id` as `after`. List items omit `results`. Use `GET /batches/{id}` to get them. See the [Batch API Quickstart](https://openrouter.ai/docs/batch-quickstart).
+        /// Lists batches in the workspace of the authenticating API key, newest first. To fetch the next page, pass the previous page&apos;s `last_id` as `after`. In list items, `results` is always `null`. Use `GET /batches/{id}` to retrieve results. See the [Batch API Quickstart](https://openrouter.ai/docs/batch-quickstart).
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class BatchesRequestBuilderGetQueryParameters 

@@ -35,7 +35,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Keys
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public KeysRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/keys{?creator_user_id*,include_disabled*,include_expired*,offset*,workspace_id*}", pathParameters)
+        public KeysRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/keys{?creator_user_id*,include_disabled*,include_expired*,offset*,tag*,workspace_id*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,7 +43,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Keys
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public KeysRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/keys{?creator_user_id*,include_disabled*,include_expired*,offset*,workspace_id*}", rawUrl)
+        public KeysRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/keys{?creator_user_id*,include_disabled*,include_expired*,offset*,tag*,workspace_id*}", rawUrl)
         {
         }
         /// <summary>
@@ -205,6 +205,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Keys
             /// <summary>Number of API keys to skip for pagination</summary>
             [QueryParameter("offset")]
             public int? Offset { get; set; }
+            /// <summary>Only return API keys with this tag: `team` matches the tag key with any value, `team:billing` that exact value (case-insensitive).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("tag")]
+            public string? Tag { get; set; }
+#nullable restore
+#else
+            [QueryParameter("tag")]
+            public string Tag { get; set; }
+#endif
             /// <summary>Filter API keys by workspace ID. By default an organization-scoped management key gets the default workspace; a workspace-scoped management key always gets its own workspace and cannot list another.</summary>
             [QueryParameter("workspace_id")]
             public Guid? WorkspaceId { get; set; }
