@@ -23,6 +23,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("allowed_tools") is { } nullNodeAllowedTools && nullNodeAllowedTools.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AllowedTools = null;
             if (parseNode.GetChildNode("authorization") is null) { _explicitNullValueAuthorization = default!; _explicitNullProperties?.Remove("authorization"); }
             else if (parseNode.GetChildNode("authorization") is { } nullNodeAuthorization && nullNodeAuthorization.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Authorization = null;
+            if (parseNode.GetChildNode("connection_id") is null) { _explicitNullValueConnectionId = default!; _explicitNullProperties?.Remove("connection_id"); }
+            else if (parseNode.GetChildNode("connection_id") is { } nullNodeConnectionId && nullNodeConnectionId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConnectionId = null;
             if (parseNode.GetChildNode("connector_id") is null) { _explicitNullValueConnectorId = default!; _explicitNullProperties?.Remove("connector_id"); }
             else if (parseNode.GetChildNode("connector_id") is { } nullNodeConnectorId && nullNodeConnectorId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConnectorId = null;
             if (parseNode.GetChildNode("headers") is null) { _explicitNullValueHeaders = default!; _explicitNullProperties?.Remove("headers"); }
@@ -56,6 +58,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 #else
         public string Authorization { get => _explicitNullValueAuthorization; set { _explicitNullValueAuthorization = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("authorization"); else _explicitNullProperties?.Remove("authorization"); } }
         private string _explicitNullValueAuthorization = default!;
+#endif
+        /// <summary>ID (a UUID) of an MCP connection stored in the caller&apos;s workspace, used instead of server_url, authorization and headers. OpenRouter reaches the connection&apos;s server with its stored credential, which never leaves OpenRouter&apos;s vault. Needs deferred_tools. Not yet available: a request naming one is refused until stored connections are enabled.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ConnectionId { get => _explicitNullValueConnectionId; set { _explicitNullValueConnectionId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("connection_id"); else _explicitNullProperties?.Remove("connection_id"); } }
+        private string? _explicitNullValueConnectionId = default!;
+#nullable restore
+#else
+        public string ConnectionId { get => _explicitNullValueConnectionId; set { _explicitNullValueConnectionId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("connection_id"); else _explicitNullProperties?.Remove("connection_id"); } }
+        private string _explicitNullValueConnectionId = default!;
 #endif
         /// <summary>The connector_id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -137,6 +149,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             {
                 { "allowed_tools", n => { AllowedTools = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.McpServerToolAllowedTools>(global::Soenneker.OpenRouter.OpenApiClient.Models.McpServerToolAllowedTools.CreateFromDiscriminatorValue); } },
                 { "authorization", n => { Authorization = n.GetStringValue(); } },
+                { "connection_id", n => { ConnectionId = n.GetStringValue(); } },
                 { "connector_id", n => { ConnectorId = n.GetStringValue(); } },
                 { "headers", n => { Headers = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.McpServerToolHeadersProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.McpServerToolHeadersProperty.CreateFromDiscriminatorValue); } },
                 { "require_approval", n => { RequireApproval = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.McpServerToolRequireApproval>(global::Soenneker.OpenRouter.OpenApiClient.Models.McpServerToolRequireApproval.CreateFromDiscriminatorValue); } },
@@ -155,6 +168,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             base.Serialize(writer);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.McpServerToolAllowedTools>("allowed_tools", AllowedTools);
             writer.WriteStringValue("authorization", Authorization);
+            writer.WriteStringValue("connection_id", ConnectionId);
             writer.WriteStringValue("connector_id", ConnectorId);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.McpServerToolHeadersProperty>("headers", Headers);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.McpServerToolRequireApproval>("require_approval", RequireApproval);

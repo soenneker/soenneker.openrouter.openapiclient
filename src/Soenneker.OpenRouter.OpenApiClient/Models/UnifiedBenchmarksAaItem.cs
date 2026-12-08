@@ -108,7 +108,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public string ModelPermaslug { get => _explicitNullValueModelPermaslug; set { _explicitNullValueModelPermaslug = value; AdditionalData?.Remove("model_permaslug"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("model_permaslug"); else _explicitNullProperties?.Remove("model_permaslug"); } }
         private string _explicitNullValueModelPermaslug = default!;
 #endif
-        /// <summary>Artificial Analysis Multilingual Index score, as a fraction from 0 to 1: the model&apos;s best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.</summary>
+        /// <summary>Artificial Analysis Multilingual Index score, on a 0-100 scale: the model&apos;s best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.</summary>
         public double? MultilingualIndex { get => _explicitNullValueMultilingualIndex; set { _explicitNullValueMultilingualIndex = value; AdditionalData?.Remove("multilingual_index"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("multilingual_index"); else _explicitNullProperties?.Remove("multilingual_index"); } }
         private double? _explicitNullValueMultilingualIndex = default!;
         /// <summary>Artificial Analysis Openness Index score, on a 0-100 scale: the model&apos;s best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.</summary>

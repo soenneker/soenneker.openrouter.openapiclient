@@ -207,6 +207,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         #pragma warning disable CS1591
         Heygen,
         #pragma warning restore CS1591
+        [EnumMember(Value = "hyperbolic")]
+        #pragma warning disable CS1591
+        Hyperbolic,
+        #pragma warning restore CS1591
         [EnumMember(Value = "inception")]
         #pragma warning disable CS1591
         Inception,

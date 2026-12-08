@@ -210,7 +210,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.ModelsRequests
             /// <summary>Maximum Artificial Analysis Legal Index score (0-100); unscored models are excluded.</summary>
             [QueryParameter("max_legal_index")]
             public double? MaxLegalIndex { get; set; }
-            /// <summary>Maximum Artificial Analysis Multilingual Index score (0-1); unscored models are excluded.</summary>
+            /// <summary>Maximum Artificial Analysis Multilingual Index score (0-100); unscored models are excluded.</summary>
             [QueryParameter("max_multilingual_index")]
             public double? MaxMultilingualIndex { get; set; }
             /// <summary>Maximum Artificial Analysis Openness Index score (0-100); unscored models are excluded.</summary>
@@ -263,7 +263,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.ModelsRequests
             /// <summary>Minimum Artificial Analysis Legal Index score (0-100); unscored models are excluded.</summary>
             [QueryParameter("min_legal_index")]
             public double? MinLegalIndex { get; set; }
-            /// <summary>Minimum Artificial Analysis Multilingual Index score (0-1); unscored models are excluded.</summary>
+            /// <summary>Minimum Artificial Analysis Multilingual Index score (0-100); unscored models are excluded.</summary>
             [QueryParameter("min_multilingual_index")]
             public double? MinMultilingualIndex { get; set; }
             /// <summary>Minimum Artificial Analysis Openness Index score (0-100); unscored models are excluded.</summary>

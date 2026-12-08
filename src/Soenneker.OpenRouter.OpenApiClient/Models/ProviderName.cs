@@ -8,6 +8,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
     public enum ProviderName
     #pragma warning restore CS1591
     {
+        [EnumMember(Value = "Hyperbolic")]
+        #pragma warning disable CS1591
+        Hyperbolic,
+        #pragma warning restore CS1591
         [EnumMember(Value = "Modal")]
         #pragma warning disable CS1591
         Modal,

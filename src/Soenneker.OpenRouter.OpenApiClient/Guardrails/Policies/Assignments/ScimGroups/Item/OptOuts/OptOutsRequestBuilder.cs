@@ -34,7 +34,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Guardrails.Policies.Assignments.Sci
         {
         }
         /// <summary>
-        /// Remove a member&apos;s opt-out for one policy type, so the member receives their groups&apos; policy again right away. The member must be in the mapping&apos;s group and the mapping must set a policy of that type. Requires `scim:view`, `guardrails:view` and `guardrails:update`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+        /// Remove a member&apos;s opt-out for one policy type, so the member receives their groups&apos; policy again right away. The member must be in the mapping&apos;s group and the mapping must set a policy of that type. For Custom keys, requires `scim:read` and `guardrails:write`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenRouter.OpenApiClient.Models.DeleteScimGroupOptOutResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -69,7 +69,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Guardrails.Policies.Assignments.Sci
             return await RequestAdapter.SendAsync<global::Soenneker.OpenRouter.OpenApiClient.Models.DeleteScimGroupOptOutResponse>(requestInfo, global::Soenneker.OpenRouter.OpenApiClient.Models.DeleteScimGroupOptOutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// List the group&apos;s members who opted out of a guardrail policy this mapping sets, per policy type. Opted-out members keep their own assignment (or none) instead of the group policy. Requires `scim:view` and `guardrails:view`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+        /// List the group&apos;s members who opted out of a guardrail policy this mapping sets, per policy type. Opted-out members keep their own assignment (or none) instead of the group policy. For Custom keys, requires `scim:read` and `guardrails:read`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenRouter.OpenApiClient.Models.ListScimGroupOptOutsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -104,7 +104,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Guardrails.Policies.Assignments.Sci
             return await RequestAdapter.SendAsync<global::Soenneker.OpenRouter.OpenApiClient.Models.ListScimGroupOptOutsResponse>(requestInfo, global::Soenneker.OpenRouter.OpenApiClient.Models.ListScimGroupOptOutsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Remove a member&apos;s opt-out for one policy type, so the member receives their groups&apos; policy again right away. The member must be in the mapping&apos;s group and the mapping must set a policy of that type. Requires `scim:view`, `guardrails:view` and `guardrails:update`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+        /// Remove a member&apos;s opt-out for one policy type, so the member receives their groups&apos; policy again right away. The member must be in the mapping&apos;s group and the mapping must set a policy of that type. For Custom keys, requires `scim:read` and `guardrails:write`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -123,7 +123,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Guardrails.Policies.Assignments.Sci
             return requestInfo;
         }
         /// <summary>
-        /// List the group&apos;s members who opted out of a guardrail policy this mapping sets, per policy type. Opted-out members keep their own assignment (or none) instead of the group policy. Requires `scim:view` and `guardrails:view`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+        /// List the group&apos;s members who opted out of a guardrail policy this mapping sets, per policy type. Opted-out members keep their own assignment (or none) instead of the group policy. For Custom keys, requires `scim:read` and `guardrails:read`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -151,7 +151,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Guardrails.Policies.Assignments.Sci
             return new global::Soenneker.OpenRouter.OpenApiClient.Guardrails.Policies.Assignments.ScimGroups.Item.OptOuts.OptOutsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Remove a member&apos;s opt-out for one policy type, so the member receives their groups&apos; policy again right away. The member must be in the mapping&apos;s group and the mapping must set a policy of that type. Requires `scim:view`, `guardrails:view` and `guardrails:update`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+        /// Remove a member&apos;s opt-out for one policy type, so the member receives their groups&apos; policy again right away. The member must be in the mapping&apos;s group and the mapping must set a policy of that type. For Custom keys, requires `scim:read` and `guardrails:write`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class OptOutsRequestBuilderDeleteQueryParameters 

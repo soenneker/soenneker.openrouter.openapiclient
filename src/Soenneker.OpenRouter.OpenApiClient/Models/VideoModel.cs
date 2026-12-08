@@ -41,6 +41,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("output_modalities") is { } nullNodeOutputModalities && nullNodeOutputModalities.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OutputModalities = null;
             if (parseNode.GetChildNode("pricing_skus") is null) { _explicitNullValuePricingSkus = default!; _explicitNullProperties?.Remove("pricing_skus"); }
             else if (parseNode.GetChildNode("pricing_skus") is { } nullNodePricingSkus && nullNodePricingSkus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PricingSkus = null;
+            if (parseNode.GetChildNode("required_input_modalities") is null) { _explicitNullValueRequiredInputModalities = default!; _explicitNullProperties?.Remove("required_input_modalities"); }
+            else if (parseNode.GetChildNode("required_input_modalities") is { } nullNodeRequiredInputModalities && nullNodeRequiredInputModalities.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequiredInputModalities = null;
             if (parseNode.GetChildNode("seed") is null) { _explicitNullValueSeed = default!; _explicitNullProperties?.Remove("seed"); }
             else if (parseNode.GetChildNode("seed") is { } nullNodeSeed && nullNodeSeed.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Seed = null;
             if (parseNode.GetChildNode("supported_aspect_ratios") is null) { _explicitNullValueSupportedAspectRatios = default!; _explicitNullProperties?.Remove("supported_aspect_ratios"); }
@@ -49,10 +51,14 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("supported_durations") is { } nullNodeSupportedDurations && nullNodeSupportedDurations.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SupportedDurations = null;
             if (parseNode.GetChildNode("supported_frame_images") is null) { _explicitNullValueSupportedFrameImages = default!; _explicitNullProperties?.Remove("supported_frame_images"); }
             else if (parseNode.GetChildNode("supported_frame_images") is { } nullNodeSupportedFrameImages && nullNodeSupportedFrameImages.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SupportedFrameImages = null;
+            if (parseNode.GetChildNode("supported_qualities") is null) { _explicitNullValueSupportedQualities = default!; _explicitNullProperties?.Remove("supported_qualities"); }
+            else if (parseNode.GetChildNode("supported_qualities") is { } nullNodeSupportedQualities && nullNodeSupportedQualities.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SupportedQualities = null;
             if (parseNode.GetChildNode("supported_resolutions") is null) { _explicitNullValueSupportedResolutions = default!; _explicitNullProperties?.Remove("supported_resolutions"); }
             else if (parseNode.GetChildNode("supported_resolutions") is { } nullNodeSupportedResolutions && nullNodeSupportedResolutions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SupportedResolutions = null;
             if (parseNode.GetChildNode("supported_sizes") is null) { _explicitNullValueSupportedSizes = default!; _explicitNullProperties?.Remove("supported_sizes"); }
             else if (parseNode.GetChildNode("supported_sizes") is { } nullNodeSupportedSizes && nullNodeSupportedSizes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SupportedSizes = null;
+            if (parseNode.GetChildNode("supported_tasks") is null) { _explicitNullValueSupportedTasks = default!; _explicitNullProperties?.Remove("supported_tasks"); }
+            else if (parseNode.GetChildNode("supported_tasks") is { } nullNodeSupportedTasks && nullNodeSupportedTasks.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SupportedTasks = null;
             if (parseNode.GetChildNode("upscale_factor") is null) { _explicitNullValueUpscaleFactor = default!; _explicitNullProperties?.Remove("upscale_factor"); }
             else if (parseNode.GetChildNode("upscale_factor") is { } nullNodeUpscaleFactor && nullNodeUpscaleFactor.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpscaleFactor = null;
         }
@@ -102,7 +108,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public string Description { get => _explicitNullValueDescription; set { _explicitNullValueDescription = value; AdditionalData?.Remove("description"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("description"); else _explicitNullProperties?.Remove("description"); } }
         private string _explicitNullValueDescription = default!;
 #endif
-        /// <summary>Whether the model supports generating audio alongside video</summary>
+        /// <summary>Whether the model generates audio alongside video by default (models with always-on audio report true here and omit generate_audio from output_modalities supported_parameters)</summary>
         public bool? GenerateAudio { get => _explicitNullValueGenerateAudio; set { _explicitNullValueGenerateAudio = value; AdditionalData?.Remove("generate_audio"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("generate_audio"); else _explicitNullProperties?.Remove("generate_audio"); } }
         private bool? _explicitNullValueGenerateAudio = default!;
         /// <summary>Hugging Face model identifier, if applicable</summary>
@@ -165,6 +171,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelPricingSkusProperty PricingSkus { get => _explicitNullValuePricingSkus; set { _explicitNullValuePricingSkus = value; AdditionalData?.Remove("pricing_skus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pricing_skus"); else _explicitNullProperties?.Remove("pricing_skus"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelPricingSkusProperty _explicitNullValuePricingSkus = default!;
 #endif
+        /// <summary>Baseline input modalities required for requests to the model (union of model-declared and adapter-enforced requirements). Empty when none are required. Some models allow a provider passthrough option to substitute for a required modality at request time (for example, HeyGen Avatar IV accepts an allowed provider.options.heygen.voice_id in place of an audio reference).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelRequiredInputModalitiesItem?>? RequiredInputModalities { get => _explicitNullValueRequiredInputModalities; set { _explicitNullValueRequiredInputModalities = value; AdditionalData?.Remove("required_input_modalities"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("required_input_modalities"); else _explicitNullProperties?.Remove("required_input_modalities"); } }
+        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelRequiredInputModalitiesItem?>? _explicitNullValueRequiredInputModalities = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelRequiredInputModalitiesItem?> RequiredInputModalities { get => _explicitNullValueRequiredInputModalities; set { _explicitNullValueRequiredInputModalities = value; AdditionalData?.Remove("required_input_modalities"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("required_input_modalities"); else _explicitNullProperties?.Remove("required_input_modalities"); } }
+        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelRequiredInputModalitiesItem?> _explicitNullValueRequiredInputModalities = default!;
+#endif
         /// <summary>Whether the model supports deterministic generation via seed parameter</summary>
         public bool? Seed { get => _explicitNullValueSeed; set { _explicitNullValueSeed = value; AdditionalData?.Remove("seed"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("seed"); else _explicitNullProperties?.Remove("seed"); } }
         private bool? _explicitNullValueSeed = default!;
@@ -198,6 +214,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public List<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelSupportedFrameImagesItem?> SupportedFrameImages { get => _explicitNullValueSupportedFrameImages; set { _explicitNullValueSupportedFrameImages = value; AdditionalData?.Remove("supported_frame_images"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("supported_frame_images"); else _explicitNullProperties?.Remove("supported_frame_images"); } }
         private List<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelSupportedFrameImagesItem?> _explicitNullValueSupportedFrameImages = default!;
 #endif
+        /// <summary>Supported rendering quality tiers (e.g. low, high)</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelSupportedQualitiesItem?>? SupportedQualities { get => _explicitNullValueSupportedQualities; set { _explicitNullValueSupportedQualities = value; AdditionalData?.Remove("supported_qualities"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("supported_qualities"); else _explicitNullProperties?.Remove("supported_qualities"); } }
+        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelSupportedQualitiesItem?>? _explicitNullValueSupportedQualities = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelSupportedQualitiesItem?> SupportedQualities { get => _explicitNullValueSupportedQualities; set { _explicitNullValueSupportedQualities = value; AdditionalData?.Remove("supported_qualities"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("supported_qualities"); else _explicitNullProperties?.Remove("supported_qualities"); } }
+        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelSupportedQualitiesItem?> _explicitNullValueSupportedQualities = default!;
+#endif
         /// <summary>Supported output resolutions</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -217,6 +243,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 #else
         public List<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelSupportedSizesItem?> SupportedSizes { get => _explicitNullValueSupportedSizes; set { _explicitNullValueSupportedSizes = value; AdditionalData?.Remove("supported_sizes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("supported_sizes"); else _explicitNullProperties?.Remove("supported_sizes"); } }
         private List<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelSupportedSizesItem?> _explicitNullValueSupportedSizes = default!;
+#endif
+        /// <summary>Request task values the model accepts (generate, edit, extend). Null means generate only.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelSupportedTasksItem?>? SupportedTasks { get => _explicitNullValueSupportedTasks; set { _explicitNullValueSupportedTasks = value; AdditionalData?.Remove("supported_tasks"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("supported_tasks"); else _explicitNullProperties?.Remove("supported_tasks"); } }
+        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelSupportedTasksItem?>? _explicitNullValueSupportedTasks = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelSupportedTasksItem?> SupportedTasks { get => _explicitNullValueSupportedTasks; set { _explicitNullValueSupportedTasks = value; AdditionalData?.Remove("supported_tasks"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("supported_tasks"); else _explicitNullProperties?.Remove("supported_tasks"); } }
+        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelSupportedTasksItem?> _explicitNullValueSupportedTasks = default!;
 #endif
         /// <summary>Supported upscale factor range for video upscaling models</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -251,7 +287,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(19)
+            return new Dictionary<string, Action<IParseNode>>(22)
             {
                 { "allowed_passthrough_parameters", n => { AllowedPassthroughParameters = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "canonical_slug", n => { CanonicalSlug = n.GetStringValue(); } },
@@ -265,12 +301,15 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "output_modalities", n => { OutputModalities = n.GetCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelOutputModalityV2>(global::Soenneker.OpenRouter.OpenApiClient.Models.ModelOutputModalityV2.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "pricing_skus", n => { PricingSkus = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelPricingSkusProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelPricingSkusProperty.CreateFromDiscriminatorValue); } },
+                { "required_input_modalities", n => { RequiredInputModalities = n.GetCollectionOfEnumValues<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelRequiredInputModalitiesItem>()?.AsList(); } },
                 { "seed", n => { Seed = n.GetBoolValue(); } },
                 { "supported_aspect_ratios", n => { SupportedAspectRatios = n.GetCollectionOfEnumValues<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelSupportedAspectRatiosItem>()?.AsList(); } },
                 { "supported_durations", n => { SupportedDurations = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "supported_frame_images", n => { SupportedFrameImages = n.GetCollectionOfEnumValues<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelSupportedFrameImagesItem>()?.AsList(); } },
+                { "supported_qualities", n => { SupportedQualities = n.GetCollectionOfEnumValues<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelSupportedQualitiesItem>()?.AsList(); } },
                 { "supported_resolutions", n => { SupportedResolutions = n.GetCollectionOfEnumValues<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelSupportedResolutionsItem>()?.AsList(); } },
                 { "supported_sizes", n => { SupportedSizes = n.GetCollectionOfEnumValues<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelSupportedSizesItem>()?.AsList(); } },
+                { "supported_tasks", n => { SupportedTasks = n.GetCollectionOfEnumValues<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelSupportedTasksItem>()?.AsList(); } },
                 { "upscale_factor", n => { UpscaleFactor = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelUpscaleFactor>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelUpscaleFactor.CreateFromDiscriminatorValue); } },
             };
         }
@@ -293,12 +332,15 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteStringValue("name", Name);
             writer.WriteCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelOutputModalityV2>("output_modalities", OutputModalities);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelPricingSkusProperty>("pricing_skus", PricingSkus);
+            writer.WriteCollectionOfEnumValues<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelRequiredInputModalitiesItem>("required_input_modalities", RequiredInputModalities);
             writer.WriteBoolValue("seed", Seed);
             writer.WriteCollectionOfEnumValues<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelSupportedAspectRatiosItem>("supported_aspect_ratios", SupportedAspectRatios);
             writer.WriteCollectionOfPrimitiveValues<int?>("supported_durations", SupportedDurations);
             writer.WriteCollectionOfEnumValues<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelSupportedFrameImagesItem>("supported_frame_images", SupportedFrameImages);
+            writer.WriteCollectionOfEnumValues<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelSupportedQualitiesItem>("supported_qualities", SupportedQualities);
             writer.WriteCollectionOfEnumValues<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelSupportedResolutionsItem>("supported_resolutions", SupportedResolutions);
             writer.WriteCollectionOfEnumValues<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelSupportedSizesItem>("supported_sizes", SupportedSizes);
+            writer.WriteCollectionOfEnumValues<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelSupportedTasksItem>("supported_tasks", SupportedTasks);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelUpscaleFactor>("upscale_factor", UpscaleFactor);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
