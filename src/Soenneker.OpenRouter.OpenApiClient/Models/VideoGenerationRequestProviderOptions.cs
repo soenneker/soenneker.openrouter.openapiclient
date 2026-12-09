@@ -113,6 +113,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("enfer") is { } nullNodeEnfer && nullNodeEnfer.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Enfer = null;
             if (parseNode.GetChildNode("fake-provider") is null) { _explicitNullValueFakeProvider = default!; _explicitNullProperties?.Remove("fake-provider"); }
             else if (parseNode.GetChildNode("fake-provider") is { } nullNodeFakeProvider && nullNodeFakeProvider.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FakeProvider = null;
+            if (parseNode.GetChildNode("fal") is null) { _explicitNullValueFal = default!; _explicitNullProperties?.Remove("fal"); }
+            else if (parseNode.GetChildNode("fal") is { } nullNodeFal && nullNodeFal.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Fal = null;
             if (parseNode.GetChildNode("featherless") is null) { _explicitNullValueFeatherless = default!; _explicitNullProperties?.Remove("featherless"); }
             else if (parseNode.GetChildNode("featherless") is { } nullNodeFeatherless && nullNodeFeatherless.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Featherless = null;
             if (parseNode.GetChildNode("fireworks") is null) { _explicitNullValueFireworks = default!; _explicitNullProperties?.Remove("fireworks"); }
@@ -820,6 +822,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 #else
         public global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsFakeProvider FakeProvider { get => _explicitNullValueFakeProvider; set { _explicitNullValueFakeProvider = value; AdditionalData?.Remove("fake-provider"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fake-provider"); else _explicitNullProperties?.Remove("fake-provider"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsFakeProvider _explicitNullValueFakeProvider = default!;
+#endif
+        /// <summary>The fal property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsFal? Fal { get => _explicitNullValueFal; set { _explicitNullValueFal = value; AdditionalData?.Remove("fal"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fal"); else _explicitNullProperties?.Remove("fal"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsFal? _explicitNullValueFal = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsFal Fal { get => _explicitNullValueFal; set { _explicitNullValueFal = value; AdditionalData?.Remove("fal"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fal"); else _explicitNullProperties?.Remove("fal"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsFal _explicitNullValueFal = default!;
 #endif
         /// <summary>The featherless property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -1964,7 +1976,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(160)
+            return new Dictionary<string, Action<IParseNode>>(161)
             {
                 { "ai21", n => { Ai21 = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsAi21>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsAi21.CreateFromDiscriminatorValue); } },
                 { "aion-labs", n => { AionLabs = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsAionLabs>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsAionLabs.CreateFromDiscriminatorValue); } },
@@ -2014,6 +2026,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 { "elevenlabs", n => { Elevenlabs = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsElevenlabs>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsElevenlabs.CreateFromDiscriminatorValue); } },
                 { "enfer", n => { Enfer = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsEnfer>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsEnfer.CreateFromDiscriminatorValue); } },
                 { "fake-provider", n => { FakeProvider = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsFakeProvider>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsFakeProvider.CreateFromDiscriminatorValue); } },
+                { "fal", n => { Fal = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsFal>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsFal.CreateFromDiscriminatorValue); } },
                 { "featherless", n => { Featherless = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsFeatherless>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsFeatherless.CreateFromDiscriminatorValue); } },
                 { "fireworks", n => { Fireworks = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsFireworks>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsFireworks.CreateFromDiscriminatorValue); } },
                 { "fish-audio", n => { FishAudio = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsFishAudio>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsFishAudio.CreateFromDiscriminatorValue); } },
@@ -2183,6 +2196,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsElevenlabs>("elevenlabs", Elevenlabs);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsEnfer>("enfer", Enfer);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsFakeProvider>("fake-provider", FakeProvider);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsFal>("fal", Fal);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsFeatherless>("featherless", Featherless);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsFireworks>("fireworks", Fireworks);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsFishAudio>("fish-audio", FishAudio);

@@ -304,15 +304,15 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public global::Soenneker.OpenRouter.OpenApiClient.Models.BaseReasoningConfig Reasoning { get => _explicitNullValueReasoning; set { _explicitNullValueReasoning = value; AdditionalData?.Remove("reasoning"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reasoning"); else _explicitNullProperties?.Remove("reasoning"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.BaseReasoningConfig _explicitNullValueReasoning = default!;
 #endif
-        /// <summary>OpenRouter Armor&apos;s verdict for each client tool call of this response, present whenever Armor evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.</summary>
+        /// <summary>The safeguard verdict for each client tool call of this response: OpenRouter Armor&apos;s, or the provider&apos;s own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.ArmorSafeguardResult>? SafeguardResults { get => _explicitNullValueSafeguardResults; set { _explicitNullValueSafeguardResults = value; AdditionalData?.Remove("safeguard_results"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("safeguard_results"); else _explicitNullProperties?.Remove("safeguard_results"); } }
-        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.ArmorSafeguardResult>? _explicitNullValueSafeguardResults = default!;
+        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf1SafeguardResultsItem>? SafeguardResults { get => _explicitNullValueSafeguardResults; set { _explicitNullValueSafeguardResults = value; AdditionalData?.Remove("safeguard_results"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("safeguard_results"); else _explicitNullProperties?.Remove("safeguard_results"); } }
+        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf1SafeguardResultsItem>? _explicitNullValueSafeguardResults = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.ArmorSafeguardResult> SafeguardResults { get => _explicitNullValueSafeguardResults; set { _explicitNullValueSafeguardResults = value; AdditionalData?.Remove("safeguard_results"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("safeguard_results"); else _explicitNullProperties?.Remove("safeguard_results"); } }
-        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.ArmorSafeguardResult> _explicitNullValueSafeguardResults = default!;
+        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf1SafeguardResultsItem> SafeguardResults { get => _explicitNullValueSafeguardResults; set { _explicitNullValueSafeguardResults = value; AdditionalData?.Remove("safeguard_results"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("safeguard_results"); else _explicitNullProperties?.Remove("safeguard_results"); } }
+        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf1SafeguardResultsItem> _explicitNullValueSafeguardResults = default!;
 #endif
         /// <summary>The safety_identifier property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -461,7 +461,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 { "prompt_cache_key", n => { PromptCacheKey = n.GetStringValue(); } },
                 { "prompt_cache_options", n => { PromptCacheOptions = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.PromptCacheOptions>(global::Soenneker.OpenRouter.OpenApiClient.Models.PromptCacheOptions.CreateFromDiscriminatorValue); } },
                 { "reasoning", n => { Reasoning = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.BaseReasoningConfig>(global::Soenneker.OpenRouter.OpenApiClient.Models.BaseReasoningConfig.CreateFromDiscriminatorValue); } },
-                { "safeguard_results", n => { SafeguardResults = n.GetCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.ArmorSafeguardResult>(global::Soenneker.OpenRouter.OpenApiClient.Models.ArmorSafeguardResult.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "safeguard_results", n => { SafeguardResults = n.GetCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf1SafeguardResultsItem>(global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf1SafeguardResultsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "safety_identifier", n => { SafetyIdentifier = n.GetStringValue(); } },
                 { "service_tier", n => { ServiceTier = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.OpenResponsesResultServiceTier>(global::Soenneker.OpenRouter.OpenApiClient.Models.OpenResponsesResultServiceTier.CreateFromDiscriminatorValue); } },
                 { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenRouter.OpenApiClient.Models.OpenAiResponsesResponseStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
@@ -511,7 +511,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteStringValue("prompt_cache_key", PromptCacheKey);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.PromptCacheOptions>("prompt_cache_options", PromptCacheOptions);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.BaseReasoningConfig>("reasoning", Reasoning);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.ArmorSafeguardResult>("safeguard_results", SafeguardResults);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf1SafeguardResultsItem>("safeguard_results", SafeguardResults);
             writer.WriteStringValue("safety_identifier", SafetyIdentifier);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.OpenResponsesResultServiceTier>("service_tier", ServiceTier);
             writer.WriteEnumValue<global::Soenneker.OpenRouter.OpenApiClient.Models.OpenAiResponsesResponseStatus>("status", Status);

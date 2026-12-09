@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.OpenRouter.OpenApiClient.Models
 {
     /// <summary>
-    /// Endpoint performance over the last 30 minutes, keyed by the kind of request served (e.g. `text_generation`, `image_generation`). Additive to the legacy singular latency and throughput fields; image and video generation report end-to-end latency. Only visible when authenticated with an API key or cookie.
+    /// Endpoint performance over the last 30 minutes, keyed by the kind of request served (e.g. `text_generation`, `image_generation`). Additive to the legacy singular latency and throughput fields. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Only visible when authenticated with an API key or cookie.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PerfLast30MByWorkload : IParsable
@@ -32,6 +32,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("stt") is { } nullNodeStt && nullNodeStt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Stt = null;
             if (parseNode.GetChildNode("text_generation") is null) { _explicitNullValueTextGeneration = default!; _explicitNullProperties?.Remove("text_generation"); }
             else if (parseNode.GetChildNode("text_generation") is { } nullNodeTextGeneration && nullNodeTextGeneration.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TextGeneration = null;
+            if (parseNode.GetChildNode("3d_generation") is null) { _explicitNullValueThreedGeneration = default!; _explicitNullProperties?.Remove("3d_generation"); }
+            else if (parseNode.GetChildNode("3d_generation") is { } nullNodeThreedGeneration && nullNodeThreedGeneration.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ThreedGeneration = null;
             if (parseNode.GetChildNode("tts") is null) { _explicitNullValueTts = default!; _explicitNullProperties?.Remove("tts"); }
             else if (parseNode.GetChildNode("tts") is { } nullNodeTts && nullNodeTts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Tts = null;
             if (parseNode.GetChildNode("unknown") is null) { _explicitNullValueUnknown = default!; _explicitNullProperties?.Remove("unknown"); }
@@ -110,6 +112,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public global::Soenneker.OpenRouter.OpenApiClient.Models.TextGeneration TextGeneration { get => _explicitNullValueTextGeneration; set { _explicitNullValueTextGeneration = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("text_generation"); else _explicitNullProperties?.Remove("text_generation"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.TextGeneration _explicitNullValueTextGeneration = default!;
 #endif
+        /// <summary>The Threed_generation property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.ThreeDGeneration? ThreedGeneration { get => _explicitNullValueThreedGeneration; set { _explicitNullValueThreedGeneration = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("3d_generation"); else _explicitNullProperties?.Remove("3d_generation"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.ThreeDGeneration? _explicitNullValueThreedGeneration = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.ThreeDGeneration ThreedGeneration { get => _explicitNullValueThreedGeneration; set { _explicitNullValueThreedGeneration = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("3d_generation"); else _explicitNullProperties?.Remove("3d_generation"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.ThreeDGeneration _explicitNullValueThreedGeneration = default!;
+#endif
         /// <summary>The tts property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -156,7 +168,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(10)
+            return new Dictionary<string, Action<IParseNode>>(11)
             {
                 { "decisions", n => { Decisions = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.Decisions>(global::Soenneker.OpenRouter.OpenApiClient.Models.Decisions.CreateFromDiscriminatorValue); } },
                 { "embeddings", n => { Embeddings = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.Embeddings>(global::Soenneker.OpenRouter.OpenApiClient.Models.Embeddings.CreateFromDiscriminatorValue); } },
@@ -165,6 +177,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 { "rerank", n => { Rerank = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.Rerank>(global::Soenneker.OpenRouter.OpenApiClient.Models.Rerank.CreateFromDiscriminatorValue); } },
                 { "stt", n => { Stt = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.Stt>(global::Soenneker.OpenRouter.OpenApiClient.Models.Stt.CreateFromDiscriminatorValue); } },
                 { "text_generation", n => { TextGeneration = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.TextGeneration>(global::Soenneker.OpenRouter.OpenApiClient.Models.TextGeneration.CreateFromDiscriminatorValue); } },
+                { "3d_generation", n => { ThreedGeneration = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ThreeDGeneration>(global::Soenneker.OpenRouter.OpenApiClient.Models.ThreeDGeneration.CreateFromDiscriminatorValue); } },
                 { "tts", n => { Tts = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.Tts>(global::Soenneker.OpenRouter.OpenApiClient.Models.Tts.CreateFromDiscriminatorValue); } },
                 { "unknown", n => { Unknown = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.Unknown>(global::Soenneker.OpenRouter.OpenApiClient.Models.Unknown.CreateFromDiscriminatorValue); } },
                 { "video_generation", n => { VideoGeneration = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGeneration>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGeneration.CreateFromDiscriminatorValue); } },
@@ -184,6 +197,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.Rerank>("rerank", Rerank);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.Stt>("stt", Stt);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.TextGeneration>("text_generation", TextGeneration);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ThreeDGeneration>("3d_generation", ThreedGeneration);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.Tts>("tts", Tts);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.Unknown>("unknown", Unknown);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGeneration>("video_generation", VideoGeneration);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

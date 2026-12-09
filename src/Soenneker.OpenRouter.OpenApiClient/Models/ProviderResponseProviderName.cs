@@ -7,10 +7,6 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum ProviderResponseProviderName
     {
-        [EnumMember(Value = "AnyScale")]
-        #pragma warning disable CS1591
-        AnyScale,
-        #pragma warning restore CS1591
         [EnumMember(Value = "Atoma")]
         #pragma warning disable CS1591
         Atoma,
@@ -163,6 +159,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         #pragma warning disable CS1591
         Anthropic,
         #pragma warning restore CS1591
+        [EnumMember(Value = "AnyScale")]
+        #pragma warning disable CS1591
+        AnyScale,
+        #pragma warning restore CS1591
         [EnumMember(Value = "Arcee AI")]
         #pragma warning disable CS1591
         ArceeAi,
@@ -282,6 +282,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         [EnumMember(Value = "ElevenLabs")]
         #pragma warning disable CS1591
         ElevenLabs,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "Fal")]
+        #pragma warning disable CS1591
+        Fal,
         #pragma warning restore CS1591
         [EnumMember(Value = "Featherless")]
         #pragma warning disable CS1591

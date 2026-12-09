@@ -1315,6 +1315,288 @@
         "x-speakeasy-name-override": "createSpeech"
       }
     },
+    "/audio/speech/jobs": {
+      "post": {
+        "tags": [
+          "TTS"
+        ],
+        "summary": "Create a speech generation job",
+        "description": "Submits an asynchronous speech generation job and returns \u0060202\u0060 with a job (\u0060SpeechGenerationJobResponse\u0060) as soon as it is accepted. Poll \u0060GET /audio/speech/jobs/{jobId}\u0060 (the returned \u0060polling_url\u0060) until \u0060status\u0060 is \u0060completed\u0060 or \u0060failed\u0060. The body is the \u0060POST /audio/speech\u0060 body. The audio is always delivered as a signed download URL (\u0060output_delivery\u0060 is treated as \u0060url\u0060), so the request is rejected with a 400 when a URL cannot be issued for the caller: zero data retention (\u0060provider.zdr\u0060, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), or no workspace to store the audio in. \u0060stream_format: \u0022sse\u0022\u0060, \u0060timestamp_granularities\u0060 and \u0060separate_tracks\u0060 are also rejected, since a job returns one audio URL only. A job fails if the audio cannot be stored. A job that is still running after 15 minutes is cancelled and fails; results stay readable for 24 hours.",
+        "operationId": "CreateAudioSpeechJobs",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpeechRequest"
+              },
+              "example": {
+                "input": "Hello! This is a test of the speech API.",
+                "model": "openai/gpt-4o-mini-tts",
+                "response_format": "mp3",
+                "voice": "alloy"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Speech generation job accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpeechGenerationJobResponse"
+                },
+                "example": {
+                  "generation_id": "gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt",
+                  "id": "gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt",
+                  "polling_url": "https://openrouter.ai/api/v1/audio/speech/jobs/gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt",
+                  "status": "pending"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid request parameters or malformed input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 400,
+                    "message": "Invalid request parameters"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 401,
+                    "message": "Missing Authentication header"
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required - Insufficient credits or quota to complete request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequiredResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 402,
+                    "message": "Insufficient credits. Add more using https://openrouter.ai/credits"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden - Authentication successful but insufficient permissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 403,
+                    "message": "Only management keys can perform this operation"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found - Resource does not exist",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 404,
+                    "message": "Resource not found"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - Rate limit exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 429,
+                    "message": "Rate limit exceeded"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error - Unexpected server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 500,
+                    "message": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Speech generation job accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpeechGenerationJobResponse"
+                },
+                "example": {
+                  "generation_id": "gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt",
+                  "id": "gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt",
+                  "polling_url": "https://openrouter.ai/api/v1/audio/speech/jobs/gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt",
+                  "status": "pending"
+                }
+              }
+            },
+            "x-client-success-response-status": "202"
+          }
+        },
+        "x-speakeasy-name-override": "createSpeechJob"
+      }
+    },
+    "/audio/speech/jobs/{jobId}": {
+      "get": {
+        "tags": [
+          "TTS"
+        ],
+        "summary": "Poll a speech generation job",
+        "description": "Returns the status of an asynchronous speech generation job started via \u0060POST /audio/speech/jobs\u0060, and its signed download URL once completed when the caller is authorized to read the job\u2019s generated audio content. Management keys and workspace members without content access receive status only (without \u0060url\u0060 or \u0060expires_at\u0060); downloading audio requires an authorized inference key or session.",
+        "operationId": "ListAudioSpeechJobs",
+        "parameters": [
+          {
+            "name": "jobId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string",
+              "example": "gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Speech generation job status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpeechGenerationJobResponse"
+                },
+                "example": {
+                  "expires_at": 1748458800,
+                  "generation_id": "gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt",
+                  "id": "gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt",
+                  "media_type": "audio/mpeg",
+                  "polling_url": "https://openrouter.ai/api/v1/audio/speech/jobs/gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt",
+                  "status": "completed",
+                  "url": "https://openrouter.ai/api/v1/audio/speech/media/abcdefghijklmnopqrstuvwxyz0123456789abcdefg"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 401,
+                    "message": "Missing Authentication header"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden - Authentication successful but insufficient permissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 403,
+                    "message": "Only management keys can perform this operation"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found - Resource does not exist",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 404,
+                    "message": "Resource not found"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error - Unexpected server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 500,
+                    "message": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-speakeasy-name-override": "getSpeechJob"
+      }
+    },
     "/audio/speech/models": {
       "get": {
         "tags": [
@@ -16730,6 +17012,357 @@
           }
         },
         "x-speakeasy-name-override": "generate"
+      }
+    },
+    "/images/jobs": {
+      "post": {
+        "tags": [
+          "Images"
+        ],
+        "summary": "Create an image generation job",
+        "description": "Submits an asynchronous image generation job and returns \u0060202\u0060 with a job (\u0060ImageGenerationJobResponse\u0060) as soon as it is accepted. Poll \u0060GET /images/jobs/{jobId}\u0060 (the returned \u0060polling_url\u0060) until \u0060status\u0060 is \u0060completed\u0060 or \u0060failed\u0060. Outputs are always delivered as signed download URLs (\u0060response_format\u0060 is treated as \u0060url\u0060), so the request is rejected with a 400 when URLs cannot be issued for the caller: \u0060stream: true\u0060, zero data retention (\u0060provider.zdr\u0060, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), stored URLs not being available for the account, or layer decomposition, whose layer metadata a job does not return. A job fails if the outputs cannot be stored. At 15 minutes, cancellation is initiated and callers should keep polling until \u0060status\u0060 is \u0060completed\u0060 or \u0060failed\u0060 (a run that already delivered while settling can still complete). Completed results stay readable until the earlier of 24 hours or \u0060expires_at\u0060 (signed URL expiry); failed jobs stay readable for 24 hours.",
+        "operationId": "CreateImagesJobs",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImageGenerationRequest"
+              },
+              "example": {
+                "model": "bytedance-seed/seedream-4.5",
+                "prompt": "a red panda astronaut floating in space, studio lighting"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Image generation job accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImageGenerationJobResponse"
+                },
+                "example": {
+                  "generation_id": "gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt",
+                  "id": "gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt",
+                  "polling_url": "https://openrouter.ai/api/v1/images/jobs/gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt",
+                  "status": "pending"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid request parameters or malformed input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 400,
+                    "message": "Invalid request parameters"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 401,
+                    "message": "Missing Authentication header"
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required - Insufficient credits or quota to complete request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequiredResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 402,
+                    "message": "Insufficient credits. Add more using https://openrouter.ai/credits"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden - Authentication successful but insufficient permissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 403,
+                    "message": "Only management keys can perform this operation"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found - Resource does not exist",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 404,
+                    "message": "Resource not found"
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload Too Large - Request payload exceeds size limits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PayloadTooLargeResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 413,
+                    "message": "Request payload too large"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - Rate limit exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 429,
+                    "message": "Rate limit exceeded"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error - Unexpected server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 500,
+                    "message": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway - Provider/upstream API failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadGatewayResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 502,
+                    "message": "Provider returned error"
+                  }
+                }
+              }
+            }
+          },
+          "524": {
+            "description": "Infrastructure Timeout - Provider request timed out at edge network",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EdgeNetworkTimeoutResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 524,
+                    "message": "Request timed out. Please try again later."
+                  }
+                }
+              }
+            }
+          },
+          "529": {
+            "description": "Provider Overloaded - Provider is temporarily overloaded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProviderOverloadedResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 529,
+                    "message": "Provider returned error"
+                  }
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Image generation job accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImageGenerationJobResponse"
+                },
+                "example": {
+                  "generation_id": "gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt",
+                  "id": "gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt",
+                  "polling_url": "https://openrouter.ai/api/v1/images/jobs/gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt",
+                  "status": "pending"
+                }
+              }
+            },
+            "x-client-success-response-status": "202"
+          }
+        },
+        "x-speakeasy-name-override": "createJob"
+      }
+    },
+    "/images/jobs/{jobId}": {
+      "get": {
+        "tags": [
+          "Images"
+        ],
+        "summary": "Poll an image generation job",
+        "description": "Returns the status of an asynchronous image generation job started via \u0060POST /images/jobs\u0060, and its signed download URLs once it has completed",
+        "operationId": "ListImagesJobs",
+        "parameters": [
+          {
+            "name": "jobId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string",
+              "example": "gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Image generation job status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImageGenerationJobResponse"
+                },
+                "example": {
+                  "expires_at": 1748458800,
+                  "generation_id": "gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt",
+                  "id": "gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt",
+                  "polling_url": "https://openrouter.ai/api/v1/images/jobs/gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt",
+                  "status": "completed",
+                  "urls": [
+                    "https://openrouter.ai/api/v1/images/media/..."
+                  ],
+                  "usage": {
+                    "completion_tokens": 4175,
+                    "cost": 0.04,
+                    "prompt_tokens": 0,
+                    "total_tokens": 4175
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 401,
+                    "message": "Missing Authentication header"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden - Authentication successful but insufficient permissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 403,
+                    "message": "Only management keys can perform this operation"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found - Resource does not exist",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 404,
+                    "message": "Resource not found"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error - Unexpected server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 500,
+                    "message": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-speakeasy-name-override": "getJob"
       }
     },
     "/images/models": {
@@ -39158,6 +39791,7 @@
           "antdigital",
           "anthropic",
           "anthropic/2",
+          "anyscale",
           "arcee-ai",
           "assemblyai",
           "atlas-cloud",
@@ -39188,6 +39822,7 @@
           "digitalocean",
           "doubleword",
           "elevenlabs",
+          "fal",
           "featherless",
           "fireworks",
           "fish-audio",
@@ -39330,6 +39965,10 @@
               "name": "Anthropic2"
             },
             {
+              "value": "anyscale",
+              "name": "Anyscale"
+            },
+            {
               "value": "arcee-ai",
               "name": "ArceeAi"
             },
@@ -39448,6 +40087,10 @@
             {
               "value": "elevenlabs",
               "name": "Elevenlabs"
+            },
+            {
+              "value": "fal",
+              "name": "Fal"
             },
             {
               "value": "featherless",
@@ -41318,9 +41961,9 @@
           "safeguard_results": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/ArmorSafeguardResult"
+              "$ref": "#/components/schemas/BatchResultResponseBodyAnyOf1SafeguardResultsItem"
             },
-            "description": "OpenRouter Armor\u0027s verdict for each client tool call of this response, present whenever Armor evaluated the response (even when nothing was flagged). Independent of the \u0060openrouter_metadata\u0060 opt-in."
+            "description": "The safeguard verdict for each client tool call of this response: OpenRouter Armor\u0027s, or the provider\u0027s own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the \u0060openrouter_metadata\u0060 opt-in."
           },
           "service_tier": {
             "type": [
@@ -48522,6 +49165,57 @@
           "throughput": {
             "$ref": "#/components/schemas/ImageGenerationThroughput"
           }
+        }
+      },
+      "ImageGenerationJobResponse": {
+        "required": [
+          "id",
+          "polling_url",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Why the job failed. Present once \u0060status\u0060 is \u0060failed\u0060."
+          },
+          "expires_at": {
+            "type": "integer",
+            "description": "Unix timestamp in seconds of the earliest expiry among \u0060urls\u0060. Present once \u0060status\u0060 is \u0060completed\u0060."
+          },
+          "generation_id": {
+            "type": "string",
+            "description": "The generation ID associated with this image generation job."
+          },
+          "id": {
+            "type": "string",
+            "description": "The image job ID, in the \u0060gen-img-\u003Ctimestamp\u003E-\u003C20 alphanumerics\u003E\u0060 generation ID format."
+          },
+          "polling_url": {
+            "type": "string",
+            "description": "Absolute URL on the job\u2019s OpenRouter regional host. Use it as returned to poll the job with your API key."
+          },
+          "status": {
+            "$ref": "#/components/schemas/ImageGenerationJobResponseStatus"
+          },
+          "urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Signed download URLs for OpenRouter\u0027s stored copy of each output, in output order, usable without an API key until \u0060expires_at\u0060. Anyone holding a URL can download that output until it expires, so treat it like a secret. Present once \u0060status\u0060 is \u0060completed\u0060."
+          },
+          "usage": {
+            "description": "Token and cost usage for the image generation request, when available",
+            "$ref": "#/components/schemas/ImageGenerationUsage"
+          }
+        },
+        "description": "An asynchronous image generation job",
+        "example": {
+          "generation_id": "gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt",
+          "id": "gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt",
+          "polling_url": "https://openrouter.ai/api/v1/images/jobs/gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt",
+          "status": "pending"
         }
       },
       "ImageGenerationLayer": {
@@ -57211,9 +57905,9 @@
           "safeguard_results": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/ArmorSafeguardResult"
+              "$ref": "#/components/schemas/BatchResultResponseBodyAnyOf1SafeguardResultsItem"
             },
-            "description": "OpenRouter Armor\u0027s verdict for each client tool call of this response, present whenever Armor evaluated the response (even when nothing was flagged). Independent of the \u0060openrouter_metadata\u0060 opt-in."
+            "description": "The safeguard verdict for each client tool call of this response: OpenRouter Armor\u0027s, or the provider\u0027s own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the \u0060openrouter_metadata\u0060 opt-in."
           }
         },
         "description": "Complete non-streaming response from the Responses API",
@@ -60314,6 +61008,9 @@
       "PerfLast30MByWorkload": {
         "type": "object",
         "properties": {
+          "3d_generation": {
+            "$ref": "#/components/schemas/ThreeDGeneration"
+          },
           "decisions": {
             "$ref": "#/components/schemas/Decisions"
           },
@@ -60346,7 +61043,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "Endpoint performance over the last 30 minutes, keyed by the kind of request served (e.g. \u0060text_generation\u0060, \u0060image_generation\u0060). Additive to the legacy singular latency and throughput fields; image and video generation report end-to-end latency. Only visible when authenticated with an API key or cookie."
+        "description": "Endpoint performance over the last 30 minutes, keyed by the kind of request served (e.g. \u0060text_generation\u0060, \u0060image_generation\u0060). Additive to the legacy singular latency and throughput fields. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Only visible when authenticated with an API key or cookie."
       },
       "PerRequestLimits": {
         "required": [
@@ -62216,6 +62913,7 @@
           "Amazon Bedrock",
           "Amazon Nova",
           "Anthropic",
+          "AnyScale",
           "Arcee AI",
           "AssemblyAI",
           "AtlasCloud",
@@ -62246,6 +62944,7 @@
           "DigitalOcean",
           "Doubleword",
           "ElevenLabs",
+          "Fal",
           "Featherless",
           "Fireworks",
           "Fish Audio",
@@ -62612,6 +63311,9 @@
           },
           "fake-provider": {
             "$ref": "#/components/schemas/ProviderOptionsFakeProviderProperty"
+          },
+          "fal": {
+            "$ref": "#/components/schemas/ProviderOptionsFalProperty"
           },
           "featherless": {
             "$ref": "#/components/schemas/ProviderOptionsFeatherlessProperty"
@@ -66850,6 +67552,86 @@
           ]
         }
       },
+      "SpeechGenerationJobResponse": {
+        "required": [
+          "id",
+          "generation_id",
+          "polling_url",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Why the job failed. Present once \u0060status\u0060 is \u0060failed\u0060."
+          },
+          "expires_at": {
+            "type": "integer",
+            "description": "Unix timestamp in seconds when \u0060url\u0060 expires. Present alongside \u0060url\u0060 once \u0060status\u0060 is \u0060completed\u0060 for callers authorized to read the job\u2019s audio content."
+          },
+          "generation_id": {
+            "type": "string",
+            "description": "The generation ID of the speech request the job runs; the same value as \u0060id\u0060. Look up its cost with \u0060GET /generation\u0060."
+          },
+          "id": {
+            "type": "string",
+            "description": "The speech job ID, in the \u0060gen-tts-\u003Ctimestamp\u003E-\u003C20 alphanumerics\u003E\u0060 generation ID format."
+          },
+          "media_type": {
+            "type": "string",
+            "description": "MIME type of the generated audio (for example \u0060audio/mpeg\u0060). Present once \u0060status\u0060 is \u0060completed\u0060."
+          },
+          "polling_url": {
+            "type": "string",
+            "description": "Absolute URL on the job\u2019s OpenRouter regional host. Use it as returned to poll the job with your API key."
+          },
+          "status": {
+            "$ref": "#/components/schemas/SpeechGenerationJobResponseStatus"
+          },
+          "url": {
+            "type": "string",
+            "description": "Signed download URL for OpenRouter\u0027s stored copy of the audio, usable without an API key until \u0060expires_at\u0060. Anyone holding it can download the audio until it expires, so treat it like a secret. Present once \u0060status\u0060 is \u0060completed\u0060 for callers authorized to read the job\u0027s audio content; omitted for status-only callers such as management keys."
+          },
+          "usage": {
+            "description": "Usage and cost information for the speech generation. Present once \u0060status\u0060 is \u0060completed\u0060 when available.",
+            "$ref": "#/components/schemas/SpeechGenerationUsage"
+          }
+        },
+        "description": "An asynchronous speech generation job",
+        "example": {
+          "generation_id": "gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt",
+          "id": "gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt",
+          "polling_url": "https://openrouter.ai/api/v1/audio/speech/jobs/gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt",
+          "status": "pending"
+        }
+      },
+      "SpeechGenerationUsage": {
+        "type": "object",
+        "properties": {
+          "cost": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "The cost of the speech generation in USD.",
+            "format": "double"
+          },
+          "input_characters": {
+            "type": "integer",
+            "description": "The number of input characters synthesized."
+          },
+          "is_byok": {
+            "type": "boolean",
+            "description": "Whether the request was made using a Bring Your Own Key configuration."
+          }
+        },
+        "description": "Usage and cost information for the speech generation. Present once \u0060status\u0060 is \u0060completed\u0060 when available.",
+        "example": {
+          "cost": 0.0005,
+          "input_characters": 38,
+          "is_byok": false
+        }
+      },
       "SpeechInput": {
         "anyOf": [
           {
@@ -68980,6 +69762,29 @@
           },
           "throughput": {
             "$ref": "#/components/schemas/TextGenerationThroughput"
+          }
+        }
+      },
+      "ThreeDGeneration": {
+        "required": [
+          "latency",
+          "throughput",
+          "request_count"
+        ],
+        "type": "object",
+        "properties": {
+          "latency": {
+            "$ref": "#/components/schemas/ThreeDGenerationLatency"
+          },
+          "request_count": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "Total 3D generation rows that qualify for the endpoint performance rollup in the window, not all accepted 3D jobs."
+          },
+          "throughput": {
+            "$ref": "#/components/schemas/ThreeDGenerationThroughput"
           }
         }
       },
@@ -75964,7 +76769,7 @@
             "example": 85.3
           }
         },
-        "description": "Latency percentiles in milliseconds for this workload. Image and video generation report full end-to-end generation time, because their raw latency only measures request acknowledgement; every other workload reports time to first token or result.",
+        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.",
         "example": {
           "p50": 25.5,
           "p75": 35.2,
@@ -76527,7 +77332,7 @@
             "example": 85.3
           }
         },
-        "description": "Latency percentiles in milliseconds for this workload. Image and video generation report full end-to-end generation time, because their raw latency only measures request acknowledgement; every other workload reports time to first token or result.",
+        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.",
         "example": {
           "p50": 25.5,
           "p75": 35.2,
@@ -76678,7 +77483,7 @@
             "example": 85.3
           }
         },
-        "description": "Latency percentiles in milliseconds for this workload. Image and video generation report full end-to-end generation time, because their raw latency only measures request acknowledgement; every other workload reports time to first token or result.",
+        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.",
         "example": {
           "p50": 25.5,
           "p75": 35.2,
@@ -77872,7 +78677,7 @@
             "example": 85.3
           }
         },
-        "description": "Latency percentiles in milliseconds for this workload. Image and video generation report full end-to-end generation time, because their raw latency only measures request acknowledgement; every other workload reports time to first token or result.",
+        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.",
         "example": {
           "p50": 25.5,
           "p75": 35.2,
@@ -78085,6 +78890,9 @@
           },
           "fake-provider": {
             "$ref": "#/components/schemas/ImageGenerationProviderPreferencesOptionsFakeProvider"
+          },
+          "fal": {
+            "$ref": "#/components/schemas/ImageGenerationProviderPreferencesOptionsFal"
           },
           "featherless": {
             "$ref": "#/components/schemas/ImageGenerationProviderPreferencesOptionsFeatherless"
@@ -79736,7 +80544,7 @@
             "example": 85.3
           }
         },
-        "description": "Latency percentiles in milliseconds for this workload. Image and video generation report full end-to-end generation time, because their raw latency only measures request acknowledgement; every other workload reports time to first token or result.",
+        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.",
         "example": {
           "p50": 25.5,
           "p75": 35.2,
@@ -80140,7 +80948,7 @@
             "example": 85.3
           }
         },
-        "description": "Latency percentiles in milliseconds for this workload. Image and video generation report full end-to-end generation time, because their raw latency only measures request acknowledgement; every other workload reports time to first token or result.",
+        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.",
         "example": {
           "p50": 25.5,
           "p75": 35.2,
@@ -80224,7 +81032,7 @@
             "example": 85.3
           }
         },
-        "description": "Latency percentiles in milliseconds for this workload. Image and video generation report full end-to-end generation time, because their raw latency only measures request acknowledgement; every other workload reports time to first token or result.",
+        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.",
         "example": {
           "p50": 25.5,
           "p75": 35.2,
@@ -80233,6 +81041,90 @@
         }
       },
       "TextGenerationThroughput": {
+        "required": [
+          "p50",
+          "p75",
+          "p90",
+          "p99"
+        ],
+        "type": "object",
+        "properties": {
+          "p50": {
+            "type": "number",
+            "description": "Median (50th percentile)",
+            "format": "double",
+            "example": 25.5
+          },
+          "p75": {
+            "type": "number",
+            "description": "75th percentile",
+            "format": "double",
+            "example": 35.2
+          },
+          "p90": {
+            "type": "number",
+            "description": "90th percentile",
+            "format": "double",
+            "example": 48.7
+          },
+          "p99": {
+            "type": "number",
+            "description": "99th percentile",
+            "format": "double",
+            "example": 85.3
+          }
+        },
+        "description": "Throughput percentiles in tokens per second; pN is the speed that N% of requests reached or exceeded, so p90 is lower than p50. Only meaningful for text generation; null for workloads without token throughput.",
+        "example": {
+          "p50": 25.5,
+          "p75": 35.2,
+          "p90": 48.7,
+          "p99": 85.3
+        }
+      },
+      "ThreeDGenerationLatency": {
+        "required": [
+          "p50",
+          "p75",
+          "p90",
+          "p99"
+        ],
+        "type": "object",
+        "properties": {
+          "p50": {
+            "type": "number",
+            "description": "Median (50th percentile)",
+            "format": "double",
+            "example": 25.5
+          },
+          "p75": {
+            "type": "number",
+            "description": "75th percentile",
+            "format": "double",
+            "example": 35.2
+          },
+          "p90": {
+            "type": "number",
+            "description": "90th percentile",
+            "format": "double",
+            "example": 48.7
+          },
+          "p99": {
+            "type": "number",
+            "description": "99th percentile",
+            "format": "double",
+            "example": 85.3
+          }
+        },
+        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.",
+        "example": {
+          "p50": 25.5,
+          "p75": 35.2,
+          "p90": 48.7,
+          "p99": 85.3
+        }
+      },
+      "ThreeDGenerationThroughput": {
         "required": [
           "p50",
           "p75",
@@ -80423,7 +81315,7 @@
             "example": 85.3
           }
         },
-        "description": "Latency percentiles in milliseconds for this workload. Image and video generation report full end-to-end generation time, because their raw latency only measures request acknowledgement; every other workload reports time to first token or result.",
+        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.",
         "example": {
           "p50": 25.5,
           "p75": 35.2,
@@ -80523,7 +81415,7 @@
             "example": 85.3
           }
         },
-        "description": "Latency percentiles in milliseconds for this workload. Image and video generation report full end-to-end generation time, because their raw latency only measures request acknowledgement; every other workload reports time to first token or result.",
+        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.",
         "example": {
           "p50": 25.5,
           "p75": 35.2,
@@ -81410,7 +82302,7 @@
             "example": 85.3
           }
         },
-        "description": "Latency percentiles in milliseconds for this workload. Image and video generation report full end-to-end generation time, because their raw latency only measures request acknowledgement; every other workload reports time to first token or result.",
+        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.",
         "example": {
           "p50": 25.5,
           "p75": 35.2,
@@ -81609,6 +82501,9 @@
           },
           "fake-provider": {
             "$ref": "#/components/schemas/VideoGenerationRequestProviderOptionsFakeProvider"
+          },
+          "fal": {
+            "$ref": "#/components/schemas/VideoGenerationRequestProviderOptionsFal"
           },
           "featherless": {
             "$ref": "#/components/schemas/VideoGenerationRequestProviderOptionsFeatherless"
@@ -82090,9 +82985,9 @@
           "safeguard_results": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/ArmorSafeguardResult"
+              "$ref": "#/components/schemas/BatchResultResponseBodyAnyOf1SafeguardResultsItem"
             },
-            "description": "OpenRouter Armor\u0027s verdict for each client tool call of this response, present whenever Armor evaluated the response (even when nothing was flagged). Independent of the \u0060openrouter_metadata\u0060 opt-in."
+            "description": "The safeguard verdict for each client tool call of this response: OpenRouter Armor\u0027s, or the provider\u0027s own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the \u0060openrouter_metadata\u0060 opt-in."
           },
           "service_tier": {
             "type": [
@@ -83030,6 +83925,16 @@
           },
           {
             "type": "null"
+          }
+        ]
+      },
+      "BatchResultResponseBodyAnyOf1SafeguardResultsItem": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/AnthropicSafeguardResult"
+          },
+          {
+            "$ref": "#/components/schemas/ArmorSafeguardResult"
           }
         ]
       },
@@ -92948,6 +93853,10 @@
         "type": "object",
         "additionalProperties": {}
       },
+      "ProviderOptionsFalProperty": {
+        "type": "object",
+        "additionalProperties": {}
+      },
       "ProviderOptionsFeatherlessProperty": {
         "type": "object",
         "additionalProperties": {}
@@ -93846,6 +94755,10 @@
         "type": "object",
         "additionalProperties": {}
       },
+      "ImageGenerationProviderPreferencesOptionsFal": {
+        "type": "object",
+        "additionalProperties": {}
+      },
       "ImageGenerationProviderPreferencesOptionsFeatherless": {
         "type": "object",
         "additionalProperties": {}
@@ -94621,6 +95534,10 @@
         "additionalProperties": {}
       },
       "VideoGenerationRequestProviderOptionsFakeProvider": {
+        "type": "object",
+        "additionalProperties": {}
+      },
+      "VideoGenerationRequestProviderOptionsFal": {
         "type": "object",
         "additionalProperties": {}
       },
@@ -102313,6 +103230,37 @@
           ]
         }
       },
+      "ImageGenerationJobResponseStatus": {
+        "enum": [
+          "pending",
+          "in_progress",
+          "completed",
+          "failed"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ImageGenerationJobResponseStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "pending",
+              "name": "Pending"
+            },
+            {
+              "value": "in_progress",
+              "name": "InProgress"
+            },
+            {
+              "value": "completed",
+              "name": "Completed"
+            },
+            {
+              "value": "failed",
+              "name": "Failed"
+            }
+          ]
+        }
+      },
       "ImageGenerationLayerBackground": {
         "enum": [
           "opaque",
@@ -105521,7 +106469,6 @@
       },
       "ProviderResponseProviderName": {
         "enum": [
-          "AnyScale",
           "Atoma",
           "Cent-ML",
           "CrofAI",
@@ -105560,6 +106507,7 @@
           "Amazon Bedrock",
           "Amazon Nova",
           "Anthropic",
+          "AnyScale",
           "Arcee AI",
           "AssemblyAI",
           "AtlasCloud",
@@ -105590,6 +106538,7 @@
           "DigitalOcean",
           "Doubleword",
           "ElevenLabs",
+          "Fal",
           "Featherless",
           "Fireworks",
           "Fish Audio",
@@ -106699,6 +107648,37 @@
             {
               "value": "composite",
               "name": "Composite"
+            }
+          ]
+        }
+      },
+      "SpeechGenerationJobResponseStatus": {
+        "enum": [
+          "pending",
+          "in_progress",
+          "completed",
+          "failed"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "SpeechGenerationJobResponseStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "pending",
+              "name": "Pending"
+            },
+            {
+              "value": "in_progress",
+              "name": "InProgress"
+            },
+            {
+              "value": "completed",
+              "name": "Completed"
+            },
+            {
+              "value": "failed",
+              "name": "Failed"
             }
           ]
         }
@@ -115502,6 +116482,7 @@
           "antdigital",
           "anthropic",
           "anthropic/2",
+          "anyscale",
           "arcee-ai",
           "assemblyai",
           "atlas-cloud",
@@ -115532,6 +116513,7 @@
           "digitalocean",
           "doubleword",
           "elevenlabs",
+          "fal",
           "featherless",
           "fireworks",
           "fish-audio",
@@ -115674,6 +116656,10 @@
               "name": "Anthropic2"
             },
             {
+              "value": "anyscale",
+              "name": "Anyscale"
+            },
+            {
               "value": "arcee-ai",
               "name": "ArceeAi"
             },
@@ -115792,6 +116778,10 @@
             {
               "value": "elevenlabs",
               "name": "Elevenlabs"
+            },
+            {
+              "value": "fal",
+              "name": "Fal"
             },
             {
               "value": "featherless",
@@ -133241,9 +134231,9 @@
         "safeguard_results": {
           "type": "array",
           "items": {
-            "$ref": "#/components/schemas/ArmorSafeguardResult"
+            "$ref": "#/components/schemas/BatchResultResponseBodyAnyOf1SafeguardResultsItem"
           },
-          "description": "OpenRouter Armor\u0027s verdict for each client tool call of this response, present whenever Armor evaluated the response (even when nothing was flagged). Independent of the \u0060openrouter_metadata\u0060 opt-in."
+          "description": "The safeguard verdict for each client tool call of this response: OpenRouter Armor\u0027s, or the provider\u0027s own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the \u0060openrouter_metadata\u0060 opt-in."
         },
         "service_tier": {
           "type": [
@@ -140359,6 +141349,16 @@
       "description": "Model to use for completion",
       "example": "openai/gpt-4"
     },
+    "ChatResultSafeguardResultsItem": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/AnthropicSafeguardResult"
+        },
+        {
+          "$ref": "#/components/schemas/ArmorSafeguardResult"
+        }
+      ]
+    },
     "ChatStreamChunkAlignment": {
       "required": [
         "calls"
@@ -140390,6 +141390,16 @@
           }
         ]
       }
+    },
+    "ChatStreamChunkSafeguardResultsItem": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/AnthropicSafeguardResult"
+        },
+        {
+          "$ref": "#/components/schemas/ArmorSafeguardResult"
+        }
+      ]
     },
     "ChatStreamDeltaAudio": {
       "type": "object",
@@ -141569,9 +142579,9 @@
         "safeguard_results": {
           "type": "array",
           "items": {
-            "$ref": "#/components/schemas/ArmorSafeguardResult"
+            "$ref": "#/components/schemas/BatchResultResponseBodyAnyOf1SafeguardResultsItem"
           },
-          "description": "OpenRouter Armor\u0027s verdict for each client tool call of this response, present whenever Armor evaluated the response (even when nothing was flagged). Independent of the \u0060openrouter_metadata\u0060 opt-in."
+          "description": "The safeguard verdict for each client tool call of this response: OpenRouter Armor\u0027s, or the provider\u0027s own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the \u0060openrouter_metadata\u0060 opt-in."
         },
         "service_tier": {
           "type": [
@@ -143162,6 +144172,16 @@
         }
       }
     },
+    "OpenResponsesResultAllOf2SafeguardResultsItem": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/AnthropicSafeguardResult"
+        },
+        {
+          "$ref": "#/components/schemas/ArmorSafeguardResult"
+        }
+      ]
+    },
     "OutputItemWebSearchCallActionOneOf1": {
       "required": [
         "type",
@@ -144523,6 +145543,10 @@
       "additionalProperties": {}
     },
     "ProviderOptionsFakeProvider": {
+      "type": "object",
+      "additionalProperties": {}
+    },
+    "ProviderOptionsFal": {
       "type": "object",
       "additionalProperties": {}
     },
@@ -148760,7 +149784,6 @@
     },
     "MessagesStartEventMessageProvider": {
       "enum": [
-        "AnyScale",
         "Atoma",
         "Cent-ML",
         "CrofAI",
@@ -148799,6 +149822,7 @@
         "Amazon Bedrock",
         "Amazon Nova",
         "Anthropic",
+        "AnyScale",
         "Arcee AI",
         "AssemblyAI",
         "AtlasCloud",
@@ -148829,6 +149853,7 @@
         "DigitalOcean",
         "Doubleword",
         "ElevenLabs",
+        "Fal",
         "Featherless",
         "Fireworks",
         "Fish Audio",

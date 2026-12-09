@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.OpenRouter.OpenApiClient.Audio.Speech.Jobs;
 using Soenneker.OpenRouter.OpenApiClient.Audio.Speech.ModelsRequests;
 using Soenneker.OpenRouter.OpenApiClient.Models;
 using System.Collections.Generic;
@@ -18,6 +19,11 @@ namespace Soenneker.OpenRouter.OpenApiClient.Audio.Speech
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SpeechRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The jobs property</summary>
+        public global::Soenneker.OpenRouter.OpenApiClient.Audio.Speech.Jobs.JobsRequestBuilder Jobs
+        {
+            get => new global::Soenneker.OpenRouter.OpenApiClient.Audio.Speech.Jobs.JobsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The models property</summary>
         public global::Soenneker.OpenRouter.OpenApiClient.Audio.Speech.ModelsRequests.ModelsRequestBuilder Models
         {

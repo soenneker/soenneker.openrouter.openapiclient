@@ -100,15 +100,15 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public global::Soenneker.OpenRouter.OpenApiClient.Models.OpenRouterMetadata OpenrouterMetadata { get => _explicitNullValueOpenrouterMetadata; set { _explicitNullValueOpenrouterMetadata = value; AdditionalData?.Remove("openrouter_metadata"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("openrouter_metadata"); else _explicitNullProperties?.Remove("openrouter_metadata"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.OpenRouterMetadata _explicitNullValueOpenrouterMetadata = default!;
 #endif
-        /// <summary>OpenRouter Armor&apos;s verdict for each client tool call of this response, present whenever Armor evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.</summary>
+        /// <summary>The safeguard verdict for each client tool call of this response: OpenRouter Armor&apos;s, or the provider&apos;s own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.ArmorSafeguardResult>? SafeguardResults { get => _explicitNullValueSafeguardResults; set { _explicitNullValueSafeguardResults = value; AdditionalData?.Remove("safeguard_results"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("safeguard_results"); else _explicitNullProperties?.Remove("safeguard_results"); } }
-        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.ArmorSafeguardResult>? _explicitNullValueSafeguardResults = default!;
+        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf1SafeguardResultsItem>? SafeguardResults { get => _explicitNullValueSafeguardResults; set { _explicitNullValueSafeguardResults = value; AdditionalData?.Remove("safeguard_results"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("safeguard_results"); else _explicitNullProperties?.Remove("safeguard_results"); } }
+        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf1SafeguardResultsItem>? _explicitNullValueSafeguardResults = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.ArmorSafeguardResult> SafeguardResults { get => _explicitNullValueSafeguardResults; set { _explicitNullValueSafeguardResults = value; AdditionalData?.Remove("safeguard_results"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("safeguard_results"); else _explicitNullProperties?.Remove("safeguard_results"); } }
-        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.ArmorSafeguardResult> _explicitNullValueSafeguardResults = default!;
+        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf1SafeguardResultsItem> SafeguardResults { get => _explicitNullValueSafeguardResults; set { _explicitNullValueSafeguardResults = value; AdditionalData?.Remove("safeguard_results"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("safeguard_results"); else _explicitNullProperties?.Remove("safeguard_results"); } }
+        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf1SafeguardResultsItem> _explicitNullValueSafeguardResults = default!;
 #endif
         /// <summary>The service tier used by the upstream provider for this request</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -172,7 +172,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 { "model", n => { Model = n.GetStringValue(); } },
                 { "object", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ChatCompletionObject>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueObject = default; _explicitNullProperties?.Remove("object"); AdditionalData["object"] = unknown; } else { Object = parsed; AdditionalData.Remove("object"); } } },
                 { "openrouter_metadata", n => { OpenrouterMetadata = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.OpenRouterMetadata>(global::Soenneker.OpenRouter.OpenApiClient.Models.OpenRouterMetadata.CreateFromDiscriminatorValue); } },
-                { "safeguard_results", n => { SafeguardResults = n.GetCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.ArmorSafeguardResult>(global::Soenneker.OpenRouter.OpenApiClient.Models.ArmorSafeguardResult.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "safeguard_results", n => { SafeguardResults = n.GetCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf1SafeguardResultsItem>(global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf1SafeguardResultsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "service_tier", n => { ServiceTier = n.GetStringValue(); } },
                 { "system_fingerprint", n => { SystemFingerprint = n.GetStringValue(); } },
                 { "usage", n => { Usage = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ChatUsage>(global::Soenneker.OpenRouter.OpenApiClient.Models.ChatUsage.CreateFromDiscriminatorValue); } },
@@ -192,7 +192,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteStringValue("model", Model);
             writer.WriteEnumValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ChatCompletionObject>("object", Object);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.OpenRouterMetadata>("openrouter_metadata", OpenrouterMetadata);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.ArmorSafeguardResult>("safeguard_results", SafeguardResults);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.BatchResultResponseBodyAnyOf1SafeguardResultsItem>("safeguard_results", SafeguardResults);
             writer.WriteStringValue("service_tier", ServiceTier);
             writer.WriteStringValue("system_fingerprint", SystemFingerprint);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ChatUsage>("usage", Usage);

@@ -51,6 +51,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         #pragma warning disable CS1591
         Anthropic2,
         #pragma warning restore CS1591
+        [EnumMember(Value = "anyscale")]
+        #pragma warning disable CS1591
+        Anyscale,
+        #pragma warning restore CS1591
         [EnumMember(Value = "arcee-ai")]
         #pragma warning disable CS1591
         ArceeAi,
@@ -170,6 +174,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         [EnumMember(Value = "elevenlabs")]
         #pragma warning disable CS1591
         Elevenlabs,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "fal")]
+        #pragma warning disable CS1591
+        Fal,
         #pragma warning restore CS1591
         [EnumMember(Value = "featherless")]
         #pragma warning disable CS1591
