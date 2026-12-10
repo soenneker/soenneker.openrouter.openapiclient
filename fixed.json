@@ -39861,6 +39861,7 @@
           "nex-agi",
           "nextbit",
           "novita",
+          "nscale",
           "nvidia",
           "ollama",
           "open-inference",
@@ -40243,6 +40244,10 @@
             {
               "value": "novita",
               "name": "Novita"
+            },
+            {
+              "value": "nscale",
+              "name": "Nscale"
             },
             {
               "value": "nvidia",
@@ -62981,6 +62986,7 @@
           "Nebius",
           "Nex AGI",
           "NextBit",
+          "Nscale",
           "Novita",
           "Nvidia",
           "Ollama",
@@ -63464,6 +63470,9 @@
           },
           "novita": {
             "$ref": "#/components/schemas/ProviderOptionsNovitaProperty"
+          },
+          "nscale": {
+            "$ref": "#/components/schemas/ProviderOptionsNscaleProperty"
           },
           "nvidia": {
             "$ref": "#/components/schemas/ProviderOptionsNvidiaProperty"
@@ -79044,6 +79053,9 @@
           "novita": {
             "$ref": "#/components/schemas/ImageGenerationProviderPreferencesOptionsNovita"
           },
+          "nscale": {
+            "$ref": "#/components/schemas/ImageGenerationProviderPreferencesOptionsNscale"
+          },
           "nvidia": {
             "$ref": "#/components/schemas/ImageGenerationProviderPreferencesOptionsNvidia"
           },
@@ -82654,6 +82666,9 @@
           },
           "novita": {
             "$ref": "#/components/schemas/VideoGenerationRequestProviderOptionsNovita"
+          },
+          "nscale": {
+            "$ref": "#/components/schemas/VideoGenerationRequestProviderOptionsNscale"
           },
           "nvidia": {
             "$ref": "#/components/schemas/VideoGenerationRequestProviderOptionsNvidia"
@@ -88224,6 +88239,13 @@
       "VideoGenerationRequestProvider": {
         "type": "object",
         "properties": {
+          "allow_fallbacks": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Whether to allow routing to providers outside \u0060provider.order\u0060 when none of the listed providers is eligible. Video generation submits to one endpoint and is not retried on a backup provider if submission fails. Setting \u0060false\u0060 with \u0060provider.order\u0060 fails with a routing 404 if none of the listed providers can serve the request."
+          },
           "data_collection": {
             "$ref": "#/components/schemas/VideoGenerationRequestProviderDataCollection"
           },
@@ -88272,7 +88294,7 @@
             "example": true
           }
         },
-        "description": "Provider routing preferences (order, only, ignore), request-level data policy (zdr, data_collection) and provider-specific passthrough configuration. Sorting by price, latency, or throughput and automatic provider fallbacks are not supported. No video endpoint currently offers Zero Data Retention, so \u0060zdr: true\u0060 fails routing."
+        "description": "Provider routing preferences (order, allow_fallbacks, only, ignore), request-level data policy (zdr, data_collection) and provider-specific passthrough configuration. Sorting by price, latency, or throughput and automatic retry fallbacks are not supported. No video endpoint currently offers Zero Data Retention, so \u0060zdr: true\u0060 fails routing."
       },
       "VideoModelUpscaleFactor": {
         "type": [
@@ -94057,6 +94079,10 @@
         "type": "object",
         "additionalProperties": {}
       },
+      "ProviderOptionsNscaleProperty": {
+        "type": "object",
+        "additionalProperties": {}
+      },
       "ProviderOptionsNvidiaProperty": {
         "type": "object",
         "additionalProperties": {}
@@ -94959,6 +94985,10 @@
         "type": "object",
         "additionalProperties": {}
       },
+      "ImageGenerationProviderPreferencesOptionsNscale": {
+        "type": "object",
+        "additionalProperties": {}
+      },
       "ImageGenerationProviderPreferencesOptionsNvidia": {
         "type": "object",
         "additionalProperties": {}
@@ -95738,6 +95768,10 @@
         "additionalProperties": {}
       },
       "VideoGenerationRequestProviderOptionsNovita": {
+        "type": "object",
+        "additionalProperties": {}
+      },
+      "VideoGenerationRequestProviderOptionsNscale": {
         "type": "object",
         "additionalProperties": {}
       },
@@ -97691,7 +97725,7 @@
               "null",
               "string"
             ],
-            "description": "The member\u0027s user ID at your identity provider, recorded when they sign in through your organization\u0027s SSO connection. Your identity provider must send the user ID attribute that connection reads (for Okta, \u0060id\u0060 = \u0060user.id\u0060; for other identity providers, contact support). Set for members your organization\u0027s SCIM directory provisioned, once OpenRouter syncs them after that sign-in. Null before then, or when this organization\u0027s directory did not provision the member. Members can keep their last synced value after the directory is removed.",
+            "description": "The member\u0027s user ID at your identity provider. When OpenRouter has set your organization\u0027s SSO connection to copy a SCIM attribute (for Entra, the object ID), it is that value, recorded when your SCIM directory provisions the member. Otherwise it is the user ID your identity provider sends when the member signs in through that connection (for Okta, \u0060id\u0060 = \u0060user.id\u0060; for other identity providers, contact support), recorded after that sign-in. Set for members your organization\u0027s SCIM directory provisioned, once OpenRouter syncs them. Null before then, or when this organization\u0027s directory did not provision the member. Members can keep their last synced value after the directory is removed.",
             "example": "00u1a2b3c4D5e6F7g8h9"
           },
           "first_name": {
@@ -106575,6 +106609,7 @@
           "Nebius",
           "Nex AGI",
           "NextBit",
+          "Nscale",
           "Novita",
           "Nvidia",
           "Ollama",
@@ -116552,6 +116587,7 @@
           "nex-agi",
           "nextbit",
           "novita",
+          "nscale",
           "nvidia",
           "ollama",
           "open-inference",
@@ -116934,6 +116970,10 @@
             {
               "value": "novita",
               "name": "Novita"
+            },
+            {
+              "value": "nscale",
+              "name": "Nscale"
             },
             {
               "value": "nvidia",
@@ -145750,6 +145790,10 @@
       "type": "object",
       "additionalProperties": {}
     },
+    "ProviderOptionsNscale": {
+      "type": "object",
+      "additionalProperties": {}
+    },
     "ProviderOptionsNvidia": {
       "type": "object",
       "additionalProperties": {}
@@ -149890,6 +149934,7 @@
         "Nebius",
         "Nex AGI",
         "NextBit",
+        "Nscale",
         "Novita",
         "Nvidia",
         "Ollama",

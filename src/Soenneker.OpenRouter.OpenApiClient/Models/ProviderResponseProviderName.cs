@@ -431,6 +431,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         #pragma warning disable CS1591
         NextBit,
         #pragma warning restore CS1591
+        [EnumMember(Value = "Nscale")]
+        #pragma warning disable CS1591
+        Nscale,
+        #pragma warning restore CS1591
         [EnumMember(Value = "Novita")]
         #pragma warning disable CS1591
         Novita,

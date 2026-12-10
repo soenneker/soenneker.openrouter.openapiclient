@@ -215,6 +215,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("nineteen") is { } nullNodeNineteen && nullNodeNineteen.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Nineteen = null;
             if (parseNode.GetChildNode("novita") is null) { _explicitNullValueNovita = default!; _explicitNullProperties?.Remove("novita"); }
             else if (parseNode.GetChildNode("novita") is { } nullNodeNovita && nullNodeNovita.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Novita = null;
+            if (parseNode.GetChildNode("nscale") is null) { _explicitNullValueNscale = default!; _explicitNullProperties?.Remove("nscale"); }
+            else if (parseNode.GetChildNode("nscale") is { } nullNodeNscale && nullNodeNscale.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Nscale = null;
             if (parseNode.GetChildNode("nvidia") is null) { _explicitNullValueNvidia = default!; _explicitNullProperties?.Remove("nvidia"); }
             else if (parseNode.GetChildNode("nvidia") is { } nullNodeNvidia && nullNodeNvidia.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Nvidia = null;
             if (parseNode.GetChildNode("octoai") is null) { _explicitNullValueOctoai = default!; _explicitNullProperties?.Remove("octoai"); }
@@ -1333,6 +1335,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsNovita Novita { get => _explicitNullValueNovita; set { _explicitNullValueNovita = value; AdditionalData?.Remove("novita"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("novita"); else _explicitNullProperties?.Remove("novita"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsNovita _explicitNullValueNovita = default!;
 #endif
+        /// <summary>The nscale property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsNscale? Nscale { get => _explicitNullValueNscale; set { _explicitNullValueNscale = value; AdditionalData?.Remove("nscale"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("nscale"); else _explicitNullProperties?.Remove("nscale"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsNscale? _explicitNullValueNscale = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsNscale Nscale { get => _explicitNullValueNscale; set { _explicitNullValueNscale = value; AdditionalData?.Remove("nscale"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("nscale"); else _explicitNullProperties?.Remove("nscale"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsNscale _explicitNullValueNscale = default!;
+#endif
         /// <summary>The nvidia property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -1976,7 +1988,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(161)
+            return new Dictionary<string, Action<IParseNode>>(162)
             {
                 { "ai21", n => { Ai21 = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsAi21>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsAi21.CreateFromDiscriminatorValue); } },
                 { "aion-labs", n => { AionLabs = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsAionLabs>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsAionLabs.CreateFromDiscriminatorValue); } },
@@ -2077,6 +2089,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 { "nextbit", n => { Nextbit = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsNextbit>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsNextbit.CreateFromDiscriminatorValue); } },
                 { "nineteen", n => { Nineteen = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsNineteen>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsNineteen.CreateFromDiscriminatorValue); } },
                 { "novita", n => { Novita = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsNovita>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsNovita.CreateFromDiscriminatorValue); } },
+                { "nscale", n => { Nscale = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsNscale>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsNscale.CreateFromDiscriminatorValue); } },
                 { "nvidia", n => { Nvidia = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsNvidia>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsNvidia.CreateFromDiscriminatorValue); } },
                 { "octoai", n => { Octoai = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsOctoai>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsOctoai.CreateFromDiscriminatorValue); } },
                 { "ollama", n => { Ollama = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsOllama>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsOllama.CreateFromDiscriminatorValue); } },
@@ -2247,6 +2260,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsNextbit>("nextbit", Nextbit);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsNineteen>("nineteen", Nineteen);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsNovita>("novita", Novita);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsNscale>("nscale", Nscale);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsNvidia>("nvidia", Nvidia);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsOctoai>("octoai", Octoai);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsOllama>("ollama", Ollama);

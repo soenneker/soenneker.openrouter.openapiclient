@@ -331,6 +331,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         #pragma warning disable CS1591
         Novita,
         #pragma warning restore CS1591
+        [EnumMember(Value = "nscale")]
+        #pragma warning disable CS1591
+        Nscale,
+        #pragma warning restore CS1591
         [EnumMember(Value = "nvidia")]
         #pragma warning disable CS1591
         Nvidia,
