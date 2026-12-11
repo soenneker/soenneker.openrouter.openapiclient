@@ -19,6 +19,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("deleted") is null) { _explicitNullValueDeleted = default!; _explicitNullProperties?.Remove("deleted"); }
             else if (parseNode.GetChildNode("deleted") is { } nullNodeDeleted && nullNodeDeleted.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Deleted = null;
+            if (parseNode.GetChildNode("propagation_seconds") is null) { _explicitNullValuePropagationSeconds = default!; _explicitNullProperties?.Remove("propagation_seconds"); }
+            else if (parseNode.GetChildNode("propagation_seconds") is { } nullNodePropagationSeconds && nullNodePropagationSeconds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PropagationSeconds = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -26,6 +28,9 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <summary>Confirmation that the API key was deleted</summary>
         public bool? Deleted { get => _explicitNullValueDeleted; set { _explicitNullValueDeleted = value; AdditionalData?.Remove("deleted"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deleted"); else _explicitNullProperties?.Remove("deleted"); } }
         private bool? _explicitNullValueDeleted = default!;
+        /// <summary>Requests using the deleted key may still succeed for up to this many seconds while the change propagates during normal operation.</summary>
+        public double? PropagationSeconds { get => _explicitNullValuePropagationSeconds; set { _explicitNullValuePropagationSeconds = value; AdditionalData?.Remove("propagation_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("propagation_seconds"); else _explicitNullProperties?.Remove("propagation_seconds"); } }
+        private double? _explicitNullValuePropagationSeconds = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.OpenRouter.OpenApiClient.Models.DeleteKeys200Response"/> and sets the default values.
         /// </summary>
@@ -53,6 +58,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "deleted", n => { Deleted = n.GetBoolValue(); } },
+                { "propagation_seconds", n => { PropagationSeconds = n.GetDoubleValue(); } },
             };
         }
         /// <summary>
@@ -63,6 +69,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("deleted", Deleted);
+            writer.WriteDoubleValue("propagation_seconds", PropagationSeconds);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

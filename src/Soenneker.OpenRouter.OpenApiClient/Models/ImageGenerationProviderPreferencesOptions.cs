@@ -79,6 +79,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("cloudflare") is { } nullNodeCloudflare && nullNodeCloudflare.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Cloudflare = null;
             if (parseNode.GetChildNode("cohere") is null) { _explicitNullValueCohere = default!; _explicitNullProperties?.Remove("cohere"); }
             else if (parseNode.GetChildNode("cohere") is { } nullNodeCohere && nullNodeCohere.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Cohere = null;
+            if (parseNode.GetChildNode("confidential-ai") is null) { _explicitNullValueConfidentialAi = default!; _explicitNullProperties?.Remove("confidential-ai"); }
+            else if (parseNode.GetChildNode("confidential-ai") is { } nullNodeConfidentialAi && nullNodeConfidentialAi.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConfidentialAi = null;
             if (parseNode.GetChildNode("coreweave") is null) { _explicitNullValueCoreweave = default!; _explicitNullProperties?.Remove("coreweave"); }
             else if (parseNode.GetChildNode("coreweave") is { } nullNodeCoreweave && nullNodeCoreweave.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Coreweave = null;
             if (parseNode.GetChildNode("cosine") is null) { _explicitNullValueCosine = default!; _explicitNullProperties?.Remove("cosine"); }
@@ -654,6 +656,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 #else
         public global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsCohere Cohere { get => _explicitNullValueCohere; set { _explicitNullValueCohere = value; AdditionalData?.Remove("cohere"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cohere"); else _explicitNullProperties?.Remove("cohere"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsCohere _explicitNullValueCohere = default!;
+#endif
+        /// <summary>The confidentialAi property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsConfidentialAi? ConfidentialAi { get => _explicitNullValueConfidentialAi; set { _explicitNullValueConfidentialAi = value; AdditionalData?.Remove("confidential-ai"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("confidential-ai"); else _explicitNullProperties?.Remove("confidential-ai"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsConfidentialAi? _explicitNullValueConfidentialAi = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsConfidentialAi ConfidentialAi { get => _explicitNullValueConfidentialAi; set { _explicitNullValueConfidentialAi = value; AdditionalData?.Remove("confidential-ai"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("confidential-ai"); else _explicitNullProperties?.Remove("confidential-ai"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsConfidentialAi _explicitNullValueConfidentialAi = default!;
 #endif
         /// <summary>The coreweave property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -1988,7 +2000,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(162)
+            return new Dictionary<string, Action<IParseNode>>(163)
             {
                 { "ai21", n => { Ai21 = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsAi21>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsAi21.CreateFromDiscriminatorValue); } },
                 { "aion-labs", n => { AionLabs = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsAionLabs>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsAionLabs.CreateFromDiscriminatorValue); } },
@@ -2021,6 +2033,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 { "claude-on-aws", n => { ClaudeOnAws = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsClaudeOnAws>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsClaudeOnAws.CreateFromDiscriminatorValue); } },
                 { "cloudflare", n => { Cloudflare = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsCloudflare>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsCloudflare.CreateFromDiscriminatorValue); } },
                 { "cohere", n => { Cohere = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsCohere>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsCohere.CreateFromDiscriminatorValue); } },
+                { "confidential-ai", n => { ConfidentialAi = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsConfidentialAi>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsConfidentialAi.CreateFromDiscriminatorValue); } },
                 { "coreweave", n => { Coreweave = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsCoreweave>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsCoreweave.CreateFromDiscriminatorValue); } },
                 { "cosine", n => { Cosine = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsCosine>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsCosine.CreateFromDiscriminatorValue); } },
                 { "crofai", n => { Crofai = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsCrofai>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsCrofai.CreateFromDiscriminatorValue); } },
@@ -2192,6 +2205,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsClaudeOnAws>("claude-on-aws", ClaudeOnAws);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsCloudflare>("cloudflare", Cloudflare);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsCohere>("cohere", Cohere);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsConfidentialAi>("confidential-ai", ConfidentialAi);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsCoreweave>("coreweave", Coreweave);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsCosine>("cosine", Cosine);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsCrofai>("crofai", Crofai);

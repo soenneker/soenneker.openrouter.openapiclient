@@ -124,6 +124,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         #pragma warning disable CS1591
         Cohere,
         #pragma warning restore CS1591
+        [EnumMember(Value = "Confidential AI")]
+        #pragma warning disable CS1591
+        ConfidentialAi,
+        #pragma warning restore CS1591
         [EnumMember(Value = "CoreWeave")]
         #pragma warning disable CS1591
         CoreWeave,

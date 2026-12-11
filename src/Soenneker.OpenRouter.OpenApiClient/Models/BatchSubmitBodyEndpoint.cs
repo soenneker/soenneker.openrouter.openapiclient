@@ -28,6 +28,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         #pragma warning disable CS1591
         V1AudioSpeech,
         #pragma warning restore CS1591
+        [EnumMember(Value = "/v1/audio/transcriptions")]
+        #pragma warning disable CS1591
+        V1AudioTranscriptions,
+        #pragma warning restore CS1591
         [EnumMember(Value = "/v1/images/generations")]
         #pragma warning disable CS1591
         V1ImagesGenerations,

@@ -40,6 +40,7 @@ using Soenneker.OpenRouter.OpenApiClient.PrivateProviders;
 using Soenneker.OpenRouter.OpenApiClient.Providers;
 using Soenneker.OpenRouter.OpenApiClient.Rerank;
 using Soenneker.OpenRouter.OpenApiClient.Responses;
+using Soenneker.OpenRouter.OpenApiClient.Routing;
 using Soenneker.OpenRouter.OpenApiClient.Scim;
 using Soenneker.OpenRouter.OpenApiClient.Systemone;
 using Soenneker.OpenRouter.OpenApiClient.Tools;
@@ -227,6 +228,11 @@ namespace Soenneker.OpenRouter.OpenApiClient
         public global::Soenneker.OpenRouter.OpenApiClient.Responses.ResponsesRequestBuilder Responses
         {
             get => new global::Soenneker.OpenRouter.OpenApiClient.Responses.ResponsesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The routing property</summary>
+        public global::Soenneker.OpenRouter.OpenApiClient.Routing.RoutingRequestBuilder Routing
+        {
+            get => new global::Soenneker.OpenRouter.OpenApiClient.Routing.RoutingRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The scim property</summary>
         public global::Soenneker.OpenRouter.OpenApiClient.Scim.ScimRequestBuilder Scim

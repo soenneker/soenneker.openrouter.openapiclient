@@ -25,6 +25,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("created") is { } nullNodeCreated && nullNodeCreated.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Created = null;
             if (parseNode.GetChildNode("creativity") is null) { _explicitNullValueCreativity = default!; _explicitNullProperties?.Remove("creativity"); }
             else if (parseNode.GetChildNode("creativity") is { } nullNodeCreativity && nullNodeCreativity.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Creativity = null;
+            if (parseNode.GetChildNode("default_resolution") is null) { _explicitNullValueDefaultResolution = default!; _explicitNullProperties?.Remove("default_resolution"); }
+            else if (parseNode.GetChildNode("default_resolution") is { } nullNodeDefaultResolution && nullNodeDefaultResolution.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DefaultResolution = null;
             if (parseNode.GetChildNode("description") is null) { _explicitNullValueDescription = default!; _explicitNullProperties?.Remove("description"); }
             else if (parseNode.GetChildNode("description") is { } nullNodeDescription && nullNodeDescription.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Description = null;
             if (parseNode.GetChildNode("generate_audio") is null) { _explicitNullValueGenerateAudio = default!; _explicitNullProperties?.Remove("generate_audio"); }
@@ -98,6 +100,9 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public List<int?> Creativity { get => _explicitNullValueCreativity; set { _explicitNullValueCreativity = value; AdditionalData?.Remove("creativity"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("creativity"); else _explicitNullProperties?.Remove("creativity"); } }
         private List<int?> _explicitNullValueCreativity = default!;
 #endif
+        /// <summary>Resolution the model renders and bills at when the request omits resolution. Omitted when the model does not publish one.</summary>
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelDefaultResolution? DefaultResolution { get => _explicitNullValueDefaultResolution; set { _explicitNullValueDefaultResolution = value; AdditionalData?.Remove("default_resolution"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default_resolution"); else _explicitNullProperties?.Remove("default_resolution"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelDefaultResolution? _explicitNullValueDefaultResolution = default!;
         /// <summary>Description of the model</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -287,12 +292,13 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(22)
+            return new Dictionary<string, Action<IParseNode>>(23)
             {
                 { "allowed_passthrough_parameters", n => { AllowedPassthroughParameters = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "canonical_slug", n => { CanonicalSlug = n.GetStringValue(); } },
                 { "created", n => { Created = n.GetIntValue(); } },
                 { "creativity", n => { Creativity = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "default_resolution", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelDefaultResolution>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueDefaultResolution = default; _explicitNullProperties?.Remove("default_resolution"); AdditionalData["default_resolution"] = unknown; } else { DefaultResolution = parsed; AdditionalData.Remove("default_resolution"); } } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "generate_audio", n => { GenerateAudio = n.GetBoolValue(); } },
                 { "hugging_face_id", n => { HuggingFaceId = n.GetStringValue(); } },
@@ -324,6 +330,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteStringValue("canonical_slug", CanonicalSlug);
             writer.WriteIntValue("created", Created);
             writer.WriteCollectionOfPrimitiveValues<int?>("creativity", Creativity);
+            writer.WriteEnumValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoModelDefaultResolution>("default_resolution", DefaultResolution);
             writer.WriteStringValue("description", Description);
             writer.WriteBoolValue("generate_audio", GenerateAudio);
             writer.WriteStringValue("hugging_face_id", HuggingFaceId);
