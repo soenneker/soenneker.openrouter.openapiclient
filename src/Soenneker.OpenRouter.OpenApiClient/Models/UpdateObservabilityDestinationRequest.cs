@@ -67,7 +67,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <summary>Whether to include request-context generation metadata.</summary>
         public bool? BroadcastGenerationRequestContext { get => _explicitNullValueBroadcastGenerationRequestContext; set { _explicitNullValueBroadcastGenerationRequestContext = value; AdditionalData?.Remove("broadcast_generation_request_context"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("broadcast_generation_request_context"); else _explicitNullProperties?.Remove("broadcast_generation_request_context"); } }
         private bool? _explicitNullValueBroadcastGenerationRequestContext = default!;
-        /// <summary>Provider-specific configuration fields to update. Masked values are ignored; unset fields keep their current value.</summary>
+        /// <summary>Provider-specific configuration fields to update. Masked values are ignored; unset fields keep their current value; `null` clears a field so its default applies.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.OpenRouter.OpenApiClient.Models.UpdateObservabilityDestinationRequestConfigProperty? Config { get => _explicitNullValueConfig; set { _explicitNullValueConfig = value; AdditionalData?.Remove("config"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("config"); else _explicitNullProperties?.Remove("config"); } }

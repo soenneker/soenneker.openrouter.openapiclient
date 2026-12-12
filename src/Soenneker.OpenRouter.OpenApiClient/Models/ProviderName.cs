@@ -256,6 +256,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         #pragma warning disable CS1591
         Inflection,
         #pragma warning restore CS1591
+        [EnumMember(Value = "Juice")]
+        #pragma warning disable CS1591
+        Juice,
+        #pragma warning restore CS1591
         [EnumMember(Value = "KT")]
         #pragma warning disable CS1591
         Kt,
@@ -411,6 +415,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         [EnumMember(Value = "Recursive")]
         #pragma warning disable CS1591
         Recursive,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "Reflection")]
+        #pragma warning disable CS1591
+        Reflection,
         #pragma warning restore CS1591
         [EnumMember(Value = "Reka")]
         #pragma warning disable CS1591

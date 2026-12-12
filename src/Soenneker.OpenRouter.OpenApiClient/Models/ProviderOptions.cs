@@ -162,6 +162,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("io-net") is { } nullNodeIoNet && nullNodeIoNet.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IoNet = null;
             if (parseNode.GetChildNode("ionstream") is null) { _explicitNullValueIonstream = default!; _explicitNullProperties?.Remove("ionstream"); }
             else if (parseNode.GetChildNode("ionstream") is { } nullNodeIonstream && nullNodeIonstream.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Ionstream = null;
+            if (parseNode.GetChildNode("juice") is null) { _explicitNullValueJuice = default!; _explicitNullProperties?.Remove("juice"); }
+            else if (parseNode.GetChildNode("juice") is { } nullNodeJuice && nullNodeJuice.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Juice = null;
             if (parseNode.GetChildNode("klusterai") is null) { _explicitNullValueKlusterai = default!; _explicitNullProperties?.Remove("klusterai"); }
             else if (parseNode.GetChildNode("klusterai") is { } nullNodeKlusterai && nullNodeKlusterai.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Klusterai = null;
             if (parseNode.GetChildNode("krea") is null) { _explicitNullValueKrea = default!; _explicitNullProperties?.Remove("krea"); }
@@ -1067,6 +1069,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 #else
         public global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsIonstreamProperty Ionstream { get => _explicitNullValueIonstream; set { _explicitNullValueIonstream = value; AdditionalData?.Remove("ionstream"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ionstream"); else _explicitNullProperties?.Remove("ionstream"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsIonstreamProperty _explicitNullValueIonstream = default!;
+#endif
+        /// <summary>The juice property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsJuiceProperty? Juice { get => _explicitNullValueJuice; set { _explicitNullValueJuice = value; AdditionalData?.Remove("juice"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("juice"); else _explicitNullProperties?.Remove("juice"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsJuiceProperty? _explicitNullValueJuice = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsJuiceProperty Juice { get => _explicitNullValueJuice; set { _explicitNullValueJuice = value; AdditionalData?.Remove("juice"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("juice"); else _explicitNullProperties?.Remove("juice"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsJuiceProperty _explicitNullValueJuice = default!;
 #endif
         /// <summary>The klusterai property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -2001,7 +2013,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(163)
+            return new Dictionary<string, Action<IParseNode>>(164)
             {
                 { "ai21", n => { Ai21 = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAi21Property>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAi21Property.CreateFromDiscriminatorValue); } },
                 { "aion-labs", n => { AionLabs = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAionLabsProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAionLabsProperty.CreateFromDiscriminatorValue); } },
@@ -2075,6 +2087,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 { "inocloud", n => { Inocloud = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsInocloudProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsInocloudProperty.CreateFromDiscriminatorValue); } },
                 { "io-net", n => { IoNet = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsIoNetProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsIoNetProperty.CreateFromDiscriminatorValue); } },
                 { "ionstream", n => { Ionstream = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsIonstreamProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsIonstreamProperty.CreateFromDiscriminatorValue); } },
+                { "juice", n => { Juice = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsJuiceProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsJuiceProperty.CreateFromDiscriminatorValue); } },
                 { "klusterai", n => { Klusterai = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsKlusteraiProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsKlusteraiProperty.CreateFromDiscriminatorValue); } },
                 { "krea", n => { Krea = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsKreaProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsKreaProperty.CreateFromDiscriminatorValue); } },
                 { "kt", n => { Kt = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsKtProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsKtProperty.CreateFromDiscriminatorValue); } },
@@ -2247,6 +2260,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsInocloudProperty>("inocloud", Inocloud);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsIoNetProperty>("io-net", IoNet);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsIonstreamProperty>("ionstream", Ionstream);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsJuiceProperty>("juice", Juice);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsKlusteraiProperty>("klusterai", Klusterai);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsKreaProperty>("krea", Krea);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsKtProperty>("kt", Kt);

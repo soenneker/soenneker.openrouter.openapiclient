@@ -25,6 +25,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("upstream_inference_input_cost") is { } nullNodeUpstreamInferenceInputCost && nullNodeUpstreamInferenceInputCost.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpstreamInferenceInputCost = null;
             if (parseNode.GetChildNode("upstream_inference_output_cost") is null) { _explicitNullValueUpstreamInferenceOutputCost = default!; _explicitNullProperties?.Remove("upstream_inference_output_cost"); }
             else if (parseNode.GetChildNode("upstream_inference_output_cost") is { } nullNodeUpstreamInferenceOutputCost && nullNodeUpstreamInferenceOutputCost.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpstreamInferenceOutputCost = null;
+            if (parseNode.GetChildNode("upstream_inference_request_cost") is null) { _explicitNullValueUpstreamInferenceRequestCost = default!; _explicitNullProperties?.Remove("upstream_inference_request_cost"); }
+            else if (parseNode.GetChildNode("upstream_inference_request_cost") is { } nullNodeUpstreamInferenceRequestCost && nullNodeUpstreamInferenceRequestCost.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpstreamInferenceRequestCost = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -41,6 +43,9 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <summary>The upstream_inference_output_cost property</summary>
         public double? UpstreamInferenceOutputCost { get => _explicitNullValueUpstreamInferenceOutputCost; set { _explicitNullValueUpstreamInferenceOutputCost = value; AdditionalData?.Remove("upstream_inference_output_cost"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("upstream_inference_output_cost"); else _explicitNullProperties?.Remove("upstream_inference_output_cost"); } }
         private double? _explicitNullValueUpstreamInferenceOutputCost = default!;
+        /// <summary>Flat per-request fee charged by the endpoint for this request, in USD. Absent when the endpoint has no per-request fee.</summary>
+        public double? UpstreamInferenceRequestCost { get => _explicitNullValueUpstreamInferenceRequestCost; set { _explicitNullValueUpstreamInferenceRequestCost = value; AdditionalData?.Remove("upstream_inference_request_cost"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("upstream_inference_request_cost"); else _explicitNullProperties?.Remove("upstream_inference_request_cost"); } }
+        private double? _explicitNullValueUpstreamInferenceRequestCost = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.OpenRouter.OpenApiClient.Models.UsageAllOf2CostDetails"/> and sets the default values.
         /// </summary>
@@ -64,12 +69,13 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "server_tool_cost", n => { ServerToolCost = n.GetDoubleValue(); } },
                 { "upstream_inference_cost", n => { UpstreamInferenceCost = n.GetDoubleValue(); } },
                 { "upstream_inference_input_cost", n => { UpstreamInferenceInputCost = n.GetDoubleValue(); } },
                 { "upstream_inference_output_cost", n => { UpstreamInferenceOutputCost = n.GetDoubleValue(); } },
+                { "upstream_inference_request_cost", n => { UpstreamInferenceRequestCost = n.GetDoubleValue(); } },
             };
         }
         /// <summary>
@@ -83,6 +89,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteDoubleValue("upstream_inference_cost", UpstreamInferenceCost);
             writer.WriteDoubleValue("upstream_inference_input_cost", UpstreamInferenceInputCost);
             writer.WriteDoubleValue("upstream_inference_output_cost", UpstreamInferenceOutputCost);
+            writer.WriteDoubleValue("upstream_inference_request_cost", UpstreamInferenceRequestCost);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

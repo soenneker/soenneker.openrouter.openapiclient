@@ -40576,6 +40576,7 @@
           "inflection",
           "io-net",
           "ionstream",
+          "juice",
           "krea",
           "kt",
           "langchain",
@@ -40616,6 +40617,7 @@
           "quiver",
           "recraft",
           "recursive",
+          "reflection",
           "reka",
           "relace",
           "respan",
@@ -40905,6 +40907,10 @@
               "name": "Ionstream"
             },
             {
+              "value": "juice",
+              "name": "Juice"
+            },
+            {
               "value": "krea",
               "name": "Krea"
             },
@@ -41063,6 +41069,10 @@
             {
               "value": "recursive",
               "name": "Recursive"
+            },
+            {
+              "value": "reflection",
+              "name": "Reflection"
             },
             {
               "value": "reka",
@@ -44226,13 +44236,19 @@
           "upstream_inference_prompt_cost": {
             "type": "number",
             "format": "double"
+          },
+          "upstream_inference_request_cost": {
+            "type": "number",
+            "description": "Flat per-request fee charged by the endpoint for this request, in USD. Absent when the endpoint has no per-request fee.",
+            "format": "double"
           }
         },
         "description": "Breakdown of upstream inference costs",
         "example": {
           "upstream_inference_completions_cost": 0.0004,
           "upstream_inference_cost": null,
-          "upstream_inference_prompt_cost": 0.0008
+          "upstream_inference_prompt_cost": 0.0008,
+          "upstream_inference_request_cost": 0.0005
         }
       },
       "CreateBudgetGuardrailPolicyRequest": {
@@ -44403,7 +44419,7 @@
           "key": {
             "minLength": 1,
             "type": "string",
-            "description": "The raw provider API key or credential. This value is encrypted at rest and never returned in API responses.",
+            "description": "The raw provider API key or credential. This value is encrypted at rest and never returned in API responses. Amazon Bedrock key JSON with an \u0060authMode\u0060 field (IAM role keys) can only be added in the OpenRouter dashboard, which generates their external ID; this endpoint rejects it with a 400.",
             "example": "sk-proj-abc123..."
           },
           "name": {
@@ -51073,11 +51089,14 @@
       },
       "InputAudio": {
         "required": [
-          "type",
-          "input_audio"
+          "type"
         ],
         "type": "object",
         "properties": {
+          "audio_url": {
+            "type": "string",
+            "description": "Base64 audio as a \u0060data:audio/wav\u0060 or \u0060data:audio/mpeg\u0060 data URL"
+          },
           "input_audio": {
             "$ref": "#/components/schemas/InputAudioInputAudio"
           },
@@ -51085,7 +51104,7 @@
             "$ref": "#/components/schemas/InputAudioType"
           }
         },
-        "description": "Audio input content item",
+        "description": "Audio input content item. Send either \u0060input_audio\u0060 or \u0060audio_url\u0060.",
         "example": {
           "input_audio": {
             "data": "SGVsbG8gV29ybGQ=",
@@ -63188,7 +63207,7 @@
           },
           "prompt_cache_key": {
             "type": "boolean",
-            "description": "Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key; this does not control upstream retention.",
+            "description": "Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.",
             "example": false
           }
         },
@@ -63766,6 +63785,7 @@
           "Io Net",
           "Inferact vLLM",
           "Inflection",
+          "Juice",
           "KT",
           "LangChain",
           "Liquid",
@@ -63805,6 +63825,7 @@
           "Phala",
           "Recraft",
           "Recursive",
+          "Reflection",
           "Reka",
           "Relace",
           "Respan",
@@ -64192,6 +64213,9 @@
           },
           "ionstream": {
             "$ref": "#/components/schemas/ProviderOptionsIonstreamProperty"
+          },
+          "juice": {
+            "$ref": "#/components/schemas/ProviderOptionsJuiceProperty"
           },
           "klusterai": {
             "$ref": "#/components/schemas/ProviderOptionsKlusteraiProperty"
@@ -72333,7 +72357,7 @@
           "key": {
             "minLength": 1,
             "type": "string",
-            "description": "A new raw provider API key to rotate the credential in-place. The previous key material is overwritten and the masked label is regenerated. Encrypted at rest and never returned in API responses.",
+            "description": "A new raw provider API key to rotate the credential in-place. The previous key material is overwritten and the masked label is regenerated. Encrypted at rest and never returned in API responses. Amazon Bedrock key JSON with an \u0060authMode\u0060 field (IAM role keys) can only be added in the OpenRouter dashboard, which generates their external ID; this endpoint rejects it with a 400.",
             "example": "sk-proj-newkey456..."
           },
           "name": {
@@ -73054,7 +73078,7 @@
           },
           "prompt_cache_key": {
             "type": "boolean",
-            "description": "Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key; this does not control upstream retention.",
+            "description": "Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.",
             "example": false
           }
         },
@@ -80039,6 +80063,9 @@
           "ionstream": {
             "$ref": "#/components/schemas/ImageGenerationProviderPreferencesOptionsIonstream"
           },
+          "juice": {
+            "$ref": "#/components/schemas/ImageGenerationProviderPreferencesOptionsJuice"
+          },
           "klusterai": {
             "$ref": "#/components/schemas/ImageGenerationProviderPreferencesOptionsKlusterai"
           },
@@ -83696,6 +83723,9 @@
           "ionstream": {
             "$ref": "#/components/schemas/VideoGenerationRequestProviderOptionsIonstream"
           },
+          "juice": {
+            "$ref": "#/components/schemas/VideoGenerationRequestProviderOptionsJuice"
+          },
           "klusterai": {
             "$ref": "#/components/schemas/VideoGenerationRequestProviderOptionsKlusterai"
           },
@@ -87189,14 +87219,41 @@
             "description": "Upstream provider\u0027s identifier for this generation",
             "example": "chatcmpl-791bcf62-080e-4568-87d0-94c72e3b4946"
           },
+          "upstream_inference_completions_cost": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Billed cost of the completion tokens in USD, after any discount, or null if not recorded. Not a breakdown of upstream_inference_cost",
+            "format": "double",
+            "example": 0.0009
+          },
           "upstream_inference_cost": {
             "type": [
               "null",
               "number"
             ],
-            "description": "Cost charged by the upstream provider",
+            "description": "Cost the upstream provider charged on your own provider key (BYOK only; null or 0 otherwise). Not the sum of the upstream_inference_*_cost lines",
             "format": "double",
             "example": 0.0012
+          },
+          "upstream_inference_prompt_cost": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Billed cost of the prompt tokens in USD, after any discount, or null if not recorded. Not a breakdown of upstream_inference_cost",
+            "format": "double",
+            "example": 0.0001
+          },
+          "upstream_inference_request_cost": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Flat per-request fee the endpoint charged for this generation in USD, or null if the endpoint has no per-request fee or the fee was not recorded (generations stored before this field existed). Never discounted. Not a breakdown of upstream_inference_cost",
+            "format": "double",
+            "example": 0.0005
           },
           "usage": {
             "type": "number",
@@ -89990,6 +90047,11 @@
           },
           "upstream_inference_output_cost": {
             "type": "number",
+            "format": "double"
+          },
+          "upstream_inference_request_cost": {
+            "type": "number",
+            "description": "Flat per-request fee charged by the endpoint for this request, in USD. Absent when the endpoint has no per-request fee.",
             "format": "double"
           }
         }
@@ -95482,6 +95544,10 @@
         "type": "object",
         "additionalProperties": {}
       },
+      "ProviderOptionsJuiceProperty": {
+        "type": "object",
+        "additionalProperties": {}
+      },
       "ProviderOptionsKlusteraiProperty": {
         "type": "object",
         "additionalProperties": {}
@@ -96107,7 +96173,7 @@
       "UpdateObservabilityDestinationRequestConfigProperty": {
         "type": "object",
         "additionalProperties": {},
-        "description": "Provider-specific configuration fields to update. Masked values are ignored; unset fields keep their current value.",
+        "description": "Provider-specific configuration fields to update. Masked values are ignored; unset fields keep their current value; \u0060null\u0060 clears a field so its default applies.",
         "example": {
           "baseUrl": "https://us.cloud.langfuse.com",
           "publicKey": "pk-l...EfGh",
@@ -96428,6 +96494,10 @@
         "additionalProperties": {}
       },
       "ImageGenerationProviderPreferencesOptionsIonstream": {
+        "type": "object",
+        "additionalProperties": {}
+      },
+      "ImageGenerationProviderPreferencesOptionsJuice": {
         "type": "object",
         "additionalProperties": {}
       },
@@ -97218,6 +97288,10 @@
         "additionalProperties": {}
       },
       "VideoGenerationRequestProviderOptionsIonstream": {
+        "type": "object",
+        "additionalProperties": {}
+      },
+      "VideoGenerationRequestProviderOptionsJuice": {
         "type": "object",
         "additionalProperties": {}
       },
@@ -108090,7 +108164,6 @@
           "Nineteen",
           "OctoAI",
           "Recursal",
-          "Reflection",
           "Replicate",
           "SambaNova 2",
           "SF Compute",
@@ -108158,6 +108231,7 @@
           "Io Net",
           "Inferact vLLM",
           "Inflection",
+          "Juice",
           "KT",
           "LangChain",
           "Liquid",
@@ -108197,6 +108271,7 @@
           "Phala",
           "Recraft",
           "Recursive",
+          "Reflection",
           "Reka",
           "Relace",
           "Respan",
@@ -118915,6 +118990,7 @@
           "inflection",
           "io-net",
           "ionstream",
+          "juice",
           "krea",
           "kt",
           "langchain",
@@ -118955,6 +119031,7 @@
           "quiver",
           "recraft",
           "recursive",
+          "reflection",
           "reka",
           "relace",
           "respan",
@@ -119244,6 +119321,10 @@
               "name": "Ionstream"
             },
             {
+              "value": "juice",
+              "name": "Juice"
+            },
+            {
               "value": "krea",
               "name": "Krea"
             },
@@ -119402,6 +119483,10 @@
             {
               "value": "recursive",
               "name": "Recursive"
+            },
+            {
+              "value": "reflection",
+              "name": "Reflection"
             },
             {
               "value": "reka",
@@ -148349,6 +148434,10 @@
       "type": "object",
       "additionalProperties": {}
     },
+    "ProviderOptionsJuice": {
+      "type": "object",
+      "additionalProperties": {}
+    },
     "ProviderOptionsKlusterai": {
       "type": "object",
       "additionalProperties": {}
@@ -148894,7 +148983,7 @@
     "UpdateObservabilityDestinationRequestConfig": {
       "type": "object",
       "additionalProperties": {},
-      "description": "Provider-specific configuration fields to update. Masked values are ignored; unset fields keep their current value.",
+      "description": "Provider-specific configuration fields to update. Masked values are ignored; unset fields keep their current value; \u0060null\u0060 clears a field so its default applies.",
       "example": {
         "baseUrl": "https://us.cloud.langfuse.com",
         "publicKey": "pk-l...EfGh",
@@ -152546,7 +152635,6 @@
         "Nineteen",
         "OctoAI",
         "Recursal",
-        "Reflection",
         "Replicate",
         "SambaNova 2",
         "SF Compute",
@@ -152614,6 +152702,7 @@
         "Io Net",
         "Inferact vLLM",
         "Inflection",
+        "Juice",
         "KT",
         "LangChain",
         "Liquid",
@@ -152653,6 +152742,7 @@
         "Phala",
         "Recraft",
         "Recursive",
+        "Reflection",
         "Reka",
         "Relace",
         "Respan",

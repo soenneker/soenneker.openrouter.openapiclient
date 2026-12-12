@@ -161,6 +161,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("io-net") is { } nullNodeIoNet && nullNodeIoNet.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IoNet = null;
             if (parseNode.GetChildNode("ionstream") is null) { _explicitNullValueIonstream = default!; _explicitNullProperties?.Remove("ionstream"); }
             else if (parseNode.GetChildNode("ionstream") is { } nullNodeIonstream && nullNodeIonstream.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Ionstream = null;
+            if (parseNode.GetChildNode("juice") is null) { _explicitNullValueJuice = default!; _explicitNullProperties?.Remove("juice"); }
+            else if (parseNode.GetChildNode("juice") is { } nullNodeJuice && nullNodeJuice.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Juice = null;
             if (parseNode.GetChildNode("klusterai") is null) { _explicitNullValueKlusterai = default!; _explicitNullProperties?.Remove("klusterai"); }
             else if (parseNode.GetChildNode("klusterai") is { } nullNodeKlusterai && nullNodeKlusterai.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Klusterai = null;
             if (parseNode.GetChildNode("krea") is null) { _explicitNullValueKrea = default!; _explicitNullProperties?.Remove("krea"); }
@@ -1066,6 +1068,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 #else
         public global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsIonstream Ionstream { get => _explicitNullValueIonstream; set { _explicitNullValueIonstream = value; AdditionalData?.Remove("ionstream"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ionstream"); else _explicitNullProperties?.Remove("ionstream"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsIonstream _explicitNullValueIonstream = default!;
+#endif
+        /// <summary>The juice property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsJuice? Juice { get => _explicitNullValueJuice; set { _explicitNullValueJuice = value; AdditionalData?.Remove("juice"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("juice"); else _explicitNullProperties?.Remove("juice"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsJuice? _explicitNullValueJuice = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsJuice Juice { get => _explicitNullValueJuice; set { _explicitNullValueJuice = value; AdditionalData?.Remove("juice"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("juice"); else _explicitNullProperties?.Remove("juice"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsJuice _explicitNullValueJuice = default!;
 #endif
         /// <summary>The klusterai property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -2000,7 +2012,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(163)
+            return new Dictionary<string, Action<IParseNode>>(164)
             {
                 { "ai21", n => { Ai21 = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsAi21>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsAi21.CreateFromDiscriminatorValue); } },
                 { "aion-labs", n => { AionLabs = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsAionLabs>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsAionLabs.CreateFromDiscriminatorValue); } },
@@ -2074,6 +2086,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 { "inocloud", n => { Inocloud = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsInocloud>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsInocloud.CreateFromDiscriminatorValue); } },
                 { "io-net", n => { IoNet = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsIoNet>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsIoNet.CreateFromDiscriminatorValue); } },
                 { "ionstream", n => { Ionstream = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsIonstream>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsIonstream.CreateFromDiscriminatorValue); } },
+                { "juice", n => { Juice = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsJuice>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsJuice.CreateFromDiscriminatorValue); } },
                 { "klusterai", n => { Klusterai = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsKlusterai>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsKlusterai.CreateFromDiscriminatorValue); } },
                 { "krea", n => { Krea = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsKrea>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsKrea.CreateFromDiscriminatorValue); } },
                 { "kt", n => { Kt = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsKt>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsKt.CreateFromDiscriminatorValue); } },
@@ -2246,6 +2259,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsInocloud>("inocloud", Inocloud);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsIoNet>("io-net", IoNet);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsIonstream>("ionstream", Ionstream);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsJuice>("juice", Juice);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsKlusterai>("klusterai", Klusterai);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsKrea>("krea", Krea);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsKt>("kt", Kt);

@@ -100,8 +100,14 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("total_cost") is { } nullNodeTotalCost && nullNodeTotalCost.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TotalCost = null;
             if (parseNode.GetChildNode("upstream_id") is null) { _explicitNullValueUpstreamId = default!; _explicitNullProperties?.Remove("upstream_id"); }
             else if (parseNode.GetChildNode("upstream_id") is { } nullNodeUpstreamId && nullNodeUpstreamId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpstreamId = null;
+            if (parseNode.GetChildNode("upstream_inference_completions_cost") is null) { _explicitNullValueUpstreamInferenceCompletionsCost = default!; _explicitNullProperties?.Remove("upstream_inference_completions_cost"); }
+            else if (parseNode.GetChildNode("upstream_inference_completions_cost") is { } nullNodeUpstreamInferenceCompletionsCost && nullNodeUpstreamInferenceCompletionsCost.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpstreamInferenceCompletionsCost = null;
             if (parseNode.GetChildNode("upstream_inference_cost") is null) { _explicitNullValueUpstreamInferenceCost = default!; _explicitNullProperties?.Remove("upstream_inference_cost"); }
             else if (parseNode.GetChildNode("upstream_inference_cost") is { } nullNodeUpstreamInferenceCost && nullNodeUpstreamInferenceCost.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpstreamInferenceCost = null;
+            if (parseNode.GetChildNode("upstream_inference_prompt_cost") is null) { _explicitNullValueUpstreamInferencePromptCost = default!; _explicitNullProperties?.Remove("upstream_inference_prompt_cost"); }
+            else if (parseNode.GetChildNode("upstream_inference_prompt_cost") is { } nullNodeUpstreamInferencePromptCost && nullNodeUpstreamInferencePromptCost.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpstreamInferencePromptCost = null;
+            if (parseNode.GetChildNode("upstream_inference_request_cost") is null) { _explicitNullValueUpstreamInferenceRequestCost = default!; _explicitNullProperties?.Remove("upstream_inference_request_cost"); }
+            else if (parseNode.GetChildNode("upstream_inference_request_cost") is { } nullNodeUpstreamInferenceRequestCost && nullNodeUpstreamInferenceRequestCost.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpstreamInferenceRequestCost = null;
             if (parseNode.GetChildNode("usage") is null) { _explicitNullValueUsage = default!; _explicitNullProperties?.Remove("usage"); }
             else if (parseNode.GetChildNode("usage") is { } nullNodeUsage && nullNodeUsage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Usage = null;
             if (parseNode.GetChildNode("user_agent") is null) { _explicitNullValueUserAgent = default!; _explicitNullProperties?.Remove("user_agent"); }
@@ -363,9 +369,18 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public string UpstreamId { get => _explicitNullValueUpstreamId; set { _explicitNullValueUpstreamId = value; AdditionalData?.Remove("upstream_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("upstream_id"); else _explicitNullProperties?.Remove("upstream_id"); } }
         private string _explicitNullValueUpstreamId = default!;
 #endif
-        /// <summary>Cost charged by the upstream provider</summary>
+        /// <summary>Billed cost of the completion tokens in USD, after any discount, or null if not recorded. Not a breakdown of upstream_inference_cost</summary>
+        public double? UpstreamInferenceCompletionsCost { get => _explicitNullValueUpstreamInferenceCompletionsCost; set { _explicitNullValueUpstreamInferenceCompletionsCost = value; AdditionalData?.Remove("upstream_inference_completions_cost"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("upstream_inference_completions_cost"); else _explicitNullProperties?.Remove("upstream_inference_completions_cost"); } }
+        private double? _explicitNullValueUpstreamInferenceCompletionsCost = default!;
+        /// <summary>Cost the upstream provider charged on your own provider key (BYOK only; null or 0 otherwise). Not the sum of the upstream_inference_*_cost lines</summary>
         public double? UpstreamInferenceCost { get => _explicitNullValueUpstreamInferenceCost; set { _explicitNullValueUpstreamInferenceCost = value; AdditionalData?.Remove("upstream_inference_cost"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("upstream_inference_cost"); else _explicitNullProperties?.Remove("upstream_inference_cost"); } }
         private double? _explicitNullValueUpstreamInferenceCost = default!;
+        /// <summary>Billed cost of the prompt tokens in USD, after any discount, or null if not recorded. Not a breakdown of upstream_inference_cost</summary>
+        public double? UpstreamInferencePromptCost { get => _explicitNullValueUpstreamInferencePromptCost; set { _explicitNullValueUpstreamInferencePromptCost = value; AdditionalData?.Remove("upstream_inference_prompt_cost"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("upstream_inference_prompt_cost"); else _explicitNullProperties?.Remove("upstream_inference_prompt_cost"); } }
+        private double? _explicitNullValueUpstreamInferencePromptCost = default!;
+        /// <summary>Flat per-request fee the endpoint charged for this generation in USD, or null if the endpoint has no per-request fee or the fee was not recorded (generations stored before this field existed). Never discounted. Not a breakdown of upstream_inference_cost</summary>
+        public double? UpstreamInferenceRequestCost { get => _explicitNullValueUpstreamInferenceRequestCost; set { _explicitNullValueUpstreamInferenceRequestCost = value; AdditionalData?.Remove("upstream_inference_request_cost"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("upstream_inference_request_cost"); else _explicitNullProperties?.Remove("upstream_inference_request_cost"); } }
+        private double? _explicitNullValueUpstreamInferenceRequestCost = default!;
         /// <summary>Usage amount in USD</summary>
         public double? Usage { get => _explicitNullValueUsage; set { _explicitNullValueUsage = value; AdditionalData?.Remove("usage"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("usage"); else _explicitNullProperties?.Remove("usage"); } }
         private double? _explicitNullValueUsage = default!;
@@ -422,7 +437,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(46)
+            return new Dictionary<string, Action<IParseNode>>(49)
             {
                 { "api_type", n => { ApiType = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.GenerationResponseDataApiType>(global::Soenneker.OpenRouter.OpenApiClient.Models.GenerationResponseDataApiType.CreateFromDiscriminatorValue); } },
                 { "app_id", n => { AppId = n.GetIntValue(); } },
@@ -465,7 +480,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 { "tokens_prompt", n => { TokensPrompt = n.GetIntValue(); } },
                 { "total_cost", n => { TotalCost = n.GetDoubleValue(); } },
                 { "upstream_id", n => { UpstreamId = n.GetStringValue(); } },
+                { "upstream_inference_completions_cost", n => { UpstreamInferenceCompletionsCost = n.GetDoubleValue(); } },
                 { "upstream_inference_cost", n => { UpstreamInferenceCost = n.GetDoubleValue(); } },
+                { "upstream_inference_prompt_cost", n => { UpstreamInferencePromptCost = n.GetDoubleValue(); } },
+                { "upstream_inference_request_cost", n => { UpstreamInferenceRequestCost = n.GetDoubleValue(); } },
                 { "usage", n => { Usage = n.GetDoubleValue(); } },
                 { "user_agent", n => { UserAgent = n.GetStringValue(); } },
                 { "web_search_engine", n => { WebSearchEngine = n.GetStringValue(); } },
@@ -520,7 +538,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteIntValue("tokens_prompt", TokensPrompt);
             writer.WriteDoubleValue("total_cost", TotalCost);
             writer.WriteStringValue("upstream_id", UpstreamId);
+            writer.WriteDoubleValue("upstream_inference_completions_cost", UpstreamInferenceCompletionsCost);
             writer.WriteDoubleValue("upstream_inference_cost", UpstreamInferenceCost);
+            writer.WriteDoubleValue("upstream_inference_prompt_cost", UpstreamInferencePromptCost);
+            writer.WriteDoubleValue("upstream_inference_request_cost", UpstreamInferenceRequestCost);
             writer.WriteDoubleValue("usage", Usage);
             writer.WriteStringValue("user_agent", UserAgent);
             writer.WriteStringValue("web_search_engine", WebSearchEngine);
