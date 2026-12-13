@@ -12,6 +12,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         #pragma warning disable CS1591
         MaxOutputTokens,
         #pragma warning restore CS1591
+        [EnumMember(Value = "reasoning_deadline_exceeded")]
+        #pragma warning disable CS1591
+        ReasoningDeadlineExceeded,
+        #pragma warning restore CS1591
         [EnumMember(Value = "content_filter")]
         #pragma warning disable CS1591
         ContentFilter,

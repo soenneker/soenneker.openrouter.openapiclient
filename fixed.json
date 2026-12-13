@@ -35311,6 +35311,10 @@
                 "apply_patch_call": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemApplyPatchCall",
                 "code_interpreter_call": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemCodeInterpreterCall",
                 "compaction": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemCompaction",
+                "reasoning_deadline": "#/components/schemas/AlignmentResponsesRejectedItemReasoningDeadlineItem",
+                "current_time_reminder": "#/components/schemas/AlignmentResponsesRejectedItemCurrentTimeReminderItem",
+                "clock_call": "#/components/schemas/AlignmentResponsesRejectedItemClockCallItem",
+                "clock_call_output": "#/components/schemas/AlignmentResponsesRejectedItemClockCallOutputItem",
                 "mcp_list_tools": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemMcpListTools",
                 "mcp_call": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemMcpCall",
                 "mcp_approval_request": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemMcpApprovalRequest",
@@ -39020,6 +39024,10 @@
           },
           "effort": {
             "$ref": "#/components/schemas/ReasoningEffort"
+          },
+          "experimental": {
+            "description": "Responses-only persistent reasoning. Replay all output items in order, including encrypted reasoning.",
+            "$ref": "#/components/schemas/ExperimentalReasoning"
           },
           "mode": {
             "description": "Selects the reasoning mode. \u0060standard\u0060 is the default; \u0060pro\u0060 engages deeper reasoning on models that support it, billed at standard token rates. Only supported by OpenAI GPT-5.6 and newer.",
@@ -43377,6 +43385,89 @@
           "message": "The request was cancelled."
         }
       },
+      "ClockCallItem": {
+        "required": [
+          "type",
+          "id",
+          "call_id"
+        ],
+        "type": "object",
+        "properties": {
+          "call_id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/ClockCallType"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A call to the provider-hosted clock.",
+        "example": {
+          "call_id": "call_123",
+          "id": "cc_123",
+          "type": "clock_call"
+        }
+      },
+      "ClockCallOutputItem": {
+        "required": [
+          "type",
+          "id",
+          "call_id",
+          "output"
+        ],
+        "type": "object",
+        "properties": {
+          "call_id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "output": {
+            "type": "string",
+            "description": "Replay the original ISO 8601 timestamp with all fractional digits.",
+            "example": "2026-12-13T19:44:08.574992824Z"
+          },
+          "type": {
+            "$ref": "#/components/schemas/ClockCallOutputType"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The timestamp returned by the provider-hosted clock.",
+        "example": {
+          "call_id": "call_123",
+          "id": "cco_123",
+          "output": "2026-12-13T12:00:00Z",
+          "type": "clock_call_output"
+        }
+      },
+      "ClockTool": {
+        "required": [
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/ClockType"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Hosted clock required for persistent reasoning on GPT-6.3 Astra.",
+        "example": {
+          "type": "clock"
+        }
+      },
       "CodeInterpreterCallItem": {
         "type": "object",
         "allOf": [
@@ -45698,6 +45789,36 @@
           }
         }
       },
+      "CurrentTimeReminderItem": {
+        "required": [
+          "type",
+          "id",
+          "current_time"
+        ],
+        "type": "object",
+        "properties": {
+          "current_time": {
+            "type": "string",
+            "description": "Replay the original ISO 8601 timestamp with all fractional digits.",
+            "example": "2026-12-13T19:44:08.574992824Z"
+          },
+          "id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/CurrentTimeReminderType"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A timestamp supplied to the model while reasoning.",
+        "example": {
+          "current_time": "2026-12-13T12:00:00Z",
+          "id": "ctr_123",
+          "type": "current_time_reminder"
+        }
+      },
       "CustomTool": {
         "required": [
           "type",
@@ -47051,6 +47172,28 @@
             "2K",
             "4K"
           ]
+        }
+      },
+      "ExperimentalReasoning": {
+        "required": [
+          "persistent"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "persistent": {
+            "description": "Let GPT-6.3 Astra manage its time until the deadline. Requires the hosted clock instead of reasoning effort.",
+            "$ref": "#/components/schemas/PersistentReasoning"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Responses-only persistent reasoning. Replay all output items in order, including encrypted reasoning.",
+        "example": {
+          "persistent": {
+            "deadline": "24h"
+          }
         }
       },
       "ExternalUser": {
@@ -60405,6 +60548,18 @@
             "$ref": "#/components/schemas/OutputCompactionItem"
           },
           {
+            "$ref": "#/components/schemas/ReasoningDeadlineItem"
+          },
+          {
+            "$ref": "#/components/schemas/CurrentTimeReminderItem"
+          },
+          {
+            "$ref": "#/components/schemas/ClockCallItem"
+          },
+          {
+            "$ref": "#/components/schemas/ClockCallOutputItem"
+          },
+          {
             "$ref": "#/components/schemas/OutputShellCallItem"
           },
           {
@@ -60466,9 +60621,12 @@
           "propertyName": "type",
           "mapping": {
             "apply_patch_call": "#/components/schemas/OutputApplyPatchCallItem",
+            "clock_call": "#/components/schemas/ClockCallItem",
+            "clock_call_output": "#/components/schemas/ClockCallOutputItem",
             "code_interpreter_call": "#/components/schemas/OutputCodeInterpreterCallItem",
             "compaction": "#/components/schemas/OutputCompactionItem",
             "computer_call": "#/components/schemas/OutputComputerCallItem",
+            "current_time_reminder": "#/components/schemas/CurrentTimeReminderItem",
             "custom_tool_call": "#/components/schemas/OutputCustomToolCallItem",
             "file_search_call": "#/components/schemas/OutputFileSearchCallItem",
             "function_call": "#/components/schemas/OutputFunctionCallItem",
@@ -60497,6 +60655,7 @@
             "openrouter:web_fetch": "#/components/schemas/OutputWebFetchServerToolItem",
             "openrouter:web_search": "#/components/schemas/OutputWebSearchServerToolItem",
             "reasoning": "#/components/schemas/OutputReasoningItem",
+            "reasoning_deadline": "#/components/schemas/ReasoningDeadlineItem",
             "shell_call": "#/components/schemas/OutputShellCallItem",
             "shell_call_output": "#/components/schemas/OutputShellCallOutputItem",
             "tool_search_call": "#/components/schemas/OutputToolSearchCallItem",
@@ -61892,6 +62051,77 @@
         "example": {
           "completion_tokens": 1000,
           "prompt_tokens": 1000
+        }
+      },
+      "PersistentConfigurationUpdateItem": {
+        "required": [
+          "type",
+          "reasoning"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "reasoning": {
+            "description": "Renew the deadline without changing the preceding conversation.",
+            "$ref": "#/components/schemas/PersistentReasoningUpdate"
+          },
+          "type": {
+            "$ref": "#/components/schemas/ConfigurationUpdateType"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Append after a tool result to renew the active turn for another 24 hours.",
+        "example": {
+          "reasoning": {
+            "experimental": {
+              "persistent": {
+                "deadline": "24h"
+              }
+            }
+          },
+          "type": "configuration_update"
+        }
+      },
+      "PersistentReasoning": {
+        "required": [
+          "deadline"
+        ],
+        "type": "object",
+        "properties": {
+          "deadline": {
+            "$ref": "#/components/schemas/Value24HDeadline"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Let GPT-6.3 Astra manage its time until the deadline. Requires the hosted clock instead of reasoning effort.",
+        "example": {
+          "deadline": "24h"
+        }
+      },
+      "PersistentReasoningUpdate": {
+        "required": [
+          "experimental"
+        ],
+        "type": "object",
+        "properties": {
+          "experimental": {
+            "description": "Responses-only persistent reasoning. Replay all output items in order, including encrypted reasoning.",
+            "$ref": "#/components/schemas/ExperimentalReasoning"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Renew the deadline without changing the preceding conversation.",
+        "example": {
+          "experimental": {
+            "persistent": {
+              "deadline": "24h"
+            }
+          }
         }
       },
       "PipelineStage": {
@@ -65749,6 +65979,10 @@
           "effort": {
             "$ref": "#/components/schemas/ReasoningEffort"
           },
+          "experimental": {
+            "description": "Responses-only persistent reasoning. Replay all output items in order, including encrypted reasoning.",
+            "$ref": "#/components/schemas/ExperimentalReasoning"
+          },
           "mode": {
             "description": "Selects the reasoning mode. \u0060standard\u0060 is the default; \u0060pro\u0060 engages deeper reasoning on models that support it, billed at standard token rates. Only supported by OpenAI GPT-5.6 and newer.",
             "$ref": "#/components/schemas/ReasoningMode"
@@ -65799,6 +66033,41 @@
             "type": "null"
           }
         ]
+      },
+      "ReasoningDeadlineItem": {
+        "required": [
+          "type",
+          "id",
+          "deadline",
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "deadline": {
+            "type": "string",
+            "description": "Replay the original ISO 8601 timestamp with all fractional digits.",
+            "example": "2026-12-13T19:44:08.574992824Z"
+          },
+          "id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/ReasoningDeadlineItemReason"
+          },
+          "type": {
+            "$ref": "#/components/schemas/ReasoningDeadlineType"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The absolute deadline assigned to this turn.",
+        "example": {
+          "deadline": "2026-12-13T12:00:00Z",
+          "id": "rd_123",
+          "reason": "activated",
+          "type": "reasoning_deadline"
+        }
       },
       "ReasoningDetailEncrypted": {
         "required": [
@@ -74055,7 +74324,7 @@
           },
           "generate_audio": {
             "type": "boolean",
-            "description": "Whether to generate audio alongside the video. Defaults to the endpoint\u0027s generate_audio capability flag, false if not set. When neither is set, some providers (such as xAI) apply their own default and generate audio, so send false to request a silent video. Some models always include audio and ignore false. POST /videos returns 400 for true if every otherwise eligible endpoint explicitly disables audio generation.",
+            "description": "Whether to generate audio alongside the video. For endpoints where audio is optional, omitting this field uses the endpoint\u0027s declared default. If none is declared, audio defaults to off unless the provider applies its own default, as xAI does. Set false to request a silent video; this excludes endpoints that always generate audio. Set true to request audio; this excludes endpoints that explicitly disable audio generation. POST /videos returns 400 if no otherwise eligible endpoint accepts the requested value.",
             "example": true
           },
           "input_references": {
@@ -75826,6 +76095,9 @@
           },
           {
             "$ref": "#/components/schemas/McpServerToolOpenRouter"
+          },
+          {
+            "$ref": "#/components/schemas/ClockTool"
           }
         ]
       },
@@ -75874,8 +76146,11 @@
           "propertyName": "type",
           "mapping": {
             "apply_patch_call": "#/components/schemas/OutputItemApplyPatchCall",
+            "clock_call": "#/components/schemas/ClockCallItem",
+            "clock_call_output": "#/components/schemas/ClockCallOutputItem",
             "code_interpreter_call": "#/components/schemas/OutputItemCodeInterpreterCall",
             "compaction": "#/components/schemas/OutputItemCompaction",
+            "current_time_reminder": "#/components/schemas/CurrentTimeReminderItem",
             "custom_tool_call": "#/components/schemas/OutputItemCustomToolCall",
             "file_search_call": "#/components/schemas/OutputItemFileSearchCall",
             "function_call": "#/components/schemas/OutputItemFunctionCall",
@@ -75885,6 +76160,7 @@
             "mcp_list_tools": "#/components/schemas/OutputItemMcpListTools",
             "message": "#/components/schemas/OutputMessage",
             "reasoning": "#/components/schemas/OutputItemReasoning",
+            "reasoning_deadline": "#/components/schemas/ReasoningDeadlineItem",
             "tool_search_call": "#/components/schemas/OutputItemToolSearchCall",
             "web_search_call": "#/components/schemas/OutputItemWebSearchCall"
           }
@@ -75902,6 +76178,10 @@
             "apply_patch_call": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemApplyPatchCall",
             "code_interpreter_call": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemCodeInterpreterCall",
             "compaction": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemCompaction",
+            "reasoning_deadline": "#/components/schemas/AlignmentResponsesRejectedItemReasoningDeadlineItem",
+            "current_time_reminder": "#/components/schemas/AlignmentResponsesRejectedItemCurrentTimeReminderItem",
+            "clock_call": "#/components/schemas/AlignmentResponsesRejectedItemClockCallItem",
+            "clock_call_output": "#/components/schemas/AlignmentResponsesRejectedItemClockCallOutputItem",
             "mcp_list_tools": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemMcpListTools",
             "mcp_call": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemMcpCall",
             "mcp_approval_request": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemMcpApprovalRequest",
@@ -75941,6 +76221,18 @@
               "$ref": "#/components/schemas/OutputItemCompaction"
             },
             {
+              "$ref": "#/components/schemas/ReasoningDeadlineItem"
+            },
+            {
+              "$ref": "#/components/schemas/CurrentTimeReminderItem"
+            },
+            {
+              "$ref": "#/components/schemas/ClockCallItem"
+            },
+            {
+              "$ref": "#/components/schemas/ClockCallOutputItem"
+            },
+            {
               "$ref": "#/components/schemas/OutputItemMcpListTools"
             },
             {
@@ -75957,8 +76249,11 @@
             "propertyName": "type",
             "mapping": {
               "apply_patch_call": "#/components/schemas/OutputItemApplyPatchCall",
+              "clock_call": "#/components/schemas/ClockCallItem",
+              "clock_call_output": "#/components/schemas/ClockCallOutputItem",
               "code_interpreter_call": "#/components/schemas/OutputItemCodeInterpreterCall",
               "compaction": "#/components/schemas/OutputItemCompaction",
+              "current_time_reminder": "#/components/schemas/CurrentTimeReminderItem",
               "custom_tool_call": "#/components/schemas/OutputItemCustomToolCall",
               "file_search_call": "#/components/schemas/OutputItemFileSearchCall",
               "function_call": "#/components/schemas/OutputItemFunctionCall",
@@ -75968,6 +76263,7 @@
               "mcp_list_tools": "#/components/schemas/OutputItemMcpListTools",
               "message": "#/components/schemas/OutputMessage",
               "reasoning": "#/components/schemas/OutputItemReasoning",
+              "reasoning_deadline": "#/components/schemas/ReasoningDeadlineItem",
               "tool_search_call": "#/components/schemas/OutputItemToolSearchCall",
               "web_search_call": "#/components/schemas/OutputItemWebSearchCall"
             }
@@ -75985,6 +76281,10 @@
               "apply_patch_call": "#/components/schemas/OutputItemApplyPatchCall",
               "code_interpreter_call": "#/components/schemas/OutputItemCodeInterpreterCall",
               "compaction": "#/components/schemas/OutputItemCompaction",
+              "reasoning_deadline": "#/components/schemas/ReasoningDeadlineItem",
+              "current_time_reminder": "#/components/schemas/CurrentTimeReminderItem",
+              "clock_call": "#/components/schemas/ClockCallItem",
+              "clock_call_output": "#/components/schemas/ClockCallOutputItem",
               "mcp_list_tools": "#/components/schemas/OutputItemMcpListTools",
               "mcp_call": "#/components/schemas/OutputItemMcpCall",
               "mcp_approval_request": "#/components/schemas/OutputItemMcpApprovalRequest",
@@ -76529,7 +76829,8 @@
             "shell": "#/components/schemas/BaseResponsesResultToolsItemShellServerTool",
             "apply_patch": "#/components/schemas/BaseResponsesResultToolsItemApplyPatchServerTool",
             "custom": "#/components/schemas/BaseResponsesResultToolsItemCustomTool",
-            "namespace": "#/components/schemas/BaseResponsesResultToolsItemNamespaceTool"
+            "namespace": "#/components/schemas/BaseResponsesResultToolsItemNamespaceTool",
+            "clock": "#/components/schemas/BaseResponsesResultToolsItemClockTool"
           }
         },
         "x-client-original-tagged-union": {
@@ -76578,6 +76879,9 @@
             },
             {
               "$ref": "#/components/schemas/NamespaceTool"
+            },
+            {
+              "$ref": "#/components/schemas/ClockTool"
             }
           ],
           "discriminator": {
@@ -76597,7 +76901,8 @@
               "shell": "#/components/schemas/ShellServerTool",
               "apply_patch": "#/components/schemas/ApplyPatchServerTool",
               "custom": "#/components/schemas/CustomTool",
-              "namespace": "#/components/schemas/NamespaceTool"
+              "namespace": "#/components/schemas/NamespaceTool",
+              "clock": "#/components/schemas/ClockTool"
             }
           }
         },
@@ -80589,6 +80894,21 @@
             "$ref": "#/components/schemas/ConfigurationUpdateItem"
           },
           {
+            "$ref": "#/components/schemas/PersistentConfigurationUpdateItem"
+          },
+          {
+            "$ref": "#/components/schemas/ReasoningDeadlineItem"
+          },
+          {
+            "$ref": "#/components/schemas/CurrentTimeReminderItem"
+          },
+          {
+            "$ref": "#/components/schemas/ClockCallItem"
+          },
+          {
+            "$ref": "#/components/schemas/ClockCallOutputItem"
+          },
+          {
             "$ref": "#/components/schemas/ToolSearchCallItem"
           },
           {
@@ -81823,6 +82143,9 @@
           },
           {
             "$ref": "#/components/schemas/McpServerToolOpenRouter"
+          },
+          {
+            "$ref": "#/components/schemas/ClockTool"
           }
         ],
         "discriminator": {
@@ -81856,7 +82179,8 @@
             "openrouter:bash": "#/components/schemas/BashServerTool",
             "openrouter:shell": "#/components/schemas/ShellServerToolOpenRouter",
             "openrouter:tool_search": "#/components/schemas/ToolSearchServerTool",
-            "openrouter:mcp": "#/components/schemas/McpServerToolOpenRouter"
+            "openrouter:mcp": "#/components/schemas/McpServerToolOpenRouter",
+            "clock": "#/components/schemas/ClockTool"
           }
         }
       },
@@ -82407,6 +82731,9 @@
           },
           {
             "$ref": "#/components/schemas/McpServerToolOpenRouter"
+          },
+          {
+            "$ref": "#/components/schemas/ClockTool"
           }
         ]
       },
@@ -102939,6 +103266,54 @@
           ]
         }
       },
+      "ClockCallType": {
+        "enum": [
+          "clock_call"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ClockCallType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "clock_call",
+              "name": "ClockCall"
+            }
+          ]
+        }
+      },
+      "ClockCallOutputType": {
+        "enum": [
+          "clock_call_output"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ClockCallOutputType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "clock_call_output",
+              "name": "ClockCallOutput"
+            }
+          ]
+        }
+      },
+      "ClockType": {
+        "enum": [
+          "clock"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ClockType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "clock",
+              "name": "Clock"
+            }
+          ]
+        }
+      },
       "LogsType": {
         "enum": [
           "logs"
@@ -103647,6 +104022,22 @@
           402
         ],
         "type": "number"
+      },
+      "CurrentTimeReminderType": {
+        "enum": [
+          "current_time_reminder"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "CurrentTimeReminderType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "current_time_reminder",
+              "name": "CurrentTimeReminder"
+            }
+          ]
+        }
       },
       "CustomType": {
         "enum": [
@@ -105569,6 +105960,7 @@
       "IncompleteDetailsReason": {
         "enum": [
           "max_output_tokens",
+          "reasoning_deadline_exceeded",
           "content_filter"
         ],
         "type": "string",
@@ -105579,6 +105971,10 @@
             {
               "value": "max_output_tokens",
               "name": "MaxOutputTokens"
+            },
+            {
+              "value": "reasoning_deadline_exceeded",
+              "name": "ReasoningDeadlineExceeded"
             },
             {
               "value": "content_filter",
@@ -107854,6 +108250,22 @@
           ]
         }
       },
+      "Value24HDeadline": {
+        "enum": [
+          "24h"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "Value24HDeadline",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "24h",
+              "name": "Value24H"
+            }
+          ]
+        }
+      },
       "ContentType": {
         "enum": [
           "content"
@@ -108607,6 +109019,48 @@
             {
               "value": "v1",
               "name": "V1"
+            }
+          ]
+        }
+      },
+      "ReasoningDeadlineItemReason": {
+        "enum": [
+          "activated",
+          "turn_start",
+          "updated"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ReasoningDeadlineItemReason",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "activated",
+              "name": "Activated"
+            },
+            {
+              "value": "turn_start",
+              "name": "TurnStart"
+            },
+            {
+              "value": "updated",
+              "name": "Updated"
+            }
+          ]
+        }
+      },
+      "ReasoningDeadlineType": {
+        "enum": [
+          "reasoning_deadline"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ReasoningDeadlineType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "reasoning_deadline",
+              "name": "ReasoningDeadline"
             }
           ]
         }
@@ -122761,6 +123215,166 @@
           }
         ]
       },
+      "AlignmentResponsesRejectedItemReasoningDeadlineItem": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AlignmentResponsesRejectedItem"
+          },
+          {
+            "required": [
+              "type",
+              "id",
+              "deadline",
+              "reason"
+            ],
+            "type": "object",
+            "properties": {
+              "deadline": {
+                "type": "string",
+                "description": "Replay the original ISO 8601 timestamp with all fractional digits.",
+                "example": "2026-12-13T19:44:08.574992824Z"
+              },
+              "id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "reason": {
+                "$ref": "#/components/schemas/ReasoningDeadlineItemReason"
+              },
+              "type": {
+                "$ref": "#/components/schemas/ReasoningDeadlineType"
+              }
+            },
+            "additionalProperties": false,
+            "description": "The absolute deadline assigned to this turn.",
+            "example": {
+              "deadline": "2026-12-13T12:00:00Z",
+              "id": "rd_123",
+              "reason": "activated",
+              "type": "reasoning_deadline"
+            }
+          }
+        ]
+      },
+      "AlignmentResponsesRejectedItemCurrentTimeReminderItem": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AlignmentResponsesRejectedItem"
+          },
+          {
+            "required": [
+              "type",
+              "id",
+              "current_time"
+            ],
+            "type": "object",
+            "properties": {
+              "current_time": {
+                "type": "string",
+                "description": "Replay the original ISO 8601 timestamp with all fractional digits.",
+                "example": "2026-12-13T19:44:08.574992824Z"
+              },
+              "id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": {
+                "$ref": "#/components/schemas/CurrentTimeReminderType"
+              }
+            },
+            "additionalProperties": false,
+            "description": "A timestamp supplied to the model while reasoning.",
+            "example": {
+              "current_time": "2026-12-13T12:00:00Z",
+              "id": "ctr_123",
+              "type": "current_time_reminder"
+            }
+          }
+        ]
+      },
+      "AlignmentResponsesRejectedItemClockCallItem": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AlignmentResponsesRejectedItem"
+          },
+          {
+            "required": [
+              "type",
+              "id",
+              "call_id"
+            ],
+            "type": "object",
+            "properties": {
+              "call_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": {
+                "$ref": "#/components/schemas/ClockCallType"
+              }
+            },
+            "additionalProperties": false,
+            "description": "A call to the provider-hosted clock.",
+            "example": {
+              "call_id": "call_123",
+              "id": "cc_123",
+              "type": "clock_call"
+            }
+          }
+        ]
+      },
+      "AlignmentResponsesRejectedItemClockCallOutputItem": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AlignmentResponsesRejectedItem"
+          },
+          {
+            "required": [
+              "type",
+              "id",
+              "call_id",
+              "output"
+            ],
+            "type": "object",
+            "properties": {
+              "call_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "output": {
+                "type": "string",
+                "description": "Replay the original ISO 8601 timestamp with all fractional digits.",
+                "example": "2026-12-13T19:44:08.574992824Z"
+              },
+              "type": {
+                "$ref": "#/components/schemas/ClockCallOutputType"
+              }
+            },
+            "additionalProperties": false,
+            "description": "The timestamp returned by the provider-hosted clock.",
+            "example": {
+              "call_id": "call_123",
+              "id": "cco_123",
+              "output": "2026-12-13T12:00:00Z",
+              "type": "clock_call_output"
+            }
+          }
+        ]
+      },
       "AlignmentResponsesRejectedItemOutputItemMcpListTools": {
         "allOf": [
           {
@@ -124134,6 +124748,29 @@
                 }
               ],
               "type": "namespace"
+            }
+          }
+        ]
+      },
+      "BaseResponsesResultToolsItemClockTool": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BaseResponsesResultToolsItem"
+          },
+          {
+            "required": [
+              "type"
+            ],
+            "type": "object",
+            "properties": {
+              "type": {
+                "$ref": "#/components/schemas/ClockType"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Hosted clock required for persistent reasoning on GPT-6.3 Astra.",
+            "example": {
+              "type": "clock"
             }
           }
         ]
@@ -143940,6 +144577,18 @@
           "$ref": "#/components/schemas/OutputItemCompaction"
         },
         {
+          "$ref": "#/components/schemas/ReasoningDeadlineItem"
+        },
+        {
+          "$ref": "#/components/schemas/CurrentTimeReminderItem"
+        },
+        {
+          "$ref": "#/components/schemas/ClockCallItem"
+        },
+        {
+          "$ref": "#/components/schemas/ClockCallOutputItem"
+        },
+        {
           "$ref": "#/components/schemas/OutputItemMcpListTools"
         },
         {
@@ -143956,8 +144605,11 @@
         "propertyName": "type",
         "mapping": {
           "apply_patch_call": "#/components/schemas/OutputItemApplyPatchCall",
+          "clock_call": "#/components/schemas/ClockCallItem",
+          "clock_call_output": "#/components/schemas/ClockCallOutputItem",
           "code_interpreter_call": "#/components/schemas/OutputItemCodeInterpreterCall",
           "compaction": "#/components/schemas/OutputItemCompaction",
+          "current_time_reminder": "#/components/schemas/CurrentTimeReminderItem",
           "custom_tool_call": "#/components/schemas/OutputItemCustomToolCall",
           "file_search_call": "#/components/schemas/OutputItemFileSearchCall",
           "function_call": "#/components/schemas/OutputItemFunctionCall",
@@ -143967,6 +144619,7 @@
           "mcp_list_tools": "#/components/schemas/OutputItemMcpListTools",
           "message": "#/components/schemas/OutputMessage",
           "reasoning": "#/components/schemas/OutputItemReasoning",
+          "reasoning_deadline": "#/components/schemas/ReasoningDeadlineItem",
           "tool_search_call": "#/components/schemas/OutputItemToolSearchCall",
           "web_search_call": "#/components/schemas/OutputItemWebSearchCall"
         }
@@ -143984,6 +144637,10 @@
           "apply_patch_call": "#/components/schemas/OutputItemApplyPatchCall",
           "code_interpreter_call": "#/components/schemas/OutputItemCodeInterpreterCall",
           "compaction": "#/components/schemas/OutputItemCompaction",
+          "reasoning_deadline": "#/components/schemas/ReasoningDeadlineItem",
+          "current_time_reminder": "#/components/schemas/CurrentTimeReminderItem",
+          "clock_call": "#/components/schemas/ClockCallItem",
+          "clock_call_output": "#/components/schemas/ClockCallOutputItem",
           "mcp_list_tools": "#/components/schemas/OutputItemMcpListTools",
           "mcp_call": "#/components/schemas/OutputItemMcpCall",
           "mcp_approval_request": "#/components/schemas/OutputItemMcpApprovalRequest",
@@ -145308,6 +145965,18 @@
           "$ref": "#/components/schemas/OutputItemCompaction"
         },
         {
+          "$ref": "#/components/schemas/ReasoningDeadlineItem"
+        },
+        {
+          "$ref": "#/components/schemas/CurrentTimeReminderItem"
+        },
+        {
+          "$ref": "#/components/schemas/ClockCallItem"
+        },
+        {
+          "$ref": "#/components/schemas/ClockCallOutputItem"
+        },
+        {
           "$ref": "#/components/schemas/OutputItemMcpListTools"
         },
         {
@@ -145324,8 +145993,11 @@
         "propertyName": "type",
         "mapping": {
           "apply_patch_call": "#/components/schemas/OutputItemApplyPatchCall",
+          "clock_call": "#/components/schemas/ClockCallItem",
+          "clock_call_output": "#/components/schemas/ClockCallOutputItem",
           "code_interpreter_call": "#/components/schemas/OutputItemCodeInterpreterCall",
           "compaction": "#/components/schemas/OutputItemCompaction",
+          "current_time_reminder": "#/components/schemas/CurrentTimeReminderItem",
           "custom_tool_call": "#/components/schemas/OutputItemCustomToolCall",
           "file_search_call": "#/components/schemas/OutputItemFileSearchCall",
           "function_call": "#/components/schemas/OutputItemFunctionCall",
@@ -145335,6 +146007,7 @@
           "mcp_list_tools": "#/components/schemas/OutputItemMcpListTools",
           "message": "#/components/schemas/OutputMessage",
           "reasoning": "#/components/schemas/OutputItemReasoning",
+          "reasoning_deadline": "#/components/schemas/ReasoningDeadlineItem",
           "tool_search_call": "#/components/schemas/OutputItemToolSearchCall",
           "web_search_call": "#/components/schemas/OutputItemWebSearchCall"
         }
@@ -145352,6 +146025,10 @@
           "apply_patch_call": "#/components/schemas/OutputItemApplyPatchCall",
           "code_interpreter_call": "#/components/schemas/OutputItemCodeInterpreterCall",
           "compaction": "#/components/schemas/OutputItemCompaction",
+          "reasoning_deadline": "#/components/schemas/ReasoningDeadlineItem",
+          "current_time_reminder": "#/components/schemas/CurrentTimeReminderItem",
+          "clock_call": "#/components/schemas/ClockCallItem",
+          "clock_call_output": "#/components/schemas/ClockCallOutputItem",
           "mcp_list_tools": "#/components/schemas/OutputItemMcpListTools",
           "mcp_call": "#/components/schemas/OutputItemMcpCall",
           "mcp_approval_request": "#/components/schemas/OutputItemMcpApprovalRequest",
@@ -145392,6 +146069,18 @@
           "$ref": "#/components/schemas/OutputItemCompaction"
         },
         {
+          "$ref": "#/components/schemas/ReasoningDeadlineItem"
+        },
+        {
+          "$ref": "#/components/schemas/CurrentTimeReminderItem"
+        },
+        {
+          "$ref": "#/components/schemas/ClockCallItem"
+        },
+        {
+          "$ref": "#/components/schemas/ClockCallOutputItem"
+        },
+        {
           "$ref": "#/components/schemas/OutputItemMcpListTools"
         },
         {
@@ -145408,8 +146097,11 @@
         "propertyName": "type",
         "mapping": {
           "apply_patch_call": "#/components/schemas/OutputItemApplyPatchCall",
+          "clock_call": "#/components/schemas/ClockCallItem",
+          "clock_call_output": "#/components/schemas/ClockCallOutputItem",
           "code_interpreter_call": "#/components/schemas/OutputItemCodeInterpreterCall",
           "compaction": "#/components/schemas/OutputItemCompaction",
+          "current_time_reminder": "#/components/schemas/CurrentTimeReminderItem",
           "custom_tool_call": "#/components/schemas/OutputItemCustomToolCall",
           "file_search_call": "#/components/schemas/OutputItemFileSearchCall",
           "function_call": "#/components/schemas/OutputItemFunctionCall",
@@ -145419,6 +146111,7 @@
           "mcp_list_tools": "#/components/schemas/OutputItemMcpListTools",
           "message": "#/components/schemas/OutputMessage",
           "reasoning": "#/components/schemas/OutputItemReasoning",
+          "reasoning_deadline": "#/components/schemas/ReasoningDeadlineItem",
           "tool_search_call": "#/components/schemas/OutputItemToolSearchCall",
           "web_search_call": "#/components/schemas/OutputItemWebSearchCall"
         }
@@ -145436,6 +146129,10 @@
           "apply_patch_call": "#/components/schemas/OutputItemApplyPatchCall",
           "code_interpreter_call": "#/components/schemas/OutputItemCodeInterpreterCall",
           "compaction": "#/components/schemas/OutputItemCompaction",
+          "reasoning_deadline": "#/components/schemas/ReasoningDeadlineItem",
+          "current_time_reminder": "#/components/schemas/CurrentTimeReminderItem",
+          "clock_call": "#/components/schemas/ClockCallItem",
+          "clock_call_output": "#/components/schemas/ClockCallOutputItem",
           "mcp_list_tools": "#/components/schemas/OutputItemMcpListTools",
           "mcp_call": "#/components/schemas/OutputItemMcpCall",
           "mcp_approval_request": "#/components/schemas/OutputItemMcpApprovalRequest",
@@ -150504,16 +151201,60 @@
           "$ref": "#/components/schemas/StreamEventsResponseOutputItemAddedItemOneOf10"
         },
         {
-          "$ref": "#/components/schemas/StreamEventsResponseOutputItemAddedItemOneOf11"
+          "allOf": [
+            {
+              "description": "An output item from the response",
+              "$ref": "#/components/schemas/OutputItems"
+            },
+            {
+              "$ref": "#/components/schemas/ReasoningDeadlineItem"
+            }
+          ]
         },
         {
-          "$ref": "#/components/schemas/StreamEventsResponseOutputItemAddedItemOneOf12"
+          "allOf": [
+            {
+              "description": "An output item from the response",
+              "$ref": "#/components/schemas/OutputItems"
+            },
+            {
+              "$ref": "#/components/schemas/CurrentTimeReminderItem"
+            }
+          ]
         },
         {
-          "$ref": "#/components/schemas/StreamEventsResponseOutputItemAddedItemOneOf13"
+          "allOf": [
+            {
+              "description": "An output item from the response",
+              "$ref": "#/components/schemas/OutputItems"
+            },
+            {
+              "$ref": "#/components/schemas/ClockCallItem"
+            }
+          ]
         },
         {
-          "$ref": "#/components/schemas/StreamEventsResponseOutputItemAddedItemOneOf14"
+          "allOf": [
+            {
+              "description": "An output item from the response",
+              "$ref": "#/components/schemas/OutputItems"
+            },
+            {
+              "$ref": "#/components/schemas/ClockCallOutputItem"
+            }
+          ]
+        },
+        {
+          "$ref": "#/components/schemas/StreamEventsResponseOutputItemAddedItemOneOf15"
+        },
+        {
+          "$ref": "#/components/schemas/StreamEventsResponseOutputItemAddedItemOneOf16"
+        },
+        {
+          "$ref": "#/components/schemas/StreamEventsResponseOutputItemAddedItemOneOf17"
+        },
+        {
+          "$ref": "#/components/schemas/StreamEventsResponseOutputItemAddedItemOneOf18"
         }
       ]
     },
@@ -150566,16 +151307,60 @@
           "$ref": "#/components/schemas/StreamEventsResponseOutputItemDoneItemOneOf10"
         },
         {
-          "$ref": "#/components/schemas/StreamEventsResponseOutputItemDoneItemOneOf11"
+          "allOf": [
+            {
+              "description": "An output item from the response",
+              "$ref": "#/components/schemas/OutputItems"
+            },
+            {
+              "$ref": "#/components/schemas/ReasoningDeadlineItem"
+            }
+          ]
         },
         {
-          "$ref": "#/components/schemas/StreamEventsResponseOutputItemDoneItemOneOf12"
+          "allOf": [
+            {
+              "description": "An output item from the response",
+              "$ref": "#/components/schemas/OutputItems"
+            },
+            {
+              "$ref": "#/components/schemas/CurrentTimeReminderItem"
+            }
+          ]
         },
         {
-          "$ref": "#/components/schemas/StreamEventsResponseOutputItemDoneItemOneOf13"
+          "allOf": [
+            {
+              "description": "An output item from the response",
+              "$ref": "#/components/schemas/OutputItems"
+            },
+            {
+              "$ref": "#/components/schemas/ClockCallItem"
+            }
+          ]
         },
         {
-          "$ref": "#/components/schemas/StreamEventsResponseOutputItemDoneItemOneOf14"
+          "allOf": [
+            {
+              "description": "An output item from the response",
+              "$ref": "#/components/schemas/OutputItems"
+            },
+            {
+              "$ref": "#/components/schemas/ClockCallOutputItem"
+            }
+          ]
+        },
+        {
+          "$ref": "#/components/schemas/StreamEventsResponseOutputItemDoneItemOneOf15"
+        },
+        {
+          "$ref": "#/components/schemas/StreamEventsResponseOutputItemDoneItemOneOf16"
+        },
+        {
+          "$ref": "#/components/schemas/StreamEventsResponseOutputItemDoneItemOneOf17"
+        },
+        {
+          "$ref": "#/components/schemas/StreamEventsResponseOutputItemDoneItemOneOf18"
         }
       ]
     },
@@ -159819,7 +160604,7 @@
         "encrypted_content"
       ]
     },
-    "StreamEventsResponseOutputItemAddedItemOneOf11": {
+    "StreamEventsResponseOutputItemAddedItemOneOf15": {
       "allOf": [
         {
           "description": "An output item from the response",
@@ -159857,7 +160642,7 @@
         "tools"
       ]
     },
-    "StreamEventsResponseOutputItemAddedItemOneOf12": {
+    "StreamEventsResponseOutputItemAddedItemOneOf16": {
       "allOf": [
         {
           "description": "An output item from the response",
@@ -159908,7 +160693,7 @@
         "arguments"
       ]
     },
-    "StreamEventsResponseOutputItemAddedItemOneOf13": {
+    "StreamEventsResponseOutputItemAddedItemOneOf17": {
       "allOf": [
         {
           "description": "An output item from the response",
@@ -159941,7 +160726,7 @@
         "arguments"
       ]
     },
-    "StreamEventsResponseOutputItemAddedItemOneOf14": {
+    "StreamEventsResponseOutputItemAddedItemOneOf18": {
       "allOf": [
         {
           "description": "An output item from the response",
@@ -160269,7 +161054,7 @@
         "encrypted_content"
       ]
     },
-    "StreamEventsResponseOutputItemDoneItemOneOf11": {
+    "StreamEventsResponseOutputItemDoneItemOneOf15": {
       "allOf": [
         {
           "description": "An output item from the response",
@@ -160307,7 +161092,7 @@
         "tools"
       ]
     },
-    "StreamEventsResponseOutputItemDoneItemOneOf12": {
+    "StreamEventsResponseOutputItemDoneItemOneOf16": {
       "allOf": [
         {
           "description": "An output item from the response",
@@ -160358,7 +161143,7 @@
         "arguments"
       ]
     },
-    "StreamEventsResponseOutputItemDoneItemOneOf13": {
+    "StreamEventsResponseOutputItemDoneItemOneOf17": {
       "allOf": [
         {
           "description": "An output item from the response",
@@ -160391,7 +161176,7 @@
         "arguments"
       ]
     },
-    "StreamEventsResponseOutputItemDoneItemOneOf14": {
+    "StreamEventsResponseOutputItemDoneItemOneOf18": {
       "allOf": [
         {
           "description": "An output item from the response",

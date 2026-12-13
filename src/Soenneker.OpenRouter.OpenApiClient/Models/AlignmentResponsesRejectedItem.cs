@@ -52,8 +52,11 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             return mappingValue switch
             {
                 "apply_patch_call" => new global::Soenneker.OpenRouter.OpenApiClient.Models.AlignmentResponsesRejectedItemOutputItemApplyPatchCall(),
+                "clock_call" => new global::Soenneker.OpenRouter.OpenApiClient.Models.AlignmentResponsesRejectedItemClockCallItem(),
+                "clock_call_output" => new global::Soenneker.OpenRouter.OpenApiClient.Models.AlignmentResponsesRejectedItemClockCallOutputItem(),
                 "code_interpreter_call" => new global::Soenneker.OpenRouter.OpenApiClient.Models.AlignmentResponsesRejectedItemOutputItemCodeInterpreterCall(),
                 "compaction" => new global::Soenneker.OpenRouter.OpenApiClient.Models.AlignmentResponsesRejectedItemOutputItemCompaction(),
+                "current_time_reminder" => new global::Soenneker.OpenRouter.OpenApiClient.Models.AlignmentResponsesRejectedItemCurrentTimeReminderItem(),
                 "custom_tool_call" => new global::Soenneker.OpenRouter.OpenApiClient.Models.AlignmentResponsesRejectedItemOutputItemCustomToolCall(),
                 "file_search_call" => new global::Soenneker.OpenRouter.OpenApiClient.Models.AlignmentResponsesRejectedItemOutputItemFileSearchCall(),
                 "function_call" => new global::Soenneker.OpenRouter.OpenApiClient.Models.AlignmentResponsesRejectedItemOutputItemFunctionCall(),
@@ -63,6 +66,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 "mcp_list_tools" => new global::Soenneker.OpenRouter.OpenApiClient.Models.AlignmentResponsesRejectedItemOutputItemMcpListTools(),
                 "message" => new global::Soenneker.OpenRouter.OpenApiClient.Models.AlignmentResponsesRejectedItemOutputMessage(),
                 "reasoning" => new global::Soenneker.OpenRouter.OpenApiClient.Models.AlignmentResponsesRejectedItemOutputItemReasoning(),
+                "reasoning_deadline" => new global::Soenneker.OpenRouter.OpenApiClient.Models.AlignmentResponsesRejectedItemReasoningDeadlineItem(),
                 "tool_search_call" => new global::Soenneker.OpenRouter.OpenApiClient.Models.AlignmentResponsesRejectedItemOutputItemToolSearchCall(),
                 "web_search_call" => new global::Soenneker.OpenRouter.OpenApiClient.Models.AlignmentResponsesRejectedItemOutputItemWebSearchCall(),
                 _ => new global::Soenneker.OpenRouter.OpenApiClient.Models.AlignmentResponsesRejectedItem(),

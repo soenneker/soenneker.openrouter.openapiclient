@@ -52,6 +52,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             return mappingValue switch
             {
                 "apply_patch" => new global::Soenneker.OpenRouter.OpenApiClient.Models.BaseResponsesResultToolsItemApplyPatchServerTool(),
+                "clock" => new global::Soenneker.OpenRouter.OpenApiClient.Models.BaseResponsesResultToolsItemClockTool(),
                 "code_interpreter" => new global::Soenneker.OpenRouter.OpenApiClient.Models.BaseResponsesResultToolsItemCodeInterpreterServerTool(),
                 "computer_use_preview" => new global::Soenneker.OpenRouter.OpenApiClient.Models.BaseResponsesResultToolsItemComputerUseServerTool(),
                 "custom" => new global::Soenneker.OpenRouter.OpenApiClient.Models.BaseResponsesResultToolsItemCustomTool(),
