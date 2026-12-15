@@ -17,6 +17,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("api_key_tag_policy") is null) { _explicitNullValueApiKeyTagPolicy = default!; _explicitNullProperties?.Remove("api_key_tag_policy"); }
+            else if (parseNode.GetChildNode("api_key_tag_policy") is { } nullNodeApiKeyTagPolicy && nullNodeApiKeyTagPolicy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ApiKeyTagPolicy = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("is_filtered_model_catalog_enabled") is null) { _explicitNullValueIsFilteredModelCatalogEnabled = default!; _explicitNullProperties?.Remove("is_filtered_model_catalog_enabled"); }
@@ -25,6 +27,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Rules for the tags on every API key in the organization. Each workspace&apos;s own rules apply on top. Present only when the management key can view organization settings.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.ApiKeyTagPolicy? ApiKeyTagPolicy { get => _explicitNullValueApiKeyTagPolicy; set { _explicitNullValueApiKeyTagPolicy = value; AdditionalData?.Remove("api_key_tag_policy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("api_key_tag_policy"); else _explicitNullProperties?.Remove("api_key_tag_policy"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.ApiKeyTagPolicy? _explicitNullValueApiKeyTagPolicy = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.ApiKeyTagPolicy ApiKeyTagPolicy { get => _explicitNullValueApiKeyTagPolicy; set { _explicitNullValueApiKeyTagPolicy = value; AdditionalData?.Remove("api_key_tag_policy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("api_key_tag_policy"); else _explicitNullProperties?.Remove("api_key_tag_policy"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.ApiKeyTagPolicy _explicitNullValueApiKeyTagPolicy = default!;
+#endif
         /// <summary>ID of the organization the settings belong to</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -63,6 +75,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "api_key_tag_policy", n => { ApiKeyTagPolicy = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ApiKeyTagPolicy>(global::Soenneker.OpenRouter.OpenApiClient.Models.ApiKeyTagPolicy.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "is_filtered_model_catalog_enabled", n => { IsFilteredModelCatalogEnabled = n.GetBoolValue(); } },
             };
@@ -74,6 +87,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ApiKeyTagPolicy>("api_key_tag_policy", ApiKeyTagPolicy);
             writer.WriteStringValue("id", Id);
             writer.WriteBoolValue("is_filtered_model_catalog_enabled", IsFilteredModelCatalogEnabled);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

@@ -30,7 +30,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <summary>Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail&apos;s limit_usd, in addition to OpenRouter credit spend. Defaults to false.</summary>
         public bool? IncludeByokInBudgets { get => _explicitNullValueIncludeByokInBudgets; set { _explicitNullValueIncludeByokInBudgets = value; AdditionalData?.Remove("include_byok_in_budgets"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("include_byok_in_budgets"); else _explicitNullProperties?.Remove("include_byok_in_budgets"); } }
         private bool? _explicitNullValueIncludeByokInBudgets = default!;
-        /// <summary>Spending limit in USD. Must be provided together with `reset_interval`: a request that sets only one of the two is rejected with a 400.</summary>
+        /// <summary>Spending limit in USD</summary>
         public double? LimitUsd { get => _explicitNullValueLimitUsd; set { _explicitNullValueLimitUsd = value; AdditionalData?.Remove("limit_usd"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("limit_usd"); else _explicitNullProperties?.Remove("limit_usd"); } }
         private double? _explicitNullValueLimitUsd = default!;
         /// <summary>Interval at which the limit resets (daily, weekly, monthly)</summary>

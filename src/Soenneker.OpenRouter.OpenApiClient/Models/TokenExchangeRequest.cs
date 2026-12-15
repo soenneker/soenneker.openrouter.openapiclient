@@ -24,6 +24,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("grant_type") is { } nullNodeGrantType && nullNodeGrantType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GrantType = null;
             if (parseNode.GetChildNode("requested_token_type") is null) { _explicitNullValueRequestedTokenType = default!; _explicitNullProperties?.Remove("requested_token_type"); }
             else if (parseNode.GetChildNode("requested_token_type") is { } nullNodeRequestedTokenType && nullNodeRequestedTokenType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequestedTokenType = null;
+            if (parseNode.GetChildNode("resource") is null) { _explicitNullValueResource = default!; _explicitNullProperties?.Remove("resource"); }
+            else if (parseNode.GetChildNode("resource") is { } nullNodeResource && nullNodeResource.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Resource = null;
             if (parseNode.GetChildNode("scope") is null) { _explicitNullValueScope = default!; _explicitNullProperties?.Remove("scope"); }
             else if (parseNode.GetChildNode("scope") is { } nullNodeScope && nullNodeScope.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Scope = null;
             if (parseNode.GetChildNode("subject_token") is null) { _explicitNullValueSubjectToken = default!; _explicitNullProperties?.Remove("subject_token"); }
@@ -34,7 +36,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The federation policy to evaluate, from Settings → Workload identity. Binds the exchange to one organization.</summary>
+        /// <summary>The federation policy to evaluate, from Settings → Workload identity. Binds the exchange to one organization. Required unless `resource` is sent.</summary>
         public Guid? FederationPolicyId { get => _explicitNullValueFederationPolicyId; set { _explicitNullValueFederationPolicyId = value; AdditionalData?.Remove("federation_policy_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("federation_policy_id"); else _explicitNullProperties?.Remove("federation_policy_id"); } }
         private Guid? _explicitNullValueFederationPolicyId = default!;
         /// <summary>Must be `urn:ietf:params:oauth:grant-type:token-exchange`.</summary>
@@ -43,6 +45,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <summary>Optional; when present must be `urn:ietf:params:oauth:token-type:access_token`.</summary>
         public global::Soenneker.OpenRouter.OpenApiClient.Models.UrnColonIetfColonParamsColonOAuthColonTokenTypeColonAccessTokenRequestedTokenType? RequestedTokenType { get => _explicitNullValueRequestedTokenType; set { _explicitNullValueRequestedTokenType = value; AdditionalData?.Remove("requested_token_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requested_token_type"); else _explicitNullProperties?.Remove("requested_token_type"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.UrnColonIetfColonParamsColonOAuthColonTokenTypeColonAccessTokenRequestedTokenType? _explicitNullValueRequestedTokenType = default!;
+        /// <summary>Optional RFC 8707 resource indicator: the workspace to issue for, as `https://openrouter.ai/workspaces/&lt;workspace id&gt;`. When sent without `federation_policy_id` it must be sent once and in exactly that form. Ignored when `federation_policy_id` names a policy that acts as an API key.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Resource { get => _explicitNullValueResource; set { _explicitNullValueResource = value; AdditionalData?.Remove("resource"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("resource"); else _explicitNullProperties?.Remove("resource"); } }
+        private string? _explicitNullValueResource = default!;
+#nullable restore
+#else
+        public string Resource { get => _explicitNullValueResource; set { _explicitNullValueResource = value; AdditionalData?.Remove("resource"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("resource"); else _explicitNullProperties?.Remove("resource"); } }
+        private string _explicitNullValueResource = default!;
+#endif
         /// <summary>Optional; when present must match the policy&apos;s key: `management` for a management key, `inference` otherwise.</summary>
         public global::Soenneker.OpenRouter.OpenApiClient.Models.TokenExchangeRequestScope? Scope { get => _explicitNullValueScope; set { _explicitNullValueScope = value; AdditionalData?.Remove("scope"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scope"); else _explicitNullProperties?.Remove("scope"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.TokenExchangeRequestScope? _explicitNullValueScope = default!;
@@ -82,11 +94,12 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "federation_policy_id", n => { FederationPolicyId = n.GetGuidValue(); } },
                 { "grant_type", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenRouter.OpenApiClient.Models.UrnColonIetfColonParamsColonOAuthColonGrantTypeColonTokenExchangeGrantType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueGrantType = default; _explicitNullProperties?.Remove("grant_type"); AdditionalData["grant_type"] = unknown; } else { GrantType = parsed; AdditionalData.Remove("grant_type"); } } },
                 { "requested_token_type", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenRouter.OpenApiClient.Models.UrnColonIetfColonParamsColonOAuthColonTokenTypeColonAccessTokenRequestedTokenType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRequestedTokenType = default; _explicitNullProperties?.Remove("requested_token_type"); AdditionalData["requested_token_type"] = unknown; } else { RequestedTokenType = parsed; AdditionalData.Remove("requested_token_type"); } } },
+                { "resource", n => { Resource = n.GetStringValue(); } },
                 { "scope", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenRouter.OpenApiClient.Models.TokenExchangeRequestScope>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueScope = default; _explicitNullProperties?.Remove("scope"); AdditionalData["scope"] = unknown; } else { Scope = parsed; AdditionalData.Remove("scope"); } } },
                 { "subject_token", n => { SubjectToken = n.GetStringValue(); } },
                 { "subject_token_type", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenRouter.OpenApiClient.Models.UrnColonIetfColonParamsColonOAuthColonTokenTypeColonJwtSubjectTokenType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSubjectTokenType = default; _explicitNullProperties?.Remove("subject_token_type"); AdditionalData["subject_token_type"] = unknown; } else { SubjectTokenType = parsed; AdditionalData.Remove("subject_token_type"); } } },
@@ -102,6 +115,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteGuidValue("federation_policy_id", FederationPolicyId);
             writer.WriteEnumValue<global::Soenneker.OpenRouter.OpenApiClient.Models.UrnColonIetfColonParamsColonOAuthColonGrantTypeColonTokenExchangeGrantType>("grant_type", GrantType);
             writer.WriteEnumValue<global::Soenneker.OpenRouter.OpenApiClient.Models.UrnColonIetfColonParamsColonOAuthColonTokenTypeColonAccessTokenRequestedTokenType>("requested_token_type", RequestedTokenType);
+            writer.WriteStringValue("resource", Resource);
             writer.WriteEnumValue<global::Soenneker.OpenRouter.OpenApiClient.Models.TokenExchangeRequestScope>("scope", Scope);
             writer.WriteStringValue("subject_token", SubjectToken);
             writer.WriteEnumValue<global::Soenneker.OpenRouter.OpenApiClient.Models.UrnColonIetfColonParamsColonOAuthColonTokenTypeColonJwtSubjectTokenType>("subject_token_type", SubjectTokenType);

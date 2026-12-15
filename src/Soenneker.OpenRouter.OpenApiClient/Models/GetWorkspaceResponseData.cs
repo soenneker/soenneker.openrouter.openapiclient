@@ -18,6 +18,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("api_key_tag_policy") is null) { _explicitNullValueApiKeyTagPolicy = default!; _explicitNullProperties?.Remove("api_key_tag_policy"); }
+            else if (parseNode.GetChildNode("api_key_tag_policy") is { } nullNodeApiKeyTagPolicy && nullNodeApiKeyTagPolicy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ApiKeyTagPolicy = null;
             if (parseNode.GetChildNode("created_at") is null) { _explicitNullValueCreatedAt = default!; _explicitNullProperties?.Remove("created_at"); }
             else if (parseNode.GetChildNode("created_at") is { } nullNodeCreatedAt && nullNodeCreatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CreatedAt = null;
             if (parseNode.GetChildNode("created_by") is null) { _explicitNullValueCreatedBy = default!; _explicitNullProperties?.Remove("created_by"); }
@@ -58,6 +60,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>This workspace&apos;s rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.WorkspaceApiKeyTagPolicy? ApiKeyTagPolicy { get => _explicitNullValueApiKeyTagPolicy; set { _explicitNullValueApiKeyTagPolicy = value; AdditionalData?.Remove("api_key_tag_policy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("api_key_tag_policy"); else _explicitNullProperties?.Remove("api_key_tag_policy"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.WorkspaceApiKeyTagPolicy? _explicitNullValueApiKeyTagPolicy = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.WorkspaceApiKeyTagPolicy ApiKeyTagPolicy { get => _explicitNullValueApiKeyTagPolicy; set { _explicitNullValueApiKeyTagPolicy = value; AdditionalData?.Remove("api_key_tag_policy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("api_key_tag_policy"); else _explicitNullProperties?.Remove("api_key_tag_policy"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.WorkspaceApiKeyTagPolicy _explicitNullValueApiKeyTagPolicy = default!;
+#endif
         /// <summary>ISO 8601 timestamp of when the workspace was created</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -212,8 +224,9 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(18)
+            return new Dictionary<string, Action<IParseNode>>(19)
             {
+                { "api_key_tag_policy", n => { ApiKeyTagPolicy = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.WorkspaceApiKeyTagPolicy>(global::Soenneker.OpenRouter.OpenApiClient.Models.WorkspaceApiKeyTagPolicy.CreateFromDiscriminatorValue); } },
                 { "created_at", n => { CreatedAt = n.GetStringValue(); } },
                 { "created_by", n => { CreatedBy = n.GetStringValue(); } },
                 { "default_guardrail_id", n => { DefaultGuardrailId = n.GetGuidValue(); } },
@@ -241,6 +254,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.WorkspaceApiKeyTagPolicy>("api_key_tag_policy", ApiKeyTagPolicy);
             writer.WriteStringValue("created_at", CreatedAt);
             writer.WriteStringValue("created_by", CreatedBy);
             writer.WriteGuidValue("default_guardrail_id", DefaultGuardrailId);

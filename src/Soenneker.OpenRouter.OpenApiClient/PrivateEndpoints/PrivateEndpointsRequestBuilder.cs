@@ -47,7 +47,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.PrivateEndpoints
         {
         }
         /// <summary>
-        /// List the organization&apos;s private endpoints, including drafts. Requires the private endpoints entitlement. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+        /// List the organization&apos;s private endpoints, including drafts, plus non-draft endpoints it has a routing grant for but does not manage (`is_owner: false`). Requires the private endpoints entitlement. [Management key](/docs/guides/overview/auth/management-api-keys) required.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenRouter.OpenApiClient.Models.ListPrivateEndpointsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -121,7 +121,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.PrivateEndpoints
             return await RequestAdapter.SendAsync<global::Soenneker.OpenRouter.OpenApiClient.Models.ManagedPrivateEndpointResponse>(requestInfo, global::Soenneker.OpenRouter.OpenApiClient.Models.ManagedPrivateEndpointResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// List the organization&apos;s private endpoints, including drafts. Requires the private endpoints entitlement. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+        /// List the organization&apos;s private endpoints, including drafts, plus non-draft endpoints it has a routing grant for but does not manage (`is_owner: false`). Requires the private endpoints entitlement. [Management key](/docs/guides/overview/auth/management-api-keys) required.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

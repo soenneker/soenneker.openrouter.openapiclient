@@ -24,6 +24,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         #pragma warning disable CS1591
         InvalidScope,
         #pragma warning restore CS1591
+        [EnumMember(Value = "invalid_target")]
+        #pragma warning disable CS1591
+        InvalidTarget,
+        #pragma warning restore CS1591
         [EnumMember(Value = "server_error")]
         #pragma warning disable CS1591
         ServerError,

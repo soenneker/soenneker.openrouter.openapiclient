@@ -315,6 +315,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("tenstorrent") is { } nullNodeTenstorrent && nullNodeTenstorrent.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Tenstorrent = null;
             if (parseNode.GetChildNode("thinkingmachines") is null) { _explicitNullValueThinkingmachines = default!; _explicitNullProperties?.Remove("thinkingmachines"); }
             else if (parseNode.GetChildNode("thinkingmachines") is { } nullNodeThinkingmachines && nullNodeThinkingmachines.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Thinkingmachines = null;
+            if (parseNode.GetChildNode("tinfoil") is null) { _explicitNullValueTinfoil = default!; _explicitNullProperties?.Remove("tinfoil"); }
+            else if (parseNode.GetChildNode("tinfoil") is { } nullNodeTinfoil && nullNodeTinfoil.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Tinfoil = null;
             if (parseNode.GetChildNode("together") is null) { _explicitNullValueTogether = default!; _explicitNullProperties?.Remove("together"); }
             else if (parseNode.GetChildNode("together") is { } nullNodeTogether && nullNodeTogether.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Together = null;
             if (parseNode.GetChildNode("together-lite") is null) { _explicitNullValueTogetherLite = default!; _explicitNullProperties?.Remove("together-lite"); }
@@ -1839,6 +1841,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsThinkingmachines Thinkingmachines { get => _explicitNullValueThinkingmachines; set { _explicitNullValueThinkingmachines = value; AdditionalData?.Remove("thinkingmachines"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("thinkingmachines"); else _explicitNullProperties?.Remove("thinkingmachines"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsThinkingmachines _explicitNullValueThinkingmachines = default!;
 #endif
+        /// <summary>The tinfoil property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsTinfoil? Tinfoil { get => _explicitNullValueTinfoil; set { _explicitNullValueTinfoil = value; AdditionalData?.Remove("tinfoil"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tinfoil"); else _explicitNullProperties?.Remove("tinfoil"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsTinfoil? _explicitNullValueTinfoil = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsTinfoil Tinfoil { get => _explicitNullValueTinfoil; set { _explicitNullValueTinfoil = value; AdditionalData?.Remove("tinfoil"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tinfoil"); else _explicitNullProperties?.Remove("tinfoil"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsTinfoil _explicitNullValueTinfoil = default!;
+#endif
         /// <summary>The together property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -2012,7 +2024,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(164)
+            return new Dictionary<string, Action<IParseNode>>(165)
             {
                 { "ai21", n => { Ai21 = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsAi21>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsAi21.CreateFromDiscriminatorValue); } },
                 { "aion-labs", n => { AionLabs = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsAionLabs>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsAionLabs.CreateFromDiscriminatorValue); } },
@@ -2163,6 +2175,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 { "tencent", n => { Tencent = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsTencent>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsTencent.CreateFromDiscriminatorValue); } },
                 { "tenstorrent", n => { Tenstorrent = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsTenstorrent>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsTenstorrent.CreateFromDiscriminatorValue); } },
                 { "thinkingmachines", n => { Thinkingmachines = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsThinkingmachines>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsThinkingmachines.CreateFromDiscriminatorValue); } },
+                { "tinfoil", n => { Tinfoil = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsTinfoil>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsTinfoil.CreateFromDiscriminatorValue); } },
                 { "together", n => { Together = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsTogether>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsTogether.CreateFromDiscriminatorValue); } },
                 { "together-lite", n => { TogetherLite = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsTogetherLite>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsTogetherLite.CreateFromDiscriminatorValue); } },
                 { "typesafe", n => { Typesafe = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsTypesafe>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsTypesafe.CreateFromDiscriminatorValue); } },
@@ -2336,6 +2349,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsTencent>("tencent", Tencent);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsTenstorrent>("tenstorrent", Tenstorrent);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsThinkingmachines>("thinkingmachines", Thinkingmachines);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsTinfoil>("tinfoil", Tinfoil);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsTogether>("together", Together);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsTogetherLite>("together-lite", TogetherLite);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesOptionsTypesafe>("typesafe", Typesafe);

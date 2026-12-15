@@ -595,6 +595,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         #pragma warning disable CS1591
         ThinkingMachines,
         #pragma warning restore CS1591
+        [EnumMember(Value = "Tinfoil")]
+        #pragma warning disable CS1591
+        Tinfoil,
+        #pragma warning restore CS1591
         [EnumMember(Value = "Together")]
         #pragma warning disable CS1591
         Together,

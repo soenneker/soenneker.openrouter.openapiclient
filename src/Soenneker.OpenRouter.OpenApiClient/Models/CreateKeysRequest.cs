@@ -65,7 +65,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <summary>Whether external BYOK usage counts toward this key&apos;s limit. When false, only credit usage is checked against `limit`.</summary>
         public bool? IncludeByokInLimit { get => _explicitNullValueIncludeByokInLimit; set { _explicitNullValueIncludeByokInLimit = value; AdditionalData?.Remove("include_byok_in_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("include_byok_in_limit"); else _explicitNullProperties?.Remove("include_byok_in_limit"); } }
         private bool? _explicitNullValueIncludeByokInLimit = default!;
-        /// <summary>Optional spending limit for the API key in USD</summary>
+        /// <summary>Optional spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.</summary>
         public double? Limit { get => _explicitNullValueLimit; set { _explicitNullValueLimit = value; AdditionalData?.Remove("limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("limit"); else _explicitNullProperties?.Remove("limit"); } }
         private double? _explicitNullValueLimit = default!;
         /// <summary>Type of limit reset for the API key (daily, weekly, monthly, or null for no reset). Resets happen automatically at midnight UTC, and weeks are Monday through Sunday.</summary>

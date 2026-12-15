@@ -9,6 +9,7 @@ using Microsoft.Kiota.Serialization.Text;
 using Soenneker.OpenRouter.OpenApiClient.Activity;
 using Soenneker.OpenRouter.OpenApiClient.Analytics;
 using Soenneker.OpenRouter.OpenApiClient.Api;
+using Soenneker.OpenRouter.OpenApiClient.ApiKeyTags;
 using Soenneker.OpenRouter.OpenApiClient.Audio;
 using Soenneker.OpenRouter.OpenApiClient.Auth;
 using Soenneker.OpenRouter.OpenApiClient.Batches;
@@ -19,6 +20,7 @@ using Soenneker.OpenRouter.OpenApiClient.Classifications;
 using Soenneker.OpenRouter.OpenApiClient.Containers;
 using Soenneker.OpenRouter.OpenApiClient.Credits;
 using Soenneker.OpenRouter.OpenApiClient.Datasets;
+using Soenneker.OpenRouter.OpenApiClient.Decisions;
 using Soenneker.OpenRouter.OpenApiClient.Embeddings;
 using Soenneker.OpenRouter.OpenApiClient.Endpoints;
 using Soenneker.OpenRouter.OpenApiClient.ExternalUsers;
@@ -74,6 +76,11 @@ namespace Soenneker.OpenRouter.OpenApiClient
         {
             get => new global::Soenneker.OpenRouter.OpenApiClient.Api.ApiRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The apiKeyTags property</summary>
+        public global::Soenneker.OpenRouter.OpenApiClient.ApiKeyTags.ApiKeyTagsRequestBuilder ApiKeyTags
+        {
+            get => new global::Soenneker.OpenRouter.OpenApiClient.ApiKeyTags.ApiKeyTagsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The audio property</summary>
         public global::Soenneker.OpenRouter.OpenApiClient.Audio.AudioRequestBuilder Audio
         {
@@ -123,6 +130,11 @@ namespace Soenneker.OpenRouter.OpenApiClient
         public global::Soenneker.OpenRouter.OpenApiClient.Datasets.DatasetsRequestBuilder Datasets
         {
             get => new global::Soenneker.OpenRouter.OpenApiClient.Datasets.DatasetsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The decisions property</summary>
+        public global::Soenneker.OpenRouter.OpenApiClient.Decisions.DecisionsRequestBuilder Decisions
+        {
+            get => new global::Soenneker.OpenRouter.OpenApiClient.Decisions.DecisionsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The embeddings property</summary>
         public global::Soenneker.OpenRouter.OpenApiClient.Embeddings.EmbeddingsRequestBuilder Embeddings

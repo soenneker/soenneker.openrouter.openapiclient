@@ -40,5 +40,9 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         #pragma warning disable CS1591
         WebSearchCallActionSources,
         #pragma warning restore CS1591
+        [EnumMember(Value = "message.output_text.logprobs")]
+        #pragma warning disable CS1591
+        MessageOutputTextLogprobs,
+        #pragma warning restore CS1591
     }
 }

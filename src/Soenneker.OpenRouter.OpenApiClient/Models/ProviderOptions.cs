@@ -316,6 +316,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("tenstorrent") is { } nullNodeTenstorrent && nullNodeTenstorrent.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Tenstorrent = null;
             if (parseNode.GetChildNode("thinkingmachines") is null) { _explicitNullValueThinkingmachines = default!; _explicitNullProperties?.Remove("thinkingmachines"); }
             else if (parseNode.GetChildNode("thinkingmachines") is { } nullNodeThinkingmachines && nullNodeThinkingmachines.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Thinkingmachines = null;
+            if (parseNode.GetChildNode("tinfoil") is null) { _explicitNullValueTinfoil = default!; _explicitNullProperties?.Remove("tinfoil"); }
+            else if (parseNode.GetChildNode("tinfoil") is { } nullNodeTinfoil && nullNodeTinfoil.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Tinfoil = null;
             if (parseNode.GetChildNode("together") is null) { _explicitNullValueTogether = default!; _explicitNullProperties?.Remove("together"); }
             else if (parseNode.GetChildNode("together") is { } nullNodeTogether && nullNodeTogether.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Together = null;
             if (parseNode.GetChildNode("together-lite") is null) { _explicitNullValueTogetherLite = default!; _explicitNullProperties?.Remove("together-lite"); }
@@ -1840,6 +1842,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsThinkingmachinesProperty Thinkingmachines { get => _explicitNullValueThinkingmachines; set { _explicitNullValueThinkingmachines = value; AdditionalData?.Remove("thinkingmachines"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("thinkingmachines"); else _explicitNullProperties?.Remove("thinkingmachines"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsThinkingmachinesProperty _explicitNullValueThinkingmachines = default!;
 #endif
+        /// <summary>The tinfoil property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsTinfoilProperty? Tinfoil { get => _explicitNullValueTinfoil; set { _explicitNullValueTinfoil = value; AdditionalData?.Remove("tinfoil"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tinfoil"); else _explicitNullProperties?.Remove("tinfoil"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsTinfoilProperty? _explicitNullValueTinfoil = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsTinfoilProperty Tinfoil { get => _explicitNullValueTinfoil; set { _explicitNullValueTinfoil = value; AdditionalData?.Remove("tinfoil"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tinfoil"); else _explicitNullProperties?.Remove("tinfoil"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsTinfoilProperty _explicitNullValueTinfoil = default!;
+#endif
         /// <summary>The together property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -2013,7 +2025,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(164)
+            return new Dictionary<string, Action<IParseNode>>(165)
             {
                 { "ai21", n => { Ai21 = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAi21Property>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAi21Property.CreateFromDiscriminatorValue); } },
                 { "aion-labs", n => { AionLabs = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAionLabsProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAionLabsProperty.CreateFromDiscriminatorValue); } },
@@ -2164,6 +2176,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 { "tencent", n => { Tencent = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsTencentProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsTencentProperty.CreateFromDiscriminatorValue); } },
                 { "tenstorrent", n => { Tenstorrent = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsTenstorrentProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsTenstorrentProperty.CreateFromDiscriminatorValue); } },
                 { "thinkingmachines", n => { Thinkingmachines = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsThinkingmachinesProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsThinkingmachinesProperty.CreateFromDiscriminatorValue); } },
+                { "tinfoil", n => { Tinfoil = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsTinfoilProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsTinfoilProperty.CreateFromDiscriminatorValue); } },
                 { "together", n => { Together = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsTogetherProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsTogetherProperty.CreateFromDiscriminatorValue); } },
                 { "together-lite", n => { TogetherLite = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsTogetherLiteProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsTogetherLiteProperty.CreateFromDiscriminatorValue); } },
                 { "typesafe", n => { Typesafe = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsTypesafeProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsTypesafeProperty.CreateFromDiscriminatorValue); } },
@@ -2337,6 +2350,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsTencentProperty>("tencent", Tencent);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsTenstorrentProperty>("tenstorrent", Tenstorrent);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsThinkingmachinesProperty>("thinkingmachines", Thinkingmachines);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsTinfoilProperty>("tinfoil", Tinfoil);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsTogetherProperty>("together", Together);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsTogetherLiteProperty>("together-lite", TogetherLite);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsTypesafeProperty>("typesafe", Typesafe);

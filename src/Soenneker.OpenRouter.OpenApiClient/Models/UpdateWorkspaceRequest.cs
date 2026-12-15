@@ -17,6 +17,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("api_key_tag_policy") is null) { _explicitNullValueApiKeyTagPolicy = default!; _explicitNullProperties?.Remove("api_key_tag_policy"); }
+            else if (parseNode.GetChildNode("api_key_tag_policy") is { } nullNodeApiKeyTagPolicy && nullNodeApiKeyTagPolicy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ApiKeyTagPolicy = null;
             if (parseNode.GetChildNode("default_image_model") is null) { _explicitNullValueDefaultImageModel = default!; _explicitNullProperties?.Remove("default_image_model"); }
             else if (parseNode.GetChildNode("default_image_model") is { } nullNodeDefaultImageModel && nullNodeDefaultImageModel.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DefaultImageModel = null;
             if (parseNode.GetChildNode("default_provider_sort") is null) { _explicitNullValueDefaultProviderSort = default!; _explicitNullProperties?.Remove("default_provider_sort"); }
@@ -45,6 +47,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>This workspace&apos;s rules for the tags on API keys. The organization&apos;s rules apply on top. Replaced as a whole: send every field. A policy that members could not meet together with the organization&apos;s returns 400.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.UpdateWorkspaceRequestApiKeyTagPolicy? ApiKeyTagPolicy { get => _explicitNullValueApiKeyTagPolicy; set { _explicitNullValueApiKeyTagPolicy = value; AdditionalData?.Remove("api_key_tag_policy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("api_key_tag_policy"); else _explicitNullProperties?.Remove("api_key_tag_policy"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.UpdateWorkspaceRequestApiKeyTagPolicy? _explicitNullValueApiKeyTagPolicy = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.UpdateWorkspaceRequestApiKeyTagPolicy ApiKeyTagPolicy { get => _explicitNullValueApiKeyTagPolicy; set { _explicitNullValueApiKeyTagPolicy = value; AdditionalData?.Remove("api_key_tag_policy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("api_key_tag_policy"); else _explicitNullProperties?.Remove("api_key_tag_policy"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.UpdateWorkspaceRequestApiKeyTagPolicy _explicitNullValueApiKeyTagPolicy = default!;
+#endif
         /// <summary>Default image model for this workspace</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -160,8 +172,9 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(12)
+            return new Dictionary<string, Action<IParseNode>>(13)
             {
+                { "api_key_tag_policy", n => { ApiKeyTagPolicy = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.UpdateWorkspaceRequestApiKeyTagPolicy>(global::Soenneker.OpenRouter.OpenApiClient.Models.UpdateWorkspaceRequestApiKeyTagPolicy.CreateFromDiscriminatorValue); } },
                 { "default_image_model", n => { DefaultImageModel = n.GetStringValue(); } },
                 { "default_provider_sort", n => { DefaultProviderSort = n.GetStringValue(); } },
                 { "default_text_model", n => { DefaultTextModel = n.GetStringValue(); } },
@@ -183,6 +196,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.UpdateWorkspaceRequestApiKeyTagPolicy>("api_key_tag_policy", ApiKeyTagPolicy);
             writer.WriteStringValue("default_image_model", DefaultImageModel);
             writer.WriteStringValue("default_provider_sort", DefaultProviderSort);
             writer.WriteStringValue("default_text_model", DefaultTextModel);

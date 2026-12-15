@@ -7,20 +7,33 @@ using System.IO;
 using System;
 namespace Soenneker.OpenRouter.OpenApiClient.Models
 {
+    /// <summary>
+    /// Fields to update. Omitted fields keep their value; send at least one.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class UpdateOrganizationSettingsRequest : IParsable
-    #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("api_key_tag_policy") is null) { _explicitNullValueApiKeyTagPolicy = default!; _explicitNullProperties?.Remove("api_key_tag_policy"); }
+            else if (parseNode.GetChildNode("api_key_tag_policy") is { } nullNodeApiKeyTagPolicy && nullNodeApiKeyTagPolicy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ApiKeyTagPolicy = null;
             if (parseNode.GetChildNode("is_filtered_model_catalog_enabled") is null) { _explicitNullValueIsFilteredModelCatalogEnabled = default!; _explicitNullProperties?.Remove("is_filtered_model_catalog_enabled"); }
             else if (parseNode.GetChildNode("is_filtered_model_catalog_enabled") is { } nullNodeIsFilteredModelCatalogEnabled && nullNodeIsFilteredModelCatalogEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsFilteredModelCatalogEnabled = null;
         }
 
+        /// <summary>Rules for the tags on every API key in the organization. Each workspace&apos;s own rules apply on top. Present only when the management key can view organization settings. Replaced as a whole: send every field. A policy that some workspace could not meet returns 400.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.ApiKeyTagPolicyRequest? ApiKeyTagPolicy { get => _explicitNullValueApiKeyTagPolicy; set { _explicitNullValueApiKeyTagPolicy = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("api_key_tag_policy"); else _explicitNullProperties?.Remove("api_key_tag_policy"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.ApiKeyTagPolicyRequest? _explicitNullValueApiKeyTagPolicy = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.ApiKeyTagPolicyRequest ApiKeyTagPolicy { get => _explicitNullValueApiKeyTagPolicy; set { _explicitNullValueApiKeyTagPolicy = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("api_key_tag_policy"); else _explicitNullProperties?.Remove("api_key_tag_policy"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.ApiKeyTagPolicyRequest _explicitNullValueApiKeyTagPolicy = default!;
+#endif
         /// <summary>When true, the signed-in dashboard lists only the models the organization can use. `GET /api/v1/models` called with an API key always returns only the models that key can use, whatever this setting says; anonymous requests receive the public catalog.</summary>
         public bool? IsFilteredModelCatalogEnabled { get => _explicitNullValueIsFilteredModelCatalogEnabled; set { _explicitNullValueIsFilteredModelCatalogEnabled = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_filtered_model_catalog_enabled"); else _explicitNullProperties?.Remove("is_filtered_model_catalog_enabled"); } }
         private bool? _explicitNullValueIsFilteredModelCatalogEnabled = default!;
@@ -42,6 +55,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "api_key_tag_policy", n => { ApiKeyTagPolicy = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ApiKeyTagPolicyRequest>(global::Soenneker.OpenRouter.OpenApiClient.Models.ApiKeyTagPolicyRequest.CreateFromDiscriminatorValue); } },
                 { "is_filtered_model_catalog_enabled", n => { IsFilteredModelCatalogEnabled = n.GetBoolValue(); } },
             };
         }
@@ -52,6 +66,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ApiKeyTagPolicyRequest>("api_key_tag_policy", ApiKeyTagPolicy);
             writer.WriteBoolValue("is_filtered_model_catalog_enabled", IsFilteredModelCatalogEnabled);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
