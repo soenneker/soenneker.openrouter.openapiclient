@@ -234,6 +234,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("openai") is { } nullNodeOpenai && nullNodeOpenai.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Openai = null;
             if (parseNode.GetChildNode("open-inference") is null) { _explicitNullValueOpenInference = default!; _explicitNullProperties?.Remove("open-inference"); }
             else if (parseNode.GetChildNode("open-inference") is { } nullNodeOpenInference && nullNodeOpenInference.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OpenInference = null;
+            if (parseNode.GetChildNode("ornn") is null) { _explicitNullValueOrnn = default!; _explicitNullProperties?.Remove("ornn"); }
+            else if (parseNode.GetChildNode("ornn") is { } nullNodeOrnn && nullNodeOrnn.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Ornn = null;
             if (parseNode.GetChildNode("parallel") is null) { _explicitNullValueParallel = default!; _explicitNullProperties?.Remove("parallel"); }
             else if (parseNode.GetChildNode("parallel") is { } nullNodeParallel && nullNodeParallel.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Parallel = null;
             if (parseNode.GetChildNode("parasail") is null) { _explicitNullValueParasail = default!; _explicitNullProperties?.Remove("parasail"); }
@@ -1436,6 +1438,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsOpenInferenceProperty OpenInference { get => _explicitNullValueOpenInference; set { _explicitNullValueOpenInference = value; AdditionalData?.Remove("open-inference"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("open-inference"); else _explicitNullProperties?.Remove("open-inference"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsOpenInferenceProperty _explicitNullValueOpenInference = default!;
 #endif
+        /// <summary>The ornn property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsOrnnProperty? Ornn { get => _explicitNullValueOrnn; set { _explicitNullValueOrnn = value; AdditionalData?.Remove("ornn"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ornn"); else _explicitNullProperties?.Remove("ornn"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsOrnnProperty? _explicitNullValueOrnn = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsOrnnProperty Ornn { get => _explicitNullValueOrnn; set { _explicitNullValueOrnn = value; AdditionalData?.Remove("ornn"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ornn"); else _explicitNullProperties?.Remove("ornn"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsOrnnProperty _explicitNullValueOrnn = default!;
+#endif
         /// <summary>The parallel property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -2049,7 +2061,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(167)
+            return new Dictionary<string, Action<IParseNode>>(168)
             {
                 { "ai21", n => { Ai21 = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAi21Property>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAi21Property.CreateFromDiscriminatorValue); } },
                 { "aion-labs", n => { AionLabs = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAionLabsProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAionLabsProperty.CreateFromDiscriminatorValue); } },
@@ -2159,6 +2171,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 { "ollama", n => { Ollama = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsOllamaProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsOllamaProperty.CreateFromDiscriminatorValue); } },
                 { "open-inference", n => { OpenInference = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsOpenInferenceProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsOpenInferenceProperty.CreateFromDiscriminatorValue); } },
                 { "openai", n => { Openai = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsOpenaiProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsOpenaiProperty.CreateFromDiscriminatorValue); } },
+                { "ornn", n => { Ornn = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsOrnnProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsOrnnProperty.CreateFromDiscriminatorValue); } },
                 { "parallel", n => { Parallel = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsParallelProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsParallelProperty.CreateFromDiscriminatorValue); } },
                 { "parasail", n => { Parasail = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsParasailProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsParasailProperty.CreateFromDiscriminatorValue); } },
                 { "pareto-alpha", n => { ParetoAlpha = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsParetoAlphaProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsParetoAlphaProperty.CreateFromDiscriminatorValue); } },
@@ -2335,6 +2348,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsOllamaProperty>("ollama", Ollama);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsOpenaiProperty>("openai", Openai);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsOpenInferenceProperty>("open-inference", OpenInference);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsOrnnProperty>("ornn", Ornn);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsParallelProperty>("parallel", Parallel);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsParasailProperty>("parasail", Parasail);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsParetoAlphaProperty>("pareto-alpha", ParetoAlpha);

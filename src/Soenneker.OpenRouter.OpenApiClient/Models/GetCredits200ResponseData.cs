@@ -17,6 +17,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("grant_credits") is null) { _explicitNullValueGrantCredits = default!; _explicitNullProperties?.Remove("grant_credits"); }
+            else if (parseNode.GetChildNode("grant_credits") is { } nullNodeGrantCredits && nullNodeGrantCredits.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GrantCredits = null;
+            if (parseNode.GetChildNode("grant_usage") is null) { _explicitNullValueGrantUsage = default!; _explicitNullProperties?.Remove("grant_usage"); }
+            else if (parseNode.GetChildNode("grant_usage") is { } nullNodeGrantUsage && nullNodeGrantUsage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GrantUsage = null;
             if (parseNode.GetChildNode("total_credits") is null) { _explicitNullValueTotalCredits = default!; _explicitNullProperties?.Remove("total_credits"); }
             else if (parseNode.GetChildNode("total_credits") is { } nullNodeTotalCredits && nullNodeTotalCredits.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TotalCredits = null;
             if (parseNode.GetChildNode("total_usage") is null) { _explicitNullValueTotalUsage = default!; _explicitNullProperties?.Remove("total_usage"); }
@@ -25,6 +29,12 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Total credits across active (unexpired, non-exhausted) credit pool grants; omitted when the account has none. Grants may expire or carry model, provider, or author restrictions.</summary>
+        public double? GrantCredits { get => _explicitNullValueGrantCredits; set { _explicitNullValueGrantCredits = value; AdditionalData?.Remove("grant_credits"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("grant_credits"); else _explicitNullProperties?.Remove("grant_credits"); } }
+        private double? _explicitNullValueGrantCredits = default!;
+        /// <summary>Total credits used across active (unexpired, non-exhausted) credit pool grants, including pending reservations; omitted when the account has none.</summary>
+        public double? GrantUsage { get => _explicitNullValueGrantUsage; set { _explicitNullValueGrantUsage = value; AdditionalData?.Remove("grant_usage"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("grant_usage"); else _explicitNullProperties?.Remove("grant_usage"); } }
+        private double? _explicitNullValueGrantUsage = default!;
         /// <summary>Total credits purchased</summary>
         public double? TotalCredits { get => _explicitNullValueTotalCredits; set { _explicitNullValueTotalCredits = value; AdditionalData?.Remove("total_credits"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("total_credits"); else _explicitNullProperties?.Remove("total_credits"); } }
         private double? _explicitNullValueTotalCredits = default!;
@@ -54,8 +64,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
+                { "grant_credits", n => { GrantCredits = n.GetDoubleValue(); } },
+                { "grant_usage", n => { GrantUsage = n.GetDoubleValue(); } },
                 { "total_credits", n => { TotalCredits = n.GetDoubleValue(); } },
                 { "total_usage", n => { TotalUsage = n.GetDoubleValue(); } },
             };
@@ -67,6 +79,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDoubleValue("grant_credits", GrantCredits);
+            writer.WriteDoubleValue("grant_usage", GrantUsage);
             writer.WriteDoubleValue("total_credits", TotalCredits);
             writer.WriteDoubleValue("total_usage", TotalUsage);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

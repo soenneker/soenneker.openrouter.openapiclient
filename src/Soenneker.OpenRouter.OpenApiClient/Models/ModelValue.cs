@@ -215,7 +215,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public global::Soenneker.OpenRouter.OpenApiClient.Models.PerRequestLimits PerRequestLimits { get => _explicitNullValuePerRequestLimits; set { _explicitNullValuePerRequestLimits = value; AdditionalData?.Remove("per_request_limits"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("per_request_limits"); else _explicitNullProperties?.Remove("per_request_limits"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.PerRequestLimits _explicitNullValuePerRequestLimits = default!;
 #endif
-        /// <summary>Pricing information for the model</summary>
+        /// <summary>Pricing information for the model. A prompt and completion of &quot;-1&quot; mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.OpenRouter.OpenApiClient.Models.PublicPricing? Pricing { get => _explicitNullValuePricing; set { _explicitNullValuePricing = value; AdditionalData?.Remove("pricing"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pricing"); else _explicitNullProperties?.Remove("pricing"); } }

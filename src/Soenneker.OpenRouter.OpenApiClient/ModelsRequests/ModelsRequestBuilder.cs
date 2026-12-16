@@ -47,7 +47,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.ModelsRequests
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ModelsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/models{?arch*,category*,context*,distillable*,endpoints*,input_modalities*,limit*,max_age_days*,max_agentic_index*,max_coding_index*,max_cyber_index*,max_decision_index*,max_economics_index*,max_engineering_index*,max_finance_and_accounting_index*,max_healthcare_and_medical_index*,max_intelligence_index*,max_legal_index*,max_multilingual_index*,max_openness_index*,max_output_price*,max_price*,max_strategy_and_ops_index*,max_tool_success_rate*,min_age_days*,min_agentic_index*,min_coding_index*,min_cyber_index*,min_decision_index*,min_economics_index*,min_engineering_index*,min_finance_and_accounting_index*,min_healthcare_and_medical_index*,min_intelligence_index*,min_legal_index*,min_multilingual_index*,min_openness_index*,min_output_price*,min_price*,min_strategy_and_ops_index*,min_tool_success_rate*,model_authors*,offset*,output_modalities*,providers*,q*,region*,sort*,supported_parameters*,use_rss*,use_rss_chat_links*,zdr*}", pathParameters)
+        public ModelsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/models{?arch*,category*,context*,distillable*,endpoints*,input_modalities*,limit*,max_age_days*,max_agentic_index*,max_coding_agent_index*,max_coding_index*,max_cyber_index*,max_decision_index*,max_economics_index*,max_engineering_index*,max_finance_and_accounting_index*,max_healthcare_and_medical_index*,max_intelligence_index*,max_legal_index*,max_multilingual_index*,max_openness_index*,max_output_price*,max_price*,max_strategy_and_ops_index*,max_tool_success_rate*,min_age_days*,min_agentic_index*,min_coding_agent_index*,min_coding_index*,min_cyber_index*,min_decision_index*,min_economics_index*,min_engineering_index*,min_finance_and_accounting_index*,min_healthcare_and_medical_index*,min_intelligence_index*,min_legal_index*,min_multilingual_index*,min_openness_index*,min_output_price*,min_price*,min_strategy_and_ops_index*,min_tool_success_rate*,model_authors*,offset*,output_modalities*,providers*,q*,region*,sort*,supported_parameters*,use_rss*,use_rss_chat_links*,zdr*}", pathParameters)
         {
         }
         /// <summary>
@@ -55,7 +55,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.ModelsRequests
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ModelsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/models{?arch*,category*,context*,distillable*,endpoints*,input_modalities*,limit*,max_age_days*,max_agentic_index*,max_coding_index*,max_cyber_index*,max_decision_index*,max_economics_index*,max_engineering_index*,max_finance_and_accounting_index*,max_healthcare_and_medical_index*,max_intelligence_index*,max_legal_index*,max_multilingual_index*,max_openness_index*,max_output_price*,max_price*,max_strategy_and_ops_index*,max_tool_success_rate*,min_age_days*,min_agentic_index*,min_coding_index*,min_cyber_index*,min_decision_index*,min_economics_index*,min_engineering_index*,min_finance_and_accounting_index*,min_healthcare_and_medical_index*,min_intelligence_index*,min_legal_index*,min_multilingual_index*,min_openness_index*,min_output_price*,min_price*,min_strategy_and_ops_index*,min_tool_success_rate*,model_authors*,offset*,output_modalities*,providers*,q*,region*,sort*,supported_parameters*,use_rss*,use_rss_chat_links*,zdr*}", rawUrl)
+        public ModelsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/models{?arch*,category*,context*,distillable*,endpoints*,input_modalities*,limit*,max_age_days*,max_agentic_index*,max_coding_agent_index*,max_coding_index*,max_cyber_index*,max_decision_index*,max_economics_index*,max_engineering_index*,max_finance_and_accounting_index*,max_healthcare_and_medical_index*,max_intelligence_index*,max_legal_index*,max_multilingual_index*,max_openness_index*,max_output_price*,max_price*,max_strategy_and_ops_index*,max_tool_success_rate*,min_age_days*,min_agentic_index*,min_coding_agent_index*,min_coding_index*,min_cyber_index*,min_decision_index*,min_economics_index*,min_engineering_index*,min_finance_and_accounting_index*,min_healthcare_and_medical_index*,min_intelligence_index*,min_legal_index*,min_multilingual_index*,min_openness_index*,min_output_price*,min_price*,min_strategy_and_ops_index*,min_tool_success_rate*,model_authors*,offset*,output_modalities*,providers*,q*,region*,sort*,supported_parameters*,use_rss*,use_rss_chat_links*,zdr*}", rawUrl)
         {
         }
         /// <summary>
@@ -182,6 +182,9 @@ namespace Soenneker.OpenRouter.OpenApiClient.ModelsRequests
             [Obsolete("")]
             [QueryParameter("max_agentic_index")]
             public double? MaxAgenticIndex { get; set; }
+            /// <summary>Maximum Artificial Analysis Coding Agent Index score (0-100); unscored models are excluded.</summary>
+            [QueryParameter("max_coding_agent_index")]
+            public double? MaxCodingAgentIndex { get; set; }
             /// <summary>Deprecated: Artificial Analysis has retired its Coding Index; no model has a score, so this matches no model.</summary>
             [Obsolete("")]
             [QueryParameter("max_coding_index")]
@@ -235,6 +238,9 @@ namespace Soenneker.OpenRouter.OpenApiClient.ModelsRequests
             [Obsolete("")]
             [QueryParameter("min_agentic_index")]
             public double? MinAgenticIndex { get; set; }
+            /// <summary>Minimum Artificial Analysis Coding Agent Index score (0-100); unscored models are excluded.</summary>
+            [QueryParameter("min_coding_agent_index")]
+            public double? MinCodingAgentIndex { get; set; }
             /// <summary>Deprecated: Artificial Analysis has retired its Coding Index; no model has a score, so this matches no model.</summary>
             [Obsolete("")]
             [QueryParameter("min_coding_index")]

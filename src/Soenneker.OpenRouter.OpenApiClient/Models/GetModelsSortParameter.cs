@@ -91,6 +91,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         #pragma warning disable CS1591
         DecisionHighToLow,
         #pragma warning restore CS1591
+        [EnumMember(Value = "coding-agent-high-to-low")]
+        #pragma warning disable CS1591
+        CodingAgentHighToLow,
+        #pragma warning restore CS1591
         [EnumMember(Value = "design-arena-elo-high-to-low")]
         #pragma warning disable CS1591
         DesignArenaEloHighToLow,

@@ -4641,7 +4641,7 @@
           "Benchmarks"
         ],
         "summary": "List Benchmarks",
-        "description": "Unified benchmark endpoint that aggregates scores from multiple benchmark sources (Artificial Analysis, Design Arena, and OpenRouter\u0027s own tau-bench, GPQA, and web-search evals). Filter by source to reproduce the exact shapes from the legacy per-source endpoints, or use task_type to find models suited for specific workloads. Artificial Analysis items carry one score per Artificial Analysis index (Intelligence Index, Finance \u0026 Accounting Index, Strategy \u0026 Ops Index, Legal Index, Healthcare \u0026 Medical Index, Engineering Index, Economics Index, Cyber Index, Openness Index, Multilingual Index, Decision Index); attribute Artificial Analysis when you republish them. A response whose items all come from one source carries that source\u0027s citation in meta; in a mixed response, attribute each item by its source. Use task_type=search (or a search_* benchmark_type) for OpenRouter\u0027s search benchmarks, which publish each model\u0027s highest-scoring eligible evaluation configuration with same-configuration runs combined by task-weighted mean. Authenticate with any valid OpenRouter API key. Rate-limited to 30 requests/minute per key and 500 requests/day per account.",
+        "description": "Unified benchmark endpoint that aggregates scores from multiple benchmark sources (Artificial Analysis, Design Arena, and OpenRouter\u0027s own tau-bench, GPQA, and web-search evals). Filter by source to reproduce the exact shapes from the legacy per-source endpoints, or use task_type to find models suited for specific workloads. Artificial Analysis items carry one score per Artificial Analysis index (Intelligence Index, Finance \u0026 Accounting Index, Strategy \u0026 Ops Index, Legal Index, Healthcare \u0026 Medical Index, Engineering Index, Economics Index, Cyber Index, Openness Index, Multilingual Index, Decision Index, Coding Agent Index); attribute Artificial Analysis when you republish them. A response whose items all come from one source carries that source\u0027s citation in meta; in a mixed response, attribute each item by its source. Use task_type=search (or a search_* benchmark_type) for OpenRouter\u0027s search benchmarks, which publish each model\u0027s highest-scoring eligible evaluation configuration with same-configuration runs combined by task-weighted mean. Authenticate with any valid OpenRouter API key. Rate-limited to 30 requests/minute per key and 500 requests/day per account.",
         "operationId": "GetBenchmarks",
         "parameters": [
           {
@@ -4739,6 +4739,8 @@
                   "data": [
                     {
                       "agentic_index": null,
+                      "coding_agent_index": 64.2,
+                      "coding_agent_name": "Claude Code",
                       "coding_index": null,
                       "cyber_index": 36.4,
                       "decision_index": 75.7,
@@ -6792,7 +6794,7 @@
           "Credits"
         ],
         "summary": "Get remaining credits",
-        "description": "Get total credits purchased and used for the authenticated user. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "Get total credits purchased and used for the authenticated user, along with active grant totals when present. Organization accounts require a management key or a key created by an organization admin. [API key](/docs/api-reference/authentication) required.",
         "operationId": "GetCredits",
         "responses": {
           "200": {
@@ -20799,6 +20801,34 @@
                 "number"
               ],
               "description": "Maximum Artificial Analysis Decision Index score (0-100); unscored models are excluded.",
+              "example": 100
+            }
+          },
+          {
+            "name": "min_coding_agent_index",
+            "in": "query",
+            "description": "Minimum Artificial Analysis Coding Agent Index score (0-100); unscored models are excluded.",
+            "schema": {
+              "minimum": 0,
+              "type": [
+                "null",
+                "number"
+              ],
+              "description": "Minimum Artificial Analysis Coding Agent Index score (0-100); unscored models are excluded.",
+              "example": 50
+            }
+          },
+          {
+            "name": "max_coding_agent_index",
+            "in": "query",
+            "description": "Maximum Artificial Analysis Coding Agent Index score (0-100); unscored models are excluded.",
+            "schema": {
+              "minimum": 0,
+              "type": [
+                "null",
+                "number"
+              ],
+              "description": "Maximum Artificial Analysis Coding Agent Index score (0-100); unscored models are excluded.",
               "example": 100
             }
           },
@@ -35641,7 +35671,8 @@
           "cyber_index",
           "openness_index",
           "multilingual_index",
-          "decision_index"
+          "decision_index",
+          "coding_agent_index"
         ],
         "type": "object",
         "properties": {
@@ -35654,6 +35685,15 @@
             "format": "double",
             "example": null,
             "deprecated": true
+          },
+          "coding_agent_index": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model\u0027s best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.",
+            "format": "double",
+            "example": 64.2
           },
           "coding_index": {
             "type": [
@@ -35768,6 +35808,7 @@
         "description": "Benchmark index scores published by Artificial Analysis (artificialanalysis.ai), one field per index. Each score is the model\u0027s best on that index across the configurations Artificial Analysis evaluated (for example reasoning levels), so two indexes of one model can come from different configurations. The deprecated Coding Index and Agentic Index fields are null for every model: Artificial Analysis has retired those indexes. Attribute Artificial Analysis when you republish them. Omitted when Artificial Analysis has scored the model on none of them.",
         "example": {
           "agentic_index": null,
+          "coding_agent_index": 64.2,
           "coding_index": null,
           "cyber_index": 36.4,
           "decision_index": 75.7,
@@ -41926,6 +41967,7 @@
           "ollama",
           "open-inference",
           "openai",
+          "ornn",
           "parallel",
           "parasail",
           "pareto-alpha",
@@ -42339,6 +42381,10 @@
             {
               "value": "openai",
               "name": "Openai"
+            },
+            {
+              "value": "ornn",
+              "name": "Ornn"
             },
             {
               "value": "parallel",
@@ -49590,7 +49636,7 @@
             "$ref": "#/components/schemas/PerRequestLimits"
           },
           "pricing": {
-            "description": "Pricing information for the model",
+            "description": "Pricing information for the model. A prompt and completion of \u0022-1\u0022 mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.",
             "$ref": "#/components/schemas/PublicPricing"
           },
           "reasoning": {
@@ -56920,7 +56966,7 @@
             "$ref": "#/components/schemas/PerRequestLimits"
           },
           "pricing": {
-            "description": "Pricing information for the model",
+            "description": "Pricing information for the model. A prompt and completion of \u0022-1\u0022 mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.",
             "$ref": "#/components/schemas/PublicPricing"
           },
           "reasoning": {
@@ -57349,6 +57395,7 @@
         "example": {
           "artificial_analysis": {
             "agentic_index": null,
+            "coding_agent_index": 64.2,
             "coding_index": null,
             "cyber_index": 36.4,
             "decision_index": 75.7,
@@ -67146,6 +67193,7 @@
           "Ollama",
           "OpenAI",
           "OpenInference",
+          "Ornn",
           "Parallel",
           "Parasail",
           "ParetoAlpha",
@@ -67658,6 +67706,9 @@
           },
           "openai": {
             "$ref": "#/components/schemas/ProviderOptionsOpenaiProperty"
+          },
+          "ornn": {
+            "$ref": "#/components/schemas/ProviderOptionsOrnnProperty"
           },
           "parallel": {
             "$ref": "#/components/schemas/ProviderOptionsParallelProperty"
@@ -68638,7 +68689,7 @@
             "description": "Price in USD per web search"
           }
         },
-        "description": "Pricing information for the model",
+        "description": "Pricing information for the model. A prompt and completion of \u0022-1\u0022 mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.",
         "example": {
           "completion": "0.00006",
           "image": "0",
@@ -69817,7 +69868,7 @@
             "$ref": "#/components/schemas/PerRequestLimits"
           },
           "pricing": {
-            "description": "Pricing information for the model",
+            "description": "Pricing information for the model. A prompt and completion of \u0022-1\u0022 mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.",
             "$ref": "#/components/schemas/PublicPricing"
           },
           "reasoning": {
@@ -74983,6 +75034,8 @@
           "openness_index",
           "multilingual_index",
           "decision_index",
+          "coding_agent_index",
+          "coding_agent_name",
           "pricing"
         ],
         "type": "object",
@@ -74996,6 +75049,23 @@
             "format": "double",
             "example": null,
             "deprecated": true
+          },
+          "coding_agent_index": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model\u0027s best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.",
+            "format": "double",
+            "example": 64.2
+          },
+          "coding_agent_name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Coding agent the \u0060coding_agent_index\u0060 score was measured in, as Artificial Analysis names it. Null when \u0060coding_agent_index\u0060 is null or its configuration names no agent.",
+            "example": "Claude Code"
           },
           "coding_index": {
             "type": [
@@ -75127,6 +75197,8 @@
         "description": "One model\u0027s Artificial Analysis index scores. Each score is the model\u0027s best on that index across the configurations Artificial Analysis evaluated (for example reasoning levels), so two indexes of one model can come from different configurations. The deprecated Coding Index and Agentic Index fields are null for every model: Artificial Analysis has retired those indexes.",
         "example": {
           "agentic_index": null,
+          "coding_agent_index": 64.2,
+          "coding_agent_name": "Claude Code",
           "coding_index": null,
           "cyber_index": 36.4,
           "decision_index": 75.7,
@@ -75396,6 +75468,8 @@
           "data": [
             {
               "agentic_index": null,
+              "coding_agent_index": 64.2,
+              "coding_agent_name": "Claude Code",
               "coding_index": null,
               "cyber_index": 36.4,
               "decision_index": 75.7,
@@ -84701,6 +84775,9 @@
           "openai": {
             "$ref": "#/components/schemas/ImageGenerationProviderPreferencesOptionsOpenai"
           },
+          "ornn": {
+            "$ref": "#/components/schemas/ImageGenerationProviderPreferencesOptionsOrnn"
+          },
           "parallel": {
             "$ref": "#/components/schemas/ImageGenerationProviderPreferencesOptionsParallel"
           },
@@ -88495,6 +88572,9 @@
           },
           "openai": {
             "$ref": "#/components/schemas/VideoGenerationRequestProviderOptionsOpenai"
+          },
+          "ornn": {
+            "$ref": "#/components/schemas/VideoGenerationRequestProviderOptionsOrnn"
           },
           "parallel": {
             "$ref": "#/components/schemas/VideoGenerationRequestProviderOptionsParallel"
@@ -94553,6 +94633,9 @@
             "items": {
               "$ref": "#/components/schemas/VaultRoutingTableGoogleAccountsItem"
             }
+          },
+          "can_suggest_link": {
+            "type": "boolean"
           }
         }
       },
@@ -97478,7 +97561,7 @@
             "$ref": "#/components/schemas/GetCredits200ResponseData"
           }
         },
-        "description": "Total credits purchased and used",
+        "description": "Total credits purchased and used, plus active grant totals when present",
         "example": {
           "data": {
             "total_credits": 100.5,
@@ -100926,6 +101009,10 @@
         "type": "object",
         "additionalProperties": {}
       },
+      "ProviderOptionsOrnnProperty": {
+        "type": "object",
+        "additionalProperties": {}
+      },
       "ProviderOptionsParallelProperty": {
         "type": "object",
         "additionalProperties": {}
@@ -101891,6 +101978,10 @@
         "type": "object",
         "additionalProperties": {}
       },
+      "ImageGenerationProviderPreferencesOptionsOrnn": {
+        "type": "object",
+        "additionalProperties": {}
+      },
       "ImageGenerationProviderPreferencesOptionsParallel": {
         "type": "object",
         "additionalProperties": {}
@@ -102697,6 +102788,10 @@
         "type": "object",
         "additionalProperties": {}
       },
+      "VideoGenerationRequestProviderOptionsOrnn": {
+        "type": "object",
+        "additionalProperties": {}
+      },
       "VideoGenerationRequestProviderOptionsParallel": {
         "type": "object",
         "additionalProperties": {}
@@ -103305,6 +103400,18 @@
         ],
         "type": "object",
         "properties": {
+          "grant_credits": {
+            "type": "number",
+            "description": "Total credits across active (unexpired, non-exhausted) credit pool grants; omitted when the account has none. Grants may expire or carry model, provider, or author restrictions.",
+            "format": "double",
+            "example": 250
+          },
+          "grant_usage": {
+            "type": "number",
+            "description": "Total credits used across active (unexpired, non-exhausted) credit pool grants, including pending reservations; omitted when the account has none.",
+            "format": "double",
+            "example": 102.43
+          },
           "total_credits": {
             "type": "number",
             "description": "Total credits purchased",
@@ -114216,6 +114323,7 @@
           "Ollama",
           "OpenAI",
           "OpenInference",
+          "Ornn",
           "Parallel",
           "Parasail",
           "ParetoAlpha",
@@ -125028,6 +125136,7 @@
           "cyber",
           "multilingual",
           "decision",
+          "coding-agent",
           "search"
         ],
         "type": "string",
@@ -125084,6 +125193,10 @@
             {
               "value": "decision",
               "name": "Decision"
+            },
+            {
+              "value": "coding-agent",
+              "name": "CodingAgent"
             },
             {
               "value": "search",
@@ -125277,6 +125390,7 @@
           "ollama",
           "open-inference",
           "openai",
+          "ornn",
           "parallel",
           "parasail",
           "pareto-alpha",
@@ -125690,6 +125804,10 @@
             {
               "value": "openai",
               "name": "Openai"
+            },
+            {
+              "value": "ornn",
+              "name": "Ornn"
             },
             {
               "value": "parallel",
@@ -126560,6 +126678,7 @@
           "openness-high-to-low",
           "multilingual-high-to-low",
           "decision-high-to-low",
+          "coding-agent-high-to-low",
           "design-arena-elo-high-to-low"
         ],
         "type": "string",
@@ -126652,6 +126771,10 @@
             {
               "value": "decision-high-to-low",
               "name": "DecisionHighToLow"
+            },
+            {
+              "value": "coding-agent-high-to-low",
+              "name": "CodingAgentHighToLow"
             },
             {
               "value": "design-arena-elo-high-to-low",
@@ -126747,6 +126870,7 @@
           "openness-high-to-low",
           "multilingual-high-to-low",
           "decision-high-to-low",
+          "coding-agent-high-to-low",
           "design-arena-elo-high-to-low"
         ],
         "type": "string",
@@ -126839,6 +126963,10 @@
             {
               "value": "decision-high-to-low",
               "name": "DecisionHighToLow"
+            },
+            {
+              "value": "coding-agent-high-to-low",
+              "name": "CodingAgentHighToLow"
             },
             {
               "value": "design-arena-elo-high-to-low",
@@ -155508,6 +155636,10 @@
       "type": "object",
       "additionalProperties": {}
     },
+    "ProviderOptionsOrnn": {
+      "type": "object",
+      "additionalProperties": {}
+    },
     "ProviderOptionsParallel": {
       "type": "object",
       "additionalProperties": {}
@@ -159808,6 +159940,7 @@
         "Ollama",
         "OpenAI",
         "OpenInference",
+        "Ornn",
         "Parallel",
         "Parasail",
         "ParetoAlpha",

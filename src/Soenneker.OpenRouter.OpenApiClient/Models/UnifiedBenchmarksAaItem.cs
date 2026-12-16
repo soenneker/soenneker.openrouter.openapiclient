@@ -20,6 +20,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("agentic_index") is null) { _explicitNullValueAgenticIndex = default!; _explicitNullProperties?.Remove("agentic_index"); }
             else if (parseNode.GetChildNode("agentic_index") is { } nullNodeAgenticIndex && nullNodeAgenticIndex.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AgenticIndex = null;
+            if (parseNode.GetChildNode("coding_agent_index") is null) { _explicitNullValueCodingAgentIndex = default!; _explicitNullProperties?.Remove("coding_agent_index"); }
+            else if (parseNode.GetChildNode("coding_agent_index") is { } nullNodeCodingAgentIndex && nullNodeCodingAgentIndex.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CodingAgentIndex = null;
+            if (parseNode.GetChildNode("coding_agent_name") is null) { _explicitNullValueCodingAgentName = default!; _explicitNullProperties?.Remove("coding_agent_name"); }
+            else if (parseNode.GetChildNode("coding_agent_name") is { } nullNodeCodingAgentName && nullNodeCodingAgentName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CodingAgentName = null;
             if (parseNode.GetChildNode("coding_index") is null) { _explicitNullValueCodingIndex = default!; _explicitNullProperties?.Remove("coding_index"); }
             else if (parseNode.GetChildNode("coding_index") is { } nullNodeCodingIndex && nullNodeCodingIndex.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CodingIndex = null;
             if (parseNode.GetChildNode("cyber_index") is null) { _explicitNullValueCyberIndex = default!; _explicitNullProperties?.Remove("cyber_index"); }
@@ -60,6 +64,19 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         [Obsolete("")]
         public double? AgenticIndex { get => _explicitNullValueAgenticIndex; set { _explicitNullValueAgenticIndex = value; AdditionalData?.Remove("agentic_index"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agentic_index"); else _explicitNullProperties?.Remove("agentic_index"); } }
         private double? _explicitNullValueAgenticIndex = default!;
+        /// <summary>Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model&apos;s best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.</summary>
+        public double? CodingAgentIndex { get => _explicitNullValueCodingAgentIndex; set { _explicitNullValueCodingAgentIndex = value; AdditionalData?.Remove("coding_agent_index"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("coding_agent_index"); else _explicitNullProperties?.Remove("coding_agent_index"); } }
+        private double? _explicitNullValueCodingAgentIndex = default!;
+        /// <summary>Coding agent the `coding_agent_index` score was measured in, as Artificial Analysis names it. Null when `coding_agent_index` is null or its configuration names no agent.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CodingAgentName { get => _explicitNullValueCodingAgentName; set { _explicitNullValueCodingAgentName = value; AdditionalData?.Remove("coding_agent_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("coding_agent_name"); else _explicitNullProperties?.Remove("coding_agent_name"); } }
+        private string? _explicitNullValueCodingAgentName = default!;
+#nullable restore
+#else
+        public string CodingAgentName { get => _explicitNullValueCodingAgentName; set { _explicitNullValueCodingAgentName = value; AdditionalData?.Remove("coding_agent_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("coding_agent_name"); else _explicitNullProperties?.Remove("coding_agent_name"); } }
+        private string _explicitNullValueCodingAgentName = default!;
+#endif
         /// <summary>Deprecated: Artificial Analysis has retired its Coding Index and no longer publishes it. Always null.</summary>
         [Obsolete("")]
         public double? CodingIndex { get => _explicitNullValueCodingIndex; set { _explicitNullValueCodingIndex = value; AdditionalData?.Remove("coding_index"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("coding_index"); else _explicitNullProperties?.Remove("coding_index"); } }
@@ -153,9 +170,11 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(17)
+            return new Dictionary<string, Action<IParseNode>>(19)
             {
                 { "agentic_index", n => { AgenticIndex = n.GetDoubleValue(); } },
+                { "coding_agent_index", n => { CodingAgentIndex = n.GetDoubleValue(); } },
+                { "coding_agent_name", n => { CodingAgentName = n.GetStringValue(); } },
                 { "coding_index", n => { CodingIndex = n.GetDoubleValue(); } },
                 { "cyber_index", n => { CyberIndex = n.GetDoubleValue(); } },
                 { "decision_index", n => { DecisionIndex = n.GetDoubleValue(); } },
@@ -182,6 +201,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("agentic_index", AgenticIndex);
+            writer.WriteDoubleValue("coding_agent_index", CodingAgentIndex);
+            writer.WriteStringValue("coding_agent_name", CodingAgentName);
             writer.WriteDoubleValue("coding_index", CodingIndex);
             writer.WriteDoubleValue("cyber_index", CyberIndex);
             writer.WriteDoubleValue("decision_index", DecisionIndex);

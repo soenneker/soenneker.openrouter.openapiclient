@@ -363,6 +363,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         #pragma warning disable CS1591
         Openai,
         #pragma warning restore CS1591
+        [EnumMember(Value = "ornn")]
+        #pragma warning disable CS1591
+        Ornn,
+        #pragma warning restore CS1591
         [EnumMember(Value = "parallel")]
         #pragma warning disable CS1591
         Parallel,

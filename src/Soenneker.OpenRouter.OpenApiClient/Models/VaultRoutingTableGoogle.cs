@@ -19,6 +19,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("accounts") is null) { _explicitNullValueAccounts = default!; _explicitNullProperties?.Remove("accounts"); }
             else if (parseNode.GetChildNode("accounts") is { } nullNodeAccounts && nullNodeAccounts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Accounts = null;
+            if (parseNode.GetChildNode("can_suggest_link") is null) { _explicitNullValueCanSuggestLink = default!; _explicitNullProperties?.Remove("can_suggest_link"); }
+            else if (parseNode.GetChildNode("can_suggest_link") is { } nullNodeCanSuggestLink && nullNodeCanSuggestLink.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CanSuggestLink = null;
         }
 
         /// <summary>The accounts property</summary>
@@ -33,6 +35,9 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The can_suggest_link property</summary>
+        public bool? CanSuggestLink { get => _explicitNullValueCanSuggestLink; set { _explicitNullValueCanSuggestLink = value; AdditionalData?.Remove("can_suggest_link"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("can_suggest_link"); else _explicitNullProperties?.Remove("can_suggest_link"); } }
+        private bool? _explicitNullValueCanSuggestLink = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.OpenRouter.OpenApiClient.Models.VaultRoutingTableGoogle"/> and sets the default values.
         /// </summary>
@@ -59,6 +64,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "accounts", n => { Accounts = n.GetCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.VaultRoutingTableGoogleAccountsItem>(global::Soenneker.OpenRouter.OpenApiClient.Models.VaultRoutingTableGoogleAccountsItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "can_suggest_link", n => { CanSuggestLink = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -69,6 +75,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.VaultRoutingTableGoogleAccountsItem>("accounts", Accounts);
+            writer.WriteBoolValue("can_suggest_link", CanSuggestLink);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.OpenRouter.OpenApiClient.Models
 {
     /// <summary>
-    /// Total credits purchased and used
+    /// Total credits purchased and used, plus active grant totals when present
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class GetCredits200Response : IAdditionalDataHolder, IParsable

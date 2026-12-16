@@ -55,6 +55,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         #pragma warning disable CS1591
         Decision,
         #pragma warning restore CS1591
+        [EnumMember(Value = "coding-agent")]
+        #pragma warning disable CS1591
+        CodingAgent,
+        #pragma warning restore CS1591
         [EnumMember(Value = "search")]
         #pragma warning disable CS1591
         Search,
