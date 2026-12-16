@@ -27,6 +27,14 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         #pragma warning disable CS1591
         NativeAppBuilder,
         #pragma warning restore CS1591
+        [EnumMember(Value = "agent-framework")]
+        #pragma warning disable CS1591
+        AgentFramework,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "security")]
+        #pragma warning disable CS1591
+        Security,
+        #pragma warning restore CS1591
         [EnumMember(Value = "creative-writing")]
         #pragma warning disable CS1591
         CreativeWriting,
@@ -42,6 +50,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         [EnumMember(Value = "audio-gen")]
         #pragma warning disable CS1591
         AudioGen,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "design")]
+        #pragma warning disable CS1591
+        Design,
         #pragma warning restore CS1591
         [EnumMember(Value = "roleplay")]
         #pragma warning disable CS1591
@@ -66,6 +78,30 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         [EnumMember(Value = "legal")]
         #pragma warning disable CS1591
         Legal,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "research")]
+        #pragma warning disable CS1591
+        Research,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "education")]
+        #pragma warning disable CS1591
+        Education,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "workflow-automation")]
+        #pragma warning disable CS1591
+        WorkflowAutomation,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "meeting-assistant")]
+        #pragma warning disable CS1591
+        MeetingAssistant,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "sales-marketing")]
+        #pragma warning disable CS1591
+        SalesMarketing,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "customer-support")]
+        #pragma warning disable CS1591
+        CustomerSupport,
         #pragma warning restore CS1591
     }
 }

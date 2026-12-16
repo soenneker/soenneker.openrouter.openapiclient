@@ -68,6 +68,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 "reasoning" => new global::Soenneker.OpenRouter.OpenApiClient.Models.AlignmentResponsesRejectedItemOutputItemReasoning(),
                 "reasoning_deadline" => new global::Soenneker.OpenRouter.OpenApiClient.Models.AlignmentResponsesRejectedItemReasoningDeadlineItem(),
                 "tool_search_call" => new global::Soenneker.OpenRouter.OpenApiClient.Models.AlignmentResponsesRejectedItemOutputItemToolSearchCall(),
+                "video_metadata_call" => new global::Soenneker.OpenRouter.OpenApiClient.Models.AlignmentResponsesRejectedItemOutputItemVideoMetadataCall(),
+                "video_read_call" => new global::Soenneker.OpenRouter.OpenApiClient.Models.AlignmentResponsesRejectedItemOutputItemVideoReadCall(),
                 "web_search_call" => new global::Soenneker.OpenRouter.OpenApiClient.Models.AlignmentResponsesRejectedItemOutputItemWebSearchCall(),
                 _ => new global::Soenneker.OpenRouter.OpenApiClient.Models.AlignmentResponsesRejectedItem(),
             };

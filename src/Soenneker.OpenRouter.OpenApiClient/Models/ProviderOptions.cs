@@ -158,6 +158,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("inflection") is { } nullNodeInflection && nullNodeInflection.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Inflection = null;
             if (parseNode.GetChildNode("inocloud") is null) { _explicitNullValueInocloud = default!; _explicitNullProperties?.Remove("inocloud"); }
             else if (parseNode.GetChildNode("inocloud") is { } nullNodeInocloud && nullNodeInocloud.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Inocloud = null;
+            if (parseNode.GetChildNode("inworld") is null) { _explicitNullValueInworld = default!; _explicitNullProperties?.Remove("inworld"); }
+            else if (parseNode.GetChildNode("inworld") is { } nullNodeInworld && nullNodeInworld.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Inworld = null;
             if (parseNode.GetChildNode("io-net") is null) { _explicitNullValueIoNet = default!; _explicitNullProperties?.Remove("io-net"); }
             else if (parseNode.GetChildNode("io-net") is { } nullNodeIoNet && nullNodeIoNet.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IoNet = null;
             if (parseNode.GetChildNode("ionstream") is null) { _explicitNullValueIonstream = default!; _explicitNullProperties?.Remove("ionstream"); }
@@ -306,6 +308,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("stepfun") is { } nullNodeStepfun && nullNodeStepfun.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Stepfun = null;
             if (parseNode.GetChildNode("streamlake") is null) { _explicitNullValueStreamlake = default!; _explicitNullProperties?.Remove("streamlake"); }
             else if (parseNode.GetChildNode("streamlake") is { } nullNodeStreamlake && nullNodeStreamlake.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Streamlake = null;
+            if (parseNode.GetChildNode("subquadratic") is null) { _explicitNullValueSubquadratic = default!; _explicitNullProperties?.Remove("subquadratic"); }
+            else if (parseNode.GetChildNode("subquadratic") is { } nullNodeSubquadratic && nullNodeSubquadratic.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Subquadratic = null;
             if (parseNode.GetChildNode("switchpoint") is null) { _explicitNullValueSwitchpoint = default!; _explicitNullProperties?.Remove("switchpoint"); }
             else if (parseNode.GetChildNode("switchpoint") is { } nullNodeSwitchpoint && nullNodeSwitchpoint.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Switchpoint = null;
             if (parseNode.GetChildNode("targon") is null) { _explicitNullValueTargon = default!; _explicitNullProperties?.Remove("targon"); }
@@ -1052,6 +1056,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsInocloudProperty Inocloud { get => _explicitNullValueInocloud; set { _explicitNullValueInocloud = value; AdditionalData?.Remove("inocloud"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inocloud"); else _explicitNullProperties?.Remove("inocloud"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsInocloudProperty _explicitNullValueInocloud = default!;
 #endif
+        /// <summary>The inworld property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsInworldProperty? Inworld { get => _explicitNullValueInworld; set { _explicitNullValueInworld = value; AdditionalData?.Remove("inworld"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inworld"); else _explicitNullProperties?.Remove("inworld"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsInworldProperty? _explicitNullValueInworld = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsInworldProperty Inworld { get => _explicitNullValueInworld; set { _explicitNullValueInworld = value; AdditionalData?.Remove("inworld"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inworld"); else _explicitNullProperties?.Remove("inworld"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsInworldProperty _explicitNullValueInworld = default!;
+#endif
         /// <summary>The ioNet property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -1792,6 +1806,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsStreamlakeProperty Streamlake { get => _explicitNullValueStreamlake; set { _explicitNullValueStreamlake = value; AdditionalData?.Remove("streamlake"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("streamlake"); else _explicitNullProperties?.Remove("streamlake"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsStreamlakeProperty _explicitNullValueStreamlake = default!;
 #endif
+        /// <summary>The subquadratic property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsSubquadraticProperty? Subquadratic { get => _explicitNullValueSubquadratic; set { _explicitNullValueSubquadratic = value; AdditionalData?.Remove("subquadratic"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("subquadratic"); else _explicitNullProperties?.Remove("subquadratic"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsSubquadraticProperty? _explicitNullValueSubquadratic = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsSubquadraticProperty Subquadratic { get => _explicitNullValueSubquadratic; set { _explicitNullValueSubquadratic = value; AdditionalData?.Remove("subquadratic"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("subquadratic"); else _explicitNullProperties?.Remove("subquadratic"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsSubquadraticProperty _explicitNullValueSubquadratic = default!;
+#endif
         /// <summary>The switchpoint property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -2025,7 +2049,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(165)
+            return new Dictionary<string, Action<IParseNode>>(167)
             {
                 { "ai21", n => { Ai21 = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAi21Property>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAi21Property.CreateFromDiscriminatorValue); } },
                 { "aion-labs", n => { AionLabs = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAionLabsProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAionLabsProperty.CreateFromDiscriminatorValue); } },
@@ -2097,6 +2121,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 { "infermatic", n => { Infermatic = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsInfermaticProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsInfermaticProperty.CreateFromDiscriminatorValue); } },
                 { "inflection", n => { Inflection = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsInflectionProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsInflectionProperty.CreateFromDiscriminatorValue); } },
                 { "inocloud", n => { Inocloud = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsInocloudProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsInocloudProperty.CreateFromDiscriminatorValue); } },
+                { "inworld", n => { Inworld = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsInworldProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsInworldProperty.CreateFromDiscriminatorValue); } },
                 { "io-net", n => { IoNet = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsIoNetProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsIoNetProperty.CreateFromDiscriminatorValue); } },
                 { "ionstream", n => { Ionstream = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsIonstreamProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsIonstreamProperty.CreateFromDiscriminatorValue); } },
                 { "juice", n => { Juice = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsJuiceProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsJuiceProperty.CreateFromDiscriminatorValue); } },
@@ -2171,6 +2196,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 { "stealth", n => { Stealth = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsStealthProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsStealthProperty.CreateFromDiscriminatorValue); } },
                 { "stepfun", n => { Stepfun = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsStepfunProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsStepfunProperty.CreateFromDiscriminatorValue); } },
                 { "streamlake", n => { Streamlake = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsStreamlakeProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsStreamlakeProperty.CreateFromDiscriminatorValue); } },
+                { "subquadratic", n => { Subquadratic = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsSubquadraticProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsSubquadraticProperty.CreateFromDiscriminatorValue); } },
                 { "switchpoint", n => { Switchpoint = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsSwitchpointProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsSwitchpointProperty.CreateFromDiscriminatorValue); } },
                 { "targon", n => { Targon = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsTargonProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsTargonProperty.CreateFromDiscriminatorValue); } },
                 { "tencent", n => { Tencent = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsTencentProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsTencentProperty.CreateFromDiscriminatorValue); } },
@@ -2271,6 +2297,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsInfermaticProperty>("infermatic", Infermatic);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsInflectionProperty>("inflection", Inflection);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsInocloudProperty>("inocloud", Inocloud);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsInworldProperty>("inworld", Inworld);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsIoNetProperty>("io-net", IoNet);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsIonstreamProperty>("ionstream", Ionstream);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsJuiceProperty>("juice", Juice);
@@ -2345,6 +2372,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsStealthProperty>("stealth", Stealth);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsStepfunProperty>("stepfun", Stepfun);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsStreamlakeProperty>("streamlake", Streamlake);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsSubquadraticProperty>("subquadratic", Subquadratic);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsSwitchpointProperty>("switchpoint", Switchpoint);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsTargonProperty>("targon", Targon);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsTencentProperty>("tencent", Tencent);

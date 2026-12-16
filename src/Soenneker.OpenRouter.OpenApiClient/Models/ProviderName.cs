@@ -56,9 +56,9 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         #pragma warning disable CS1591
         Anthropic,
         #pragma warning restore CS1591
-        [EnumMember(Value = "AnyScale")]
+        [EnumMember(Value = "Anyscale")]
         #pragma warning disable CS1591
-        AnyScale,
+        Anyscale,
         #pragma warning restore CS1591
         [EnumMember(Value = "Arcee AI")]
         #pragma warning disable CS1591
@@ -255,6 +255,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         [EnumMember(Value = "Inflection")]
         #pragma warning disable CS1591
         Inflection,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "Inworld")]
+        #pragma warning disable CS1591
+        Inworld,
         #pragma warning restore CS1591
         [EnumMember(Value = "Juice")]
         #pragma warning disable CS1591
@@ -479,6 +483,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         [EnumMember(Value = "StreamLake")]
         #pragma warning disable CS1591
         StreamLake,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "Subquadratic")]
+        #pragma warning disable CS1591
+        Subquadratic,
         #pragma warning restore CS1591
         [EnumMember(Value = "Switchpoint")]
         #pragma warning disable CS1591

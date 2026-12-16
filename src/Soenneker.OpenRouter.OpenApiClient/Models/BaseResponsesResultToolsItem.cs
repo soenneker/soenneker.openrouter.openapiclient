@@ -63,6 +63,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 "mcp" => new global::Soenneker.OpenRouter.OpenApiClient.Models.BaseResponsesResultToolsItemMcpServerTool(),
                 "namespace" => new global::Soenneker.OpenRouter.OpenApiClient.Models.BaseResponsesResultToolsItemNamespaceTool(),
                 "shell" => new global::Soenneker.OpenRouter.OpenApiClient.Models.BaseResponsesResultToolsItemShellServerTool(),
+                "video_read" => new global::Soenneker.OpenRouter.OpenApiClient.Models.BaseResponsesResultToolsItemVideoReadTool(),
                 "web_search" => new global::Soenneker.OpenRouter.OpenApiClient.Models.BaseResponsesResultToolsItemLegacyWebSearchServerTool(),
                 "web_search_2025_08_26" => new global::Soenneker.OpenRouter.OpenApiClient.Models.BaseResponsesResultToolsItemWebSearchServerTool(),
                 "web_search_preview" => new global::Soenneker.OpenRouter.OpenApiClient.Models.BaseResponsesResultToolsItemPreviewWebSearchServerTool(),

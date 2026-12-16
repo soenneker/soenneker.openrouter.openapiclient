@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.OpenRouter.OpenApiClient.Models
 {
+    /// <summary>Where the video is read. Only `client` is supported: your app reads the frames and audio and returns them.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum ClientExecution
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "client")]
         #pragma warning disable CS1591

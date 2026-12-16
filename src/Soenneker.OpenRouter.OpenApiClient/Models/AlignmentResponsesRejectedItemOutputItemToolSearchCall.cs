@@ -51,7 +51,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public string CallId { get => _explicitNullValueCallId; set { _explicitNullValueCallId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("call_id"); else _explicitNullProperties?.Remove("call_id"); } }
         private string _explicitNullValueCallId = default!;
 #endif
-        /// <summary>The execution property</summary>
+        /// <summary>Where the video is read. Only `client` is supported: your app reads the frames and audio and returns them.</summary>
         public global::Soenneker.OpenRouter.OpenApiClient.Models.ClientExecution? Execution { get => _explicitNullValueExecution; set { _explicitNullValueExecution = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("execution"); else _explicitNullProperties?.Remove("execution"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.ClientExecution? _explicitNullValueExecution = default!;
         /// <summary>The id property</summary>

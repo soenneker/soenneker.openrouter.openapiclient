@@ -24,6 +24,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("default_enabled") is { } nullNodeDefaultEnabled && nullNodeDefaultEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DefaultEnabled = null;
             if (parseNode.GetChildNode("mandatory") is null) { _explicitNullValueMandatory = default!; _explicitNullProperties?.Remove("mandatory"); }
             else if (parseNode.GetChildNode("mandatory") is { } nullNodeMandatory && nullNodeMandatory.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Mandatory = null;
+            if (parseNode.GetChildNode("persistent") is null) { _explicitNullValuePersistent = default!; _explicitNullProperties?.Remove("persistent"); }
+            else if (parseNode.GetChildNode("persistent") is { } nullNodePersistent && nullNodePersistent.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Persistent = null;
             if (parseNode.GetChildNode("supported_efforts") is null) { _explicitNullValueSupportedEfforts = default!; _explicitNullProperties?.Remove("supported_efforts"); }
             else if (parseNode.GetChildNode("supported_efforts") is { } nullNodeSupportedEfforts && nullNodeSupportedEfforts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SupportedEfforts = null;
             if (parseNode.GetChildNode("supports_max_tokens") is null) { _explicitNullValueSupportsMaxTokens = default!; _explicitNullProperties?.Remove("supports_max_tokens"); }
@@ -48,6 +50,9 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <summary>When true, reasoning cannot be disabled and effort &quot;none&quot; is rejected.</summary>
         public bool? Mandatory { get => _explicitNullValueMandatory; set { _explicitNullValueMandatory = value; AdditionalData?.Remove("mandatory"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mandatory"); else _explicitNullProperties?.Remove("mandatory"); } }
         private bool? _explicitNullValueMandatory = default!;
+        /// <summary>Present and `true` when the model supports Persistent reasoning in Codex. This is a separate mode, not a `reasoning.effort` value.</summary>
+        public bool? Persistent { get => _explicitNullValuePersistent; set { _explicitNullValuePersistent = value; AdditionalData?.Remove("persistent"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("persistent"); else _explicitNullProperties?.Remove("persistent"); } }
+        private bool? _explicitNullValuePersistent = default!;
         /// <summary>Allowed reasoning effort values for this model, in descending effort order (highest first). Null means no allowlist — all gateway effort values are accepted.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -84,11 +89,12 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "default_effort", n => { DefaultEffort = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelReasoningDefaultEffort>(global::Soenneker.OpenRouter.OpenApiClient.Models.ModelReasoningDefaultEffort.CreateFromDiscriminatorValue); } },
                 { "default_enabled", n => { DefaultEnabled = n.GetBoolValue(); } },
                 { "mandatory", n => { Mandatory = n.GetBoolValue(); } },
+                { "persistent", n => { Persistent = n.GetBoolValue(); } },
                 { "supported_efforts", n => { SupportedEfforts = n.GetCollectionOfObjectValues<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "supports_max_tokens", n => { SupportsMaxTokens = n.GetBoolValue(); } },
             };
@@ -103,6 +109,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelReasoningDefaultEffort>("default_effort", DefaultEffort);
             writer.WriteBoolValue("default_enabled", DefaultEnabled);
             writer.WriteBoolValue("mandatory", Mandatory);
+            writer.WriteBoolValue("persistent", Persistent);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>("supported_efforts", SupportedEfforts);
             writer.WriteBoolValue("supports_max_tokens", SupportsMaxTokens);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

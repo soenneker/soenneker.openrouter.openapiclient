@@ -247,6 +247,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         #pragma warning disable CS1591
         Inflection,
         #pragma warning restore CS1591
+        [EnumMember(Value = "inworld")]
+        #pragma warning disable CS1591
+        Inworld,
+        #pragma warning restore CS1591
         [EnumMember(Value = "io-net")]
         #pragma warning disable CS1591
         IoNet,
@@ -486,6 +490,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         [EnumMember(Value = "streamlake")]
         #pragma warning disable CS1591
         Streamlake,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "subquadratic")]
+        #pragma warning disable CS1591
+        Subquadratic,
         #pragma warning restore CS1591
         [EnumMember(Value = "switchpoint")]
         #pragma warning disable CS1591

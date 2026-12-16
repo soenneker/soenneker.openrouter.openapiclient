@@ -709,7 +709,7 @@
           "API Key Tags"
         ],
         "summary": "Delete an API key tag key",
-        "description": "Delete a defined tag key. This also removes the tag from every API key that carries it and from the required tag keys of the organization and every workspace. Deleting the last defined key while a policy requires tags and allows only defined keys returns 400. Requires an organization-scoped management key that can update organization settings, every API key, and the settings of every workspace. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "Delete a defined tag key. This also removes the tag from every API key that carries it and from the required tag keys of the organization and every workspace. Deleting the last defined key while a policy requires tags and allows only defined keys returns 400. Requires an organization-scoped management key that can update organization settings and every API key. Deleting a key that a workspace requires also needs permission to update the settings of every workspace, and returns 403 without it. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "DeleteApiKeyTag",
         "parameters": [
           {
@@ -18931,8 +18931,8 @@
             "schema": {
               "type": "string",
               "description": "Whether to include disabled API keys in the response",
-              "example": "false",
-              "x-openrouter-type": "boolean"
+              "x-openrouter-type": "boolean",
+              "example": "false"
             }
           },
           {
@@ -18942,8 +18942,8 @@
             "schema": {
               "type": "string",
               "description": "Whether to include expired API keys in the response. Expired keys are excluded by default and returned only when this is true.",
-              "example": "false",
-              "x-openrouter-type": "boolean"
+              "x-openrouter-type": "boolean",
+              "example": "false"
             }
           },
           {
@@ -22368,7 +22368,7 @@
           "Observability"
         ],
         "summary": "Update an observability destination",
-        "description": "Update an existing observability destination. Only the fields provided in the request body are updated. Enabling a disabled destination returns 400 if the workspace is at or above its limit for enabled destinations. A workspace-scoped management key only reaches destinations in its own workspace; any other \u0060id\u0060 returns 404. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "Update an existing observability destination. Only the fields provided in the request body are updated. Enabling a disabled destination returns 400 if the workspace is at or above its limit for enabled destinations. A workspace-scoped management key only reaches destinations in its own workspace; any other \u0060id\u0060 returns 404. Changing \u0060config\u0060 of a destination that sends the member\u0027s email turns that email off: an organization admin, or the owner of a personal account, can turn it back on in the dashboard. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "UpdateObservabilityDestination",
         "parameters": [
           {
@@ -36474,7 +36474,9 @@
                 "mcp_list_tools": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemMcpListTools",
                 "mcp_call": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemMcpCall",
                 "mcp_approval_request": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemMcpApprovalRequest",
-                "tool_search_call": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemToolSearchCall"
+                "tool_search_call": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemToolSearchCall",
+                "video_metadata_call": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemVideoMetadataCall",
+                "video_read_call": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemVideoReadCall"
               }
             },
             "x-client-array-item-dispatch": true
@@ -40310,6 +40312,12 @@
           {
             "type": "null"
           }
+        ],
+        "example": [
+          {
+            "content": "What is the weather today?",
+            "role": "user"
+          }
         ]
       },
       "BaseReasoningConfig": {
@@ -41022,7 +41030,11 @@
               "type": "string",
               "x-client-inline-scalar": true
             },
-            "description": "List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request."
+            "description": "List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request.",
+            "example": [
+              "openai",
+              "anthropic"
+            ]
           }
         },
         "additionalProperties": false,
@@ -41696,7 +41708,10 @@
             "items": {
               "type": "string"
             },
-            "description": "Optional allowlist of OpenRouter API key hashes (\u0060api_keys.hash\u0060) that may use this credential. \u0060null\u0060 means no restriction. Keys newly added to a credential pinned to a workspace must be in that workspace; a listed key that has since moved to another workspace stays listed."
+            "description": "Optional allowlist of OpenRouter API key hashes (\u0060api_keys.hash\u0060) that may use this credential. \u0060null\u0060 means no restriction. Keys newly added to a credential pinned to a workspace must be in that workspace; a listed key that has since moved to another workspace stays listed.",
+            "example": [
+              "f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943"
+            ]
           },
           "allowed_models": {
             "maxItems": 100,
@@ -41882,6 +41897,7 @@
           "inference-net",
           "infermatic",
           "inflection",
+          "inworld",
           "io-net",
           "ionstream",
           "juice",
@@ -41942,6 +41958,7 @@
           "speechify",
           "stepfun",
           "streamlake",
+          "subquadratic",
           "switchpoint",
           "tencent",
           "tenstorrent",
@@ -42208,6 +42225,10 @@
               "name": "Inflection"
             },
             {
+              "value": "inworld",
+              "name": "Inworld"
+            },
+            {
               "value": "io-net",
               "name": "IoNet"
             },
@@ -42446,6 +42467,10 @@
             {
               "value": "streamlake",
               "name": "Streamlake"
+            },
+            {
+              "value": "subquadratic",
+              "name": "Subquadratic"
             },
             {
               "value": "switchpoint",
@@ -43202,8 +43227,28 @@
         ],
         "type": "object",
         "properties": {
+          "end_offset": {
+            "pattern": "^\\d\u002B(\\.\\d{1,9})?s$",
+            "type": "string",
+            "description": "Offset where the clip ends, as seconds with an \u0060s\u0060 suffix. Applied by providers that support video clipping (currently Google Gemini).",
+            "example": "40s"
+          },
+          "fps": {
+            "maximum": 24,
+            "exclusiveMinimum": 0,
+            "type": "number",
+            "description": "Frames sampled per second, above 0 and at most 24. Applied by providers that support frame-rate control (currently Google Gemini).",
+            "format": "double",
+            "example": 1
+          },
           "processing": {
             "$ref": "#/components/schemas/ChatContentVideoInputProcessing"
+          },
+          "start_offset": {
+            "pattern": "^\\d\u002B(\\.\\d{1,9})?s$",
+            "type": "string",
+            "description": "Offset where the clip starts, as seconds with an \u0060s\u0060 suffix. Applied by providers that support video clipping (currently Google Gemini).",
+            "example": "10s"
           },
           "url": {
             "type": "string",
@@ -44125,8 +44170,8 @@
           "include_usage": {
             "type": "boolean",
             "description": "Deprecated: This field has no effect. Full usage details are always included.",
-            "example": true,
-            "deprecated": true
+            "deprecated": true,
+            "example": true
           }
         },
         "description": "Streaming configuration options",
@@ -45794,7 +45839,10 @@
               "pattern": "^[a-f0-9]{64}$",
               "type": "string"
             },
-            "description": "Optional allowlist of OpenRouter API key hashes (\u0060api_keys.hash\u0060) that may use this credential. \u0060null\u0060 means no restriction. Must contain at least one hash if provided. Hashes that do not belong to your account return a 400; for a credential pinned to a workspace, so do hashes of API keys outside that workspace."
+            "description": "Optional allowlist of OpenRouter API key hashes (\u0060api_keys.hash\u0060) that may use this credential. \u0060null\u0060 means no restriction. Must contain at least one hash if provided. Hashes that do not belong to your account return a 400; for a credential pinned to a workspace, so do hashes of API keys outside that workspace.",
+            "example": [
+              "f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943"
+            ]
           },
           "allowed_models": {
             "maxItems": 100,
@@ -46085,7 +46133,10 @@
             "items": {
               "$ref": "#/components/schemas/GuardrailDataRegion"
             },
-            "description": "Data regions through which requests governed by this guardrail must arrive. \u0060global\u0060 is https://openrouter.ai, \u0060europe\u0060 is https://eu.openrouter.ai, and \u0060us\u0060 is https://us.openrouter.ai. Requests arriving through any other region are rejected. \u0060null\u0060 leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value. An empty array is rejected."
+            "description": "Data regions through which requests governed by this guardrail must arrive. \u0060global\u0060 is https://openrouter.ai, \u0060europe\u0060 is https://eu.openrouter.ai, and \u0060us\u0060 is https://us.openrouter.ai. Requests arriving through any other region are rejected. \u0060null\u0060 leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value. An empty array is rejected.",
+            "example": [
+              "europe"
+            ]
           },
           "allowed_models": {
             "minItems": 1,
@@ -46096,7 +46147,12 @@
             "items": {
               "type": "string"
             },
-            "description": "Array of model identifiers (slug or canonical_slug accepted)"
+            "description": "Array of model identifiers (slug or canonical_slug accepted)",
+            "example": [
+              "openai/gpt-5.2",
+              "anthropic/claude-4.5-opus-20251124",
+              "deepseek/deepseek-r1-0528:free"
+            ]
           },
           "allowed_providers": {
             "minItems": 1,
@@ -46107,7 +46163,12 @@
             "items": {
               "type": "string"
             },
-            "description": "List of allowed provider IDs"
+            "description": "List of allowed provider IDs",
+            "example": [
+              "openai",
+              "anthropic",
+              "deepseek"
+            ]
           },
           "content_filter_builtins": {
             "type": [
@@ -46117,7 +46178,13 @@
             "items": {
               "$ref": "#/components/schemas/ContentFilterBuiltinEntryInput"
             },
-            "description": "Builtin content filters to apply. Every builtin slug supports \u0022block\u0022, \u0022redact\u0022, and the detect-only \u0022flag\u0022 action."
+            "description": "Builtin content filters to apply. Every builtin slug supports \u0022block\u0022, \u0022redact\u0022, and the detect-only \u0022flag\u0022 action.",
+            "example": [
+              {
+                "action": "block",
+                "slug": "regex-prompt-injection"
+              }
+            ]
           },
           "content_filters": {
             "type": [
@@ -46127,7 +46194,14 @@
             "items": {
               "$ref": "#/components/schemas/ContentFilterEntry"
             },
-            "description": "Custom regex content filters to apply to request messages"
+            "description": "Custom regex content filters to apply to request messages",
+            "example": [
+              {
+                "action": "redact",
+                "label": "[API_KEY]",
+                "pattern": "\\b(sk-[a-zA-Z0-9]{48})\\b"
+              }
+            ]
           },
           "description": {
             "maxLength": 1000,
@@ -46176,8 +46250,8 @@
               "boolean"
             ],
             "description": "Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforce_zdr_other instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.",
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           },
           "enforce_zdr_anthropic": {
             "type": [
@@ -46228,7 +46302,10 @@
             "items": {
               "type": "string"
             },
-            "description": "Array of model identifiers to exclude from routing (slug or canonical_slug accepted)"
+            "description": "Array of model identifiers to exclude from routing (slug or canonical_slug accepted)",
+            "example": [
+              "openai/gpt-4o-mini"
+            ]
           },
           "ignored_providers": {
             "minItems": 1,
@@ -46239,7 +46316,10 @@
             "items": {
               "type": "string"
             },
-            "description": "List of provider IDs to exclude from routing"
+            "description": "List of provider IDs to exclude from routing",
+            "example": [
+              "azure"
+            ]
           },
           "include_byok_in_budgets": {
             "type": "boolean",
@@ -46938,7 +47018,11 @@
             "items": {
               "$ref": "#/components/schemas/CreateWorkspaceRequestDisabledServerToolsItem"
             },
-            "description": "OpenRouter server tools that requests in this workspace may not invoke. Requests naming a disabled tool are rejected with 403. An empty array or null clears the list."
+            "description": "OpenRouter server tools that requests in this workspace may not invoke. Requests naming a disabled tool are rejected with 403. An empty array or null clears the list.",
+            "example": [
+              "openrouter:web_search",
+              "openrouter:bash"
+            ]
           },
           "io_logging_api_key_ids": {
             "type": [
@@ -47443,6 +47527,13 @@
             "type": "number",
             "format": "double"
           },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DecisionsEvidence"
+            },
+            "description": "Supporting excerpts for this answer, when available. An empty array means the provider returned no excerpts."
+          },
           "probabilities": {
             "$ref": "#/components/schemas/DecisionsChoiceAnswerProbabilitiesProperty"
           },
@@ -47469,6 +47560,76 @@
           }
         }
       },
+      "DecisionsEvidence": {
+        "required": [
+          "start",
+          "end",
+          "text",
+          "score",
+          "sources"
+        ],
+        "type": "object",
+        "properties": {
+          "end": {
+            "type": "integer"
+          },
+          "native_sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DecisionsNativeEvidenceSource"
+            },
+            "description": "Original LangSmith references that needed conversion to a path or lacked a complete range. Only references with both offsets also appear in sources."
+          },
+          "score": {
+            "type": "number",
+            "format": "double"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DecisionsEvidenceSource"
+            }
+          },
+          "start": {
+            "type": "integer"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "description": "A supporting excerpt with offsets in the provider\u2019s formatted input, a relevance score and references to the original input."
+      },
+      "DecisionsEvidenceSource": {
+        "required": [
+          "start",
+          "end"
+        ],
+        "type": "object",
+        "properties": {
+          "block": {
+            "type": "integer",
+            "description": "Zero-based content block index within the specified message."
+          },
+          "end": {
+            "type": "integer"
+          },
+          "message": {
+            "type": "integer",
+            "description": "Zero-based message index in the input."
+          },
+          "path": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DecisionsEvidenceSourcePathItem"
+            },
+            "description": "Field names and array indices from state, or from the specified message, to the source text."
+          },
+          "start": {
+            "type": "integer"
+          }
+        },
+        "description": "A text range located by a path (optionally relative to a message) or by a message and block pair."
+      },
       "DecisionsImageAsset": {
         "required": [
           "format",
@@ -47491,6 +47652,37 @@
         "additionalProperties": false,
         "description": "An image sent once and referenced by its key in the \u0060assets\u0060 map. \u0060data_base64\u0060 is the PNG or JPEG file in standard base64 with no \u0060data:\u0060 prefix. The multipart \u0060part\u0060 field of TypeSafe\u0027s API is not accepted."
       },
+      "DecisionsNativeEvidenceSource": {
+        "required": [
+          "message",
+          "block"
+        ],
+        "type": "object",
+        "properties": {
+          "block": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "Zero-based content block index, or null for plain text."
+          },
+          "end": {
+            "type": "integer"
+          },
+          "message": {
+            "type": "integer"
+          },
+          "path": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DecisionsEvidenceSourcePathItem"
+            }
+          },
+          "start": {
+            "type": "integer"
+          }
+        }
+      },
       "DecisionsNoulAnswer": {
         "required": [
           "type",
@@ -47501,6 +47693,13 @@
           "confidence": {
             "type": "number",
             "format": "double"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DecisionsEvidence"
+            },
+            "description": "Supporting excerpts for this answer, when available. An empty array means the provider returned no excerpts."
           },
           "noul": {
             "type": "number",
@@ -47621,6 +47820,13 @@
           "confidence": {
             "type": "number",
             "format": "double"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DecisionsEvidence"
+            },
+            "description": "Supporting excerpts for this answer, when available. An empty array means the provider returned no excerpts."
           },
           "legend": {
             "$ref": "#/components/schemas/DecisionsScoreAnswerLegendProperty"
@@ -48939,8 +49145,8 @@
             "type": "boolean",
             "description": "Confirmation that the tag key was deleted",
             "default": true,
-            "example": true,
-            "x-client-original-const": true
+            "x-client-original-const": true,
+            "example": true
           },
           "removed_from_key_count": {
             "type": "integer",
@@ -48963,8 +49169,8 @@
             "type": "boolean",
             "description": "Confirmation that the BYOK credential was deleted.",
             "default": true,
-            "example": true,
-            "x-client-original-const": true
+            "x-client-original-const": true,
+            "example": true
           }
         },
         "example": {
@@ -48994,8 +49200,8 @@
             "type": "boolean",
             "description": "Confirmation that the guardrail was deleted",
             "default": true,
-            "example": true,
-            "x-client-original-const": true
+            "x-client-original-const": true,
+            "example": true
           }
         },
         "example": {
@@ -49041,8 +49247,8 @@
             "type": "boolean",
             "description": "True when the request deleted the routing configuration",
             "default": true,
-            "example": true,
-            "x-client-original-const": true
+            "x-client-original-const": true,
+            "example": true
           },
           "id": {
             "type": "string",
@@ -49101,8 +49307,8 @@
             "type": "boolean",
             "description": "Confirmation that the budget was deleted (or did not exist)",
             "default": true,
-            "example": true,
-            "x-client-original-const": true
+            "x-client-original-const": true,
+            "example": true
           }
         },
         "example": {
@@ -49119,8 +49325,8 @@
             "type": "boolean",
             "description": "Confirmation that the workspace was deleted",
             "default": true,
-            "example": true,
-            "x-client-original-const": true
+            "x-client-original-const": true,
+            "example": true
           }
         },
         "example": {
@@ -49129,11 +49335,11 @@
       },
       "DeprecatedRoute": {
         "description": "**DEPRECATED** Use providers.sort.partition instead. Backwards-compatible alias for providers.sort.partition. Accepts legacy values: \u0022fallback\u0022 (maps to \u0022model\u0022), \u0022sort\u0022 (maps to \u0022none\u0022).",
-        "example": "fallback",
         "deprecated": true,
         "x-fern-ignore": true,
         "x-speakeasy-deprecation-message": "Use providers.sort.partition instead.",
         "x-speakeasy-ignore": true,
+        "example": "fallback",
         "anyOf": [
           {
             "enum": [
@@ -49142,11 +49348,11 @@
             ],
             "type": "string",
             "description": "**DEPRECATED** Use providers.sort.partition instead. Backwards-compatible alias for providers.sort.partition. Accepts legacy values: \u0022fallback\u0022 (maps to \u0022model\u0022), \u0022sort\u0022 (maps to \u0022none\u0022).",
-            "example": "fallback",
             "deprecated": true,
             "x-fern-ignore": true,
             "x-speakeasy-deprecation-message": "Use providers.sort.partition instead.",
             "x-speakeasy-ignore": true,
+            "example": "fallback",
             "x-ms-enum": {
               "name": "DeprecatedRoute",
               "modelAsString": false,
@@ -51527,7 +51733,10 @@
             "items": {
               "$ref": "#/components/schemas/GuardrailDataRegion"
             },
-            "description": "Data regions through which requests governed by this guardrail must arrive. \u0060global\u0060 is https://openrouter.ai, \u0060europe\u0060 is https://eu.openrouter.ai, and \u0060us\u0060 is https://us.openrouter.ai. Requests arriving through any other region are rejected. \u0060null\u0060 leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value."
+            "description": "Data regions through which requests governed by this guardrail must arrive. \u0060global\u0060 is https://openrouter.ai, \u0060europe\u0060 is https://eu.openrouter.ai, and \u0060us\u0060 is https://us.openrouter.ai. Requests arriving through any other region are rejected. \u0060null\u0060 leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value.",
+            "example": [
+              "europe"
+            ]
           },
           "allowed_models": {
             "type": [
@@ -51537,7 +51746,12 @@
             "items": {
               "type": "string"
             },
-            "description": "Array of model canonical_slugs (immutable identifiers)"
+            "description": "Array of model canonical_slugs (immutable identifiers)",
+            "example": [
+              "openai/gpt-5.2-20251211",
+              "anthropic/claude-4.5-opus-20251124",
+              "deepseek/deepseek-r1-0528:free"
+            ]
           },
           "allowed_providers": {
             "type": [
@@ -51547,7 +51761,12 @@
             "items": {
               "type": "string"
             },
-            "description": "List of allowed provider IDs"
+            "description": "List of allowed provider IDs",
+            "example": [
+              "openai",
+              "anthropic",
+              "google"
+            ]
           },
           "content_filter_builtins": {
             "type": [
@@ -51557,7 +51776,14 @@
             "items": {
               "$ref": "#/components/schemas/ContentFilterBuiltinEntry"
             },
-            "description": "Builtin content filters applied to requests. Includes PII detectors and the regex-based prompt injection detector."
+            "description": "Builtin content filters applied to requests. Includes PII detectors and the regex-based prompt injection detector.",
+            "example": [
+              {
+                "action": "redact",
+                "label": "[EMAIL]",
+                "slug": "email"
+              }
+            ]
           },
           "content_filters": {
             "type": [
@@ -51567,7 +51793,15 @@
             "items": {
               "$ref": "#/components/schemas/ContentFilterReadEntry"
             },
-            "description": "Custom regex content filters applied to request messages"
+            "description": "Custom regex content filters applied to request messages",
+            "example": [
+              {
+                "action": "redact",
+                "is_enforced": true,
+                "label": "[API_KEY]",
+                "pattern": "\\b(sk-[a-zA-Z0-9]{48})\\b"
+              }
+            ]
           },
           "created_at": {
             "type": "string",
@@ -51620,8 +51854,8 @@
               "boolean"
             ],
             "description": "Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforce_zdr_other instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.",
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           },
           "enforce_zdr_anthropic": {
             "type": [
@@ -51677,7 +51911,10 @@
             "items": {
               "type": "string"
             },
-            "description": "Array of model canonical_slugs to exclude from routing"
+            "description": "Array of model canonical_slugs to exclude from routing",
+            "example": [
+              "openai/gpt-4o-mini-2024-07-18"
+            ]
           },
           "ignored_providers": {
             "type": [
@@ -51687,7 +51924,10 @@
             "items": {
               "type": "string"
             },
-            "description": "List of provider IDs to exclude from routing"
+            "description": "List of provider IDs to exclude from routing",
+            "example": [
+              "azure"
+            ]
           },
           "include_byok_in_budgets": {
             "type": "boolean",
@@ -52864,7 +53104,11 @@
               "type": "string",
               "x-client-inline-scalar": true
             },
-            "description": "List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request."
+            "description": "List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request.",
+            "example": [
+              "openai",
+              "anthropic"
+            ]
           },
           "only": {
             "type": [
@@ -52875,7 +53119,11 @@
               "type": "string",
               "x-client-inline-scalar": true
             },
-            "description": "List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request."
+            "description": "List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request.",
+            "example": [
+              "openai",
+              "anthropic"
+            ]
           },
           "options": {
             "$ref": "#/components/schemas/ImageGenerationProviderPreferencesOptions"
@@ -52889,7 +53137,11 @@
               "type": "string",
               "x-client-inline-scalar": true
             },
-            "description": "An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message."
+            "description": "An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message.",
+            "example": [
+              "openai",
+              "anthropic"
+            ]
           },
           "sort": {
             "$ref": "#/components/schemas/ImageGenerationProviderPreferencesSort"
@@ -53959,7 +54211,13 @@
             }
           }
         ],
-        "description": "Input for a response request - can be a string or array of items"
+        "description": "Input for a response request - can be a string or array of items",
+        "example": [
+          {
+            "content": "What is the weather today?",
+            "role": "user"
+          }
+        ]
       },
       "InputText": {
         "required": [
@@ -53992,8 +54250,28 @@
         ],
         "type": "object",
         "properties": {
+          "end_offset": {
+            "pattern": "^\\d\u002B(\\.\\d{1,9})?s$",
+            "type": "string",
+            "description": "Offset where the clip ends, as seconds with an \u0060s\u0060 suffix. Applied by providers that support video clipping (currently Google Gemini).",
+            "example": "40s"
+          },
+          "fps": {
+            "maximum": 24,
+            "exclusiveMinimum": 0,
+            "type": "number",
+            "description": "Frames sampled per second, above 0 and at most 24. Applied by providers that support frame-rate control (currently Google Gemini).",
+            "format": "double",
+            "example": 1
+          },
           "processing": {
             "$ref": "#/components/schemas/InputVideoProcessing"
+          },
+          "start_offset": {
+            "pattern": "^\\d\u002B(\\.\\d{1,9})?s$",
+            "type": "string",
+            "description": "Offset where the clip starts, as seconds with an \u0060s\u0060 suffix. Applied by providers that support video clipping (currently Google Gemini).",
+            "example": "10s"
           },
           "type": {
             "$ref": "#/components/schemas/InputVideoType"
@@ -54007,6 +54285,39 @@
         "example": {
           "type": "input_video",
           "video_url": "https://example.com/video.mp4"
+        }
+      },
+      "InputVideoReference": {
+        "required": [
+          "type",
+          "execution",
+          "video_id"
+        ],
+        "type": "object",
+        "properties": {
+          "execution": {
+            "$ref": "#/components/schemas/ClientExecution"
+          },
+          "prompt_cache_breakpoint": {
+            "description": "Marks an explicit prompt-cache boundary on this content block (OpenAI-style). Everything through the block carrying this marker is part of the candidate cached prefix. Supported natively by OpenAI GPT-5.6 and newer; on providers that use Anthropic-style \u0060cache_control\u0060, OpenRouter converts the marker to that format automatically. \u0060ttl\u0060 (\u002230m\u0022 or \u002212h\u0022) overrides the request-level \u0060prompt_cache_options.ttl\u0060 for this boundary; 12h writes bill at the higher cache-write rate.",
+            "$ref": "#/components/schemas/PromptCacheBreakpoint"
+          },
+          "type": {
+            "$ref": "#/components/schemas/InputVideoReferenceType"
+          },
+          "video_id": {
+            "minLength": 1,
+            "type": "string",
+            "description": "Your own identifier for the video. It is never resolved by OpenRouter or OpenAI.",
+            "example": "checkout"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A video your app holds. The model reads it through \u0060video_read\u0060 calls instead of receiving the file. Requires the \u0060video_read\u0060 tool.",
+        "example": {
+          "execution": "client",
+          "type": "input_video_reference",
+          "video_id": "checkout"
         }
       },
       "InstructType": {
@@ -54372,13 +54683,13 @@
           }
         },
         "description": "Video input content part (legacy format - deprecated)",
+        "deprecated": true,
         "example": {
           "type": "input_video",
           "video_url": {
             "url": "https://example.com/video.mp4"
           }
-        },
-        "deprecated": true
+        }
       },
       "LegacyChatContentVideoInput": {
         "required": [
@@ -54386,8 +54697,28 @@
         ],
         "type": "object",
         "properties": {
+          "end_offset": {
+            "pattern": "^\\d\u002B(\\.\\d{1,9})?s$",
+            "type": "string",
+            "description": "Offset where the clip ends, as seconds with an \u0060s\u0060 suffix. Applied by providers that support video clipping (currently Google Gemini).",
+            "example": "40s"
+          },
+          "fps": {
+            "maximum": 24,
+            "exclusiveMinimum": 0,
+            "type": "number",
+            "description": "Frames sampled per second, above 0 and at most 24. Applied by providers that support frame-rate control (currently Google Gemini).",
+            "format": "double",
+            "example": 1
+          },
           "processing": {
             "$ref": "#/components/schemas/LegacyChatContentVideoInputProcessing"
+          },
+          "start_offset": {
+            "pattern": "^\\d\u002B(\\.\\d{1,9})?s$",
+            "type": "string",
+            "description": "Offset where the clip starts, as seconds with an \u0060s\u0060 suffix. Applied by providers that support video clipping (currently Google Gemini).",
+            "example": "10s"
           },
           "url": {
             "type": "string",
@@ -56019,7 +56350,12 @@
             "items": {
               "$ref": "#/components/schemas/MessagesFallbackParam"
             },
-            "description": "Fallback models to try if the primary model fails or refuses, in order. Handled by OpenRouter multi-model routing rather than Anthropic server-side fallbacks; cannot be combined with \u0060models\u0060. Each entry accepts only \u0060model\u0060. Maximum of 3 entries."
+            "description": "Fallback models to try if the primary model fails or refuses, in order. Handled by OpenRouter multi-model routing rather than Anthropic server-side fallbacks; cannot be combined with \u0060models\u0060. Each entry accepts only \u0060model\u0060. Maximum of 3 entries.",
+            "example": [
+              {
+                "model": "claude-opus-4-8"
+              }
+            ]
           },
           "max_tokens": {
             "type": "integer"
@@ -57235,6 +57571,10 @@
           "mandatory": {
             "type": "boolean",
             "description": "When true, reasoning cannot be disabled and effort \u0022none\u0022 is rejected."
+          },
+          "persistent": {
+            "type": "boolean",
+            "description": "Present and \u0060true\u0060 when the model supports Persistent reasoning in Codex. This is a separate mode, not a \u0060reasoning.effort\u0060 value."
           },
           "supported_efforts": {
             "type": [
@@ -63167,6 +63507,12 @@
           },
           {
             "$ref": "#/components/schemas/OutputArmorBlockedItem"
+          },
+          {
+            "$ref": "#/components/schemas/OutputItemVideoMetadataCall"
+          },
+          {
+            "$ref": "#/components/schemas/OutputItemVideoReadCall"
           }
         ],
         "properties": {
@@ -63217,6 +63563,8 @@
             "shell_call": "#/components/schemas/OutputShellCallItem",
             "shell_call_output": "#/components/schemas/OutputShellCallOutputItem",
             "tool_search_call": "#/components/schemas/OutputToolSearchCallItem",
+            "video_metadata_call": "#/components/schemas/OutputItemVideoMetadataCall",
+            "video_read_call": "#/components/schemas/OutputItemVideoReadCall",
             "web_search_call": "#/components/schemas/OutputWebSearchCallItem"
           }
         },
@@ -63231,6 +63579,125 @@
           "role": "assistant",
           "status": "completed",
           "type": "message"
+        }
+      },
+      "OutputItemVideoMetadataCall": {
+        "required": [
+          "type",
+          "id",
+          "call_id"
+        ],
+        "type": "object",
+        "properties": {
+          "call_id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "execution": {
+            "type": "string"
+          },
+          "id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/VideoMetadataCallType"
+          },
+          "video_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": {},
+        "description": "The model asks your app for the metadata of a video. Answer with a \u0060video_metadata_call_output\u0060.",
+        "example": {
+          "call_id": "call_meta",
+          "execution": "client",
+          "id": "vmc_123",
+          "type": "video_metadata_call",
+          "video_id": "checkout"
+        }
+      },
+      "OutputItemVideoReadCall": {
+        "required": [
+          "type",
+          "id",
+          "call_id"
+        ],
+        "type": "object",
+        "properties": {
+          "call_id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "compression": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "end_seconds": {
+            "type": "number",
+            "format": "double"
+          },
+          "execution": {
+            "type": "string"
+          },
+          "frames": {
+            "description": "How to sample frames: crop in source pixels first, then resize to \u0060size\u0060.",
+            "$ref": "#/components/schemas/VideoReadFrames"
+          },
+          "id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "modalities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "start_seconds": {
+            "type": "number",
+            "format": "double"
+          },
+          "status": {
+            "$ref": "#/components/schemas/OutputItemVideoReadCallStatus"
+          },
+          "type": {
+            "$ref": "#/components/schemas/VideoReadCallType"
+          },
+          "video_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": {},
+        "description": "The model asks your app for frames or audio from a video. Answer with a \u0060video_read_call_output\u0060, and replay this item unchanged.",
+        "example": {
+          "call_id": "call_123",
+          "compression": 0.05,
+          "end_seconds": 3,
+          "execution": "client",
+          "frames": {
+            "fps": 2,
+            "size": {
+              "height": 432,
+              "width": 768
+            }
+          },
+          "id": "vrc_123",
+          "modalities": [
+            "frames",
+            "audio"
+          ],
+          "start_seconds": 1,
+          "status": "completed",
+          "type": "video_read_call",
+          "video_id": "checkout"
         }
       },
       "OutputItemWebSearchCall": {
@@ -64628,6 +65095,10 @@
             "description": "Renew the deadline without changing the preceding conversation.",
             "$ref": "#/components/schemas/PersistentReasoningUpdate"
           },
+          "tools": {
+            "description": "Tool changes applied with a mid-session switch to persistent reasoning.",
+            "$ref": "#/components/schemas/PersistentConfigurationUpdateTools"
+          },
           "type": {
             "$ref": "#/components/schemas/ConfigurationUpdateType"
           }
@@ -64643,6 +65114,40 @@
             }
           },
           "type": "configuration_update"
+        }
+      },
+      "PersistentConfigurationUpdateTools": {
+        "required": [
+          "add"
+        ],
+        "type": "object",
+        "properties": {
+          "add": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PersistentUpdateAddedTool"
+            },
+            "description": "Tools added from this point in the conversation onward.",
+            "example": [
+              {
+                "definition": {
+                  "type": "clock"
+                }
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "Tool changes applied with a mid-session switch to persistent reasoning.",
+        "example": {
+          "add": [
+            {
+              "definition": {
+                "type": "clock"
+              }
+            }
+          ]
         }
       },
       "PersistentReasoning": {
@@ -64680,6 +65185,41 @@
               "deadline": "24h"
             }
           }
+        }
+      },
+      "PersistentUpdateAddedTool": {
+        "required": [
+          "definition"
+        ],
+        "type": "object",
+        "properties": {
+          "definition": {
+            "description": "Hosted clock tool added when switching to persistent reasoning mid-session.",
+            "$ref": "#/components/schemas/PersistentUpdateClockToolDefinition"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Tool added by a persistent reasoning configuration update.",
+        "example": {
+          "definition": {
+            "type": "clock"
+          }
+        }
+      },
+      "PersistentUpdateClockToolDefinition": {
+        "required": [
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/ClockType"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Hosted clock tool added when switching to persistent reasoning mid-session.",
+        "example": {
+          "type": "clock"
         }
       },
       "PipelineStage": {
@@ -66529,7 +67069,7 @@
           "Amazon Bedrock",
           "Amazon Nova",
           "Anthropic",
-          "AnyScale",
+          "Anyscale",
           "Arcee AI",
           "AssemblyAI",
           "AtlasCloud",
@@ -66579,6 +67119,7 @@
           "Io Net",
           "Inferact vLLM",
           "Inflection",
+          "Inworld",
           "Juice",
           "KT",
           "LangChain",
@@ -66635,6 +67176,7 @@
           "StepFun",
           "Stealth",
           "StreamLake",
+          "Subquadratic",
           "Switchpoint",
           "Tencent",
           "Tenstorrent",
@@ -67003,6 +67545,9 @@
           "inocloud": {
             "$ref": "#/components/schemas/ProviderOptionsInocloudProperty"
           },
+          "inworld": {
+            "$ref": "#/components/schemas/ProviderOptionsInworldProperty"
+          },
           "io-net": {
             "$ref": "#/components/schemas/ProviderOptionsIoNetProperty"
           },
@@ -67225,6 +67770,9 @@
           "streamlake": {
             "$ref": "#/components/schemas/ProviderOptionsStreamlakeProperty"
           },
+          "subquadratic": {
+            "$ref": "#/components/schemas/ProviderOptionsSubquadraticProperty"
+          },
           "switchpoint": {
             "$ref": "#/components/schemas/ProviderOptionsSwitchpointProperty"
           },
@@ -67377,7 +67925,11 @@
               "type": "string",
               "x-client-inline-scalar": true
             },
-            "description": "List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request."
+            "description": "List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request.",
+            "example": [
+              "openai",
+              "anthropic"
+            ]
           },
           "max_price": {
             "$ref": "#/components/schemas/ProviderPreferencesMaxPrice"
@@ -67391,7 +67943,11 @@
               "type": "string",
               "x-client-inline-scalar": true
             },
-            "description": "List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request."
+            "description": "List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request.",
+            "example": [
+              "openai",
+              "anthropic"
+            ]
           },
           "options": {
             "description": "Provider-specific options keyed by provider slug. The provider segment is case-insensitive; an endpoint tag after \u0060/\u0060 must match the endpoint slug exactly. Only options for the matched provider are forwarded; the rest are ignored. Unrecognized keys are silently dropped.",
@@ -67406,7 +67962,11 @@
               "type": "string",
               "x-client-inline-scalar": true
             },
-            "description": "An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message."
+            "description": "An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message.",
+            "example": [
+              "openai",
+              "anthropic"
+            ]
           },
           "preferred_max_latency": {
             "description": "Preferred maximum latency (in seconds). Can be a number (applies to p50) or an object with percentile-specific cutoffs. Endpoints above the threshold(s) may still be used, but are deprioritized in routing. When using fallback models, this may cause a fallback model to be used instead of the primary model if it meets the threshold.",
@@ -69678,7 +70238,13 @@
             "items": {
               "$ref": "#/components/schemas/ResponsesContextManagement"
             },
-            "description": "Server-side context management (compaction). Supported for OpenAI models served by OpenAI or Azure, which return \u0060compaction\u0060 output items. Providers translated to another API format drop it. Replay returned \u0060compaction\u0060 items in \u0060input\u0060 on later turns."
+            "description": "Server-side context management (compaction). Supported for OpenAI models served by OpenAI or Azure, which return \u0060compaction\u0060 output items. Providers translated to another API format drop it. Replay returned \u0060compaction\u0060 items in \u0060input\u0060 on later turns.",
+            "example": [
+              {
+                "compact_threshold": 200000,
+                "type": "compaction"
+              }
+            ]
           },
           "debug": {
             "description": "Debug options for inspecting request transformations (streaming only)",
@@ -75190,7 +75756,10 @@
               "pattern": "^[a-f0-9]{64}$",
               "type": "string"
             },
-            "description": "Optional allowlist of OpenRouter API key hashes (\u0060api_keys.hash\u0060) that may use this credential. \u0060null\u0060 clears the restriction. Must contain at least one hash if provided. Hashes that do not belong to your account return a 400; for a credential pinned to a workspace, so do hashes of API keys outside that workspace, unless the credential already lists them (a listed key that has since moved to another workspace stays listed and can be written back)."
+            "description": "Optional allowlist of OpenRouter API key hashes (\u0060api_keys.hash\u0060) that may use this credential. \u0060null\u0060 clears the restriction. Must contain at least one hash if provided. Hashes that do not belong to your account return a 400; for a credential pinned to a workspace, so do hashes of API keys outside that workspace, unless the credential already lists them (a listed key that has since moved to another workspace stays listed and can be written back).",
+            "example": [
+              "f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943"
+            ]
           },
           "allowed_models": {
             "maxItems": 100,
@@ -75444,7 +76013,10 @@
             "items": {
               "$ref": "#/components/schemas/GuardrailDataRegion"
             },
-            "description": "Data regions through which requests governed by this guardrail must arrive. \u0060global\u0060 is https://openrouter.ai, \u0060europe\u0060 is https://eu.openrouter.ai, and \u0060us\u0060 is https://us.openrouter.ai. Requests arriving through any other region are rejected. \u0060null\u0060 leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value. An empty array is rejected."
+            "description": "Data regions through which requests governed by this guardrail must arrive. \u0060global\u0060 is https://openrouter.ai, \u0060europe\u0060 is https://eu.openrouter.ai, and \u0060us\u0060 is https://us.openrouter.ai. Requests arriving through any other region are rejected. \u0060null\u0060 leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value. An empty array is rejected.",
+            "example": [
+              "europe"
+            ]
           },
           "allowed_models": {
             "minItems": 1,
@@ -75455,7 +76027,10 @@
             "items": {
               "type": "string"
             },
-            "description": "Array of model identifiers (slug or canonical_slug accepted)"
+            "description": "Array of model identifiers (slug or canonical_slug accepted)",
+            "example": [
+              "openai/gpt-5.2"
+            ]
           },
           "allowed_providers": {
             "minItems": 1,
@@ -75466,7 +76041,12 @@
             "items": {
               "type": "string"
             },
-            "description": "New list of allowed provider IDs"
+            "description": "New list of allowed provider IDs",
+            "example": [
+              "openai",
+              "anthropic",
+              "deepseek"
+            ]
           },
           "content_filter_builtins": {
             "type": [
@@ -75476,7 +76056,13 @@
             "items": {
               "$ref": "#/components/schemas/ContentFilterBuiltinEntryInput"
             },
-            "description": "Builtin content filters to apply. Set to null to remove. Every builtin slug supports \u0022block\u0022, \u0022redact\u0022, and the detect-only \u0022flag\u0022 action."
+            "description": "Builtin content filters to apply. Set to null to remove. Every builtin slug supports \u0022block\u0022, \u0022redact\u0022, and the detect-only \u0022flag\u0022 action.",
+            "example": [
+              {
+                "action": "block",
+                "slug": "regex-prompt-injection"
+              }
+            ]
           },
           "content_filters": {
             "type": [
@@ -75536,8 +76122,8 @@
               "boolean"
             ],
             "description": "Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforce_zdr_other instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.",
-            "example": true,
-            "deprecated": true
+            "deprecated": true,
+            "example": true
           },
           "enforce_zdr_anthropic": {
             "type": [
@@ -75588,7 +76174,10 @@
             "items": {
               "type": "string"
             },
-            "description": "Array of model identifiers to exclude from routing (slug or canonical_slug accepted)"
+            "description": "Array of model identifiers to exclude from routing (slug or canonical_slug accepted)",
+            "example": [
+              "openai/gpt-4o-mini"
+            ]
           },
           "ignored_providers": {
             "minItems": 1,
@@ -75599,7 +76188,10 @@
             "items": {
               "type": "string"
             },
-            "description": "List of provider IDs to exclude from routing"
+            "description": "List of provider IDs to exclude from routing",
+            "example": [
+              "azure"
+            ]
           },
           "include_byok_in_budgets": {
             "type": "boolean",
@@ -76276,7 +76868,11 @@
             "items": {
               "$ref": "#/components/schemas/UpdateWorkspaceRequestDisabledServerToolsItem"
             },
-            "description": "OpenRouter server tools that requests in this workspace may not invoke. Requests naming a disabled tool are rejected with 403. An empty array or null clears the list."
+            "description": "OpenRouter server tools that requests in this workspace may not invoke. Requests naming a disabled tool are rejected with 403. An empty array or null clears the list.",
+            "example": [
+              "openrouter:web_search",
+              "openrouter:bash"
+            ]
           },
           "io_logging_api_key_ids": {
             "type": [
@@ -77137,6 +77733,142 @@
           "is_byok": false
         }
       },
+      "VideoMetadata": {
+        "required": [
+          "duration_seconds",
+          "width",
+          "height",
+          "has_audio"
+        ],
+        "type": "object",
+        "properties": {
+          "duration_seconds": {
+            "type": "number",
+            "format": "double"
+          },
+          "has_audio": {
+            "type": "boolean"
+          },
+          "height": {
+            "type": "number",
+            "format": "double"
+          },
+          "source_fps": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "width": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": {},
+        "description": "Metadata your app read from the video.",
+        "example": {
+          "duration_seconds": 12,
+          "has_audio": true,
+          "height": 1080,
+          "source_fps": 30,
+          "width": 1920
+        }
+      },
+      "VideoMetadataCallItem": {
+        "required": [
+          "type",
+          "call_id",
+          "execution"
+        ],
+        "type": "object",
+        "properties": {
+          "call_id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "execution": {
+            "$ref": "#/components/schemas/ClientExecution"
+          },
+          "id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "type": {
+            "$ref": "#/components/schemas/VideoMetadataCallType"
+          },
+          "video_id": {
+            "minLength": 1,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Your own identifier for the video. It is never resolved by OpenRouter or OpenAI.",
+            "example": "checkout"
+          }
+        },
+        "additionalProperties": {},
+        "description": "A replayed request from the model for the metadata of a video.",
+        "example": {
+          "call_id": "call_meta",
+          "execution": "client",
+          "id": "vmc_123",
+          "type": "video_metadata_call",
+          "video_id": "checkout"
+        }
+      },
+      "VideoMetadataCallOutputItem": {
+        "required": [
+          "type",
+          "call_id",
+          "execution",
+          "output"
+        ],
+        "type": "object",
+        "properties": {
+          "call_id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "execution": {
+            "$ref": "#/components/schemas/ClientExecution"
+          },
+          "id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "output": {
+            "$ref": "#/components/schemas/VideoMetadataCallOutputItemOutput"
+          },
+          "type": {
+            "$ref": "#/components/schemas/VideoMetadataCallOutputType"
+          }
+        },
+        "additionalProperties": {},
+        "description": "Your answer to a \u0060video_metadata_call\u0060, matched by \u0060call_id\u0060.",
+        "example": {
+          "call_id": "call_meta",
+          "execution": "client",
+          "output": {
+            "duration_seconds": 12,
+            "has_audio": true,
+            "height": 1080,
+            "source_fps": 30,
+            "width": 1920
+          },
+          "type": "video_metadata_call_output"
+        }
+      },
       "VideoModel": {
         "required": [
           "id",
@@ -77587,6 +78319,239 @@
               "upscale_factor": null
             }
           ]
+        }
+      },
+      "VideoReadCallItem": {
+        "required": [
+          "type",
+          "call_id",
+          "execution",
+          "status",
+          "start_seconds",
+          "end_seconds",
+          "modalities"
+        ],
+        "type": "object",
+        "properties": {
+          "call_id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "compression": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "end_seconds": {
+            "type": "number",
+            "format": "double"
+          },
+          "execution": {
+            "$ref": "#/components/schemas/ClientExecution"
+          },
+          "frames": {
+            "description": "How to sample frames: crop in source pixels first, then resize to \u0060size\u0060.",
+            "$ref": "#/components/schemas/VideoReadFrames"
+          },
+          "id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "modalities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VideoReadCallItemModalitiesItem"
+            }
+          },
+          "start_seconds": {
+            "type": "number",
+            "format": "double"
+          },
+          "status": {
+            "$ref": "#/components/schemas/VideoReadCallItemStatus"
+          },
+          "type": {
+            "$ref": "#/components/schemas/VideoReadCallType"
+          },
+          "video_id": {
+            "minLength": 1,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Your own identifier for the video. It is never resolved by OpenRouter or OpenAI.",
+            "example": "checkout"
+          }
+        },
+        "additionalProperties": {},
+        "description": "A replayed request from the model for frames or audio. Send every field back unchanged, including \u0060compression\u0060.",
+        "example": {
+          "call_id": "call_123",
+          "compression": 0.05,
+          "end_seconds": 3,
+          "execution": "client",
+          "frames": {
+            "fps": 2,
+            "size": {
+              "height": 432,
+              "width": 768
+            }
+          },
+          "id": "vrc_123",
+          "modalities": [
+            "frames",
+            "audio"
+          ],
+          "start_seconds": 1,
+          "status": "completed",
+          "type": "video_read_call",
+          "video_id": "checkout"
+        }
+      },
+      "VideoReadCallOutputItem": {
+        "required": [
+          "type",
+          "call_id",
+          "execution",
+          "status",
+          "output"
+        ],
+        "type": "object",
+        "properties": {
+          "call_id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "execution": {
+            "$ref": "#/components/schemas/ClientExecution"
+          },
+          "id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "output": {
+            "$ref": "#/components/schemas/VideoReadCallOutputItemOutput"
+          },
+          "status": {
+            "$ref": "#/components/schemas/CompletedStatus"
+          },
+          "type": {
+            "$ref": "#/components/schemas/VideoReadCallOutputType"
+          }
+        },
+        "additionalProperties": {},
+        "description": "Your answer to a \u0060video_read_call\u0060, matched by \u0060call_id\u0060.",
+        "example": {
+          "call_id": "call_123",
+          "execution": "client",
+          "output": {
+            "frames": [
+              {
+                "image_url": "data:image/jpeg;base64,/9j/4AAQ",
+                "timestamp_seconds": 1
+              }
+            ]
+          },
+          "status": "completed",
+          "type": "video_read_call_output"
+        }
+      },
+      "VideoReadFrames": {
+        "required": [
+          "fps"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "crop": {
+            "$ref": "#/components/schemas/VideoReadFramesCrop"
+          },
+          "fps": {
+            "type": "number",
+            "format": "double"
+          },
+          "size": {
+            "$ref": "#/components/schemas/VideoReadFramesSize"
+          }
+        },
+        "additionalProperties": {},
+        "description": "How to sample frames: crop in source pixels first, then resize to \u0060size\u0060.",
+        "example": {
+          "fps": 2,
+          "size": {
+            "height": 432,
+            "width": 768
+          }
+        }
+      },
+      "VideoReadResult": {
+        "type": "object",
+        "properties": {
+          "audio": {
+            "$ref": "#/components/schemas/VideoReadResultAudio"
+          },
+          "frames": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/VideoReadResultFramesItem"
+            }
+          },
+          "prompt_cache_breakpoint": {
+            "description": "Marks an explicit prompt-cache boundary on this content block (OpenAI-style). Everything through the block carrying this marker is part of the candidate cached prefix. Supported natively by OpenAI GPT-5.6 and newer; on providers that use Anthropic-style \u0060cache_control\u0060, OpenRouter converts the marker to that format automatically. \u0060ttl\u0060 (\u002230m\u0022 or \u002212h\u0022) overrides the request-level \u0060prompt_cache_options.ttl\u0060 for this boundary; 12h writes bill at the higher cache-write rate.",
+            "$ref": "#/components/schemas/PromptCacheBreakpoint"
+          }
+        },
+        "additionalProperties": {},
+        "description": "Frames as PNG or JPEG data URLs in timestamp order, and audio as one WAV or M4A data URL.",
+        "example": {
+          "audio": {
+            "audio_url": "data:audio/wav;base64,UklGRg==",
+            "start_seconds": 1
+          },
+          "frames": [
+            {
+              "image_url": "data:image/jpeg;base64,/9j/4AAQ",
+              "timestamp_seconds": 1
+            }
+          ]
+        }
+      },
+      "VideoReadTool": {
+        "required": [
+          "type",
+          "execution"
+        ],
+        "type": "object",
+        "properties": {
+          "execution": {
+            "$ref": "#/components/schemas/ClientExecution"
+          },
+          "type": {
+            "$ref": "#/components/schemas/VideoReadType"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Lets GPT-6.3 Astra ask your app for frames and audio from a video you reference with \u0060input_video_reference\u0060. Supply it once.",
+        "example": {
+          "execution": "client",
+          "type": "video_read"
         }
       },
       "WebFetchEngineEnum": {
@@ -78804,6 +79769,9 @@
           },
           {
             "$ref": "#/components/schemas/ClockTool"
+          },
+          {
+            "$ref": "#/components/schemas/VideoReadTool"
           }
         ]
       },
@@ -78868,6 +79836,8 @@
             "reasoning": "#/components/schemas/OutputItemReasoning",
             "reasoning_deadline": "#/components/schemas/ReasoningDeadlineItem",
             "tool_search_call": "#/components/schemas/OutputItemToolSearchCall",
+            "video_metadata_call": "#/components/schemas/OutputItemVideoMetadataCall",
+            "video_read_call": "#/components/schemas/OutputItemVideoReadCall",
             "web_search_call": "#/components/schemas/OutputItemWebSearchCall"
           }
         },
@@ -78891,7 +79861,9 @@
             "mcp_list_tools": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemMcpListTools",
             "mcp_call": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemMcpCall",
             "mcp_approval_request": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemMcpApprovalRequest",
-            "tool_search_call": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemToolSearchCall"
+            "tool_search_call": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemToolSearchCall",
+            "video_metadata_call": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemVideoMetadataCall",
+            "video_read_call": "#/components/schemas/AlignmentResponsesRejectedItemOutputItemVideoReadCall"
           }
         },
         "x-client-original-tagged-union": {
@@ -78949,6 +79921,12 @@
             },
             {
               "$ref": "#/components/schemas/OutputItemToolSearchCall"
+            },
+            {
+              "$ref": "#/components/schemas/OutputItemVideoMetadataCall"
+            },
+            {
+              "$ref": "#/components/schemas/OutputItemVideoReadCall"
             }
           ],
           "x-client-original-discriminator": {
@@ -78971,6 +79949,8 @@
               "reasoning": "#/components/schemas/OutputItemReasoning",
               "reasoning_deadline": "#/components/schemas/ReasoningDeadlineItem",
               "tool_search_call": "#/components/schemas/OutputItemToolSearchCall",
+              "video_metadata_call": "#/components/schemas/OutputItemVideoMetadataCall",
+              "video_read_call": "#/components/schemas/OutputItemVideoReadCall",
               "web_search_call": "#/components/schemas/OutputItemWebSearchCall"
             }
           },
@@ -78994,7 +79974,9 @@
               "mcp_list_tools": "#/components/schemas/OutputItemMcpListTools",
               "mcp_call": "#/components/schemas/OutputItemMcpCall",
               "mcp_approval_request": "#/components/schemas/OutputItemMcpApprovalRequest",
-              "tool_search_call": "#/components/schemas/OutputItemToolSearchCall"
+              "tool_search_call": "#/components/schemas/OutputItemToolSearchCall",
+              "video_metadata_call": "#/components/schemas/OutputItemVideoMetadataCall",
+              "video_read_call": "#/components/schemas/OutputItemVideoReadCall"
             }
           }
         },
@@ -79536,7 +80518,8 @@
             "apply_patch": "#/components/schemas/BaseResponsesResultToolsItemApplyPatchServerTool",
             "custom": "#/components/schemas/BaseResponsesResultToolsItemCustomTool",
             "namespace": "#/components/schemas/BaseResponsesResultToolsItemNamespaceTool",
-            "clock": "#/components/schemas/BaseResponsesResultToolsItemClockTool"
+            "clock": "#/components/schemas/BaseResponsesResultToolsItemClockTool",
+            "video_read": "#/components/schemas/BaseResponsesResultToolsItemVideoReadTool"
           }
         },
         "x-client-original-tagged-union": {
@@ -79588,6 +80571,9 @@
             },
             {
               "$ref": "#/components/schemas/ClockTool"
+            },
+            {
+              "$ref": "#/components/schemas/VideoReadTool"
             }
           ],
           "discriminator": {
@@ -79608,7 +80594,8 @@
               "apply_patch": "#/components/schemas/ApplyPatchServerTool",
               "custom": "#/components/schemas/CustomTool",
               "namespace": "#/components/schemas/NamespaceTool",
-              "clock": "#/components/schemas/ClockTool"
+              "clock": "#/components/schemas/ClockTool",
+              "video_read": "#/components/schemas/VideoReadTool"
             }
           }
         },
@@ -80002,7 +80989,10 @@
             "type": "null"
           }
         ],
-        "description": "Stop sequences (up to 4)"
+        "description": "Stop sequences (up to 4)",
+        "example": [
+          "\n"
+        ]
       },
       "ChatSystemMessageConfigurationUpdate": {
         "required": [
@@ -80190,7 +81180,10 @@
             "items": {
               "type": "string"
             },
-            "description": "Optional allowlist of OpenRouter API key hashes (\u0060api_keys.hash\u0060) that may use this credential. \u0060null\u0060 means no restriction. Keys newly added to a credential pinned to a workspace must be in that workspace; a listed key that has since moved to another workspace stays listed."
+            "description": "Optional allowlist of OpenRouter API key hashes (\u0060api_keys.hash\u0060) that may use this credential. \u0060null\u0060 means no restriction. Keys newly added to a credential pinned to a workspace must be in that workspace; a listed key that has since moved to another workspace stays listed.",
+            "example": [
+              "f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943"
+            ]
           },
           "allowed_models": {
             "maxItems": 100,
@@ -80346,7 +81339,10 @@
             "items": {
               "$ref": "#/components/schemas/GuardrailDataRegion"
             },
-            "description": "Data regions through which requests governed by this guardrail must arrive. \u0060global\u0060 is https://openrouter.ai, \u0060europe\u0060 is https://eu.openrouter.ai, and \u0060us\u0060 is https://us.openrouter.ai. Requests arriving through any other region are rejected. \u0060null\u0060 leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value."
+            "description": "Data regions through which requests governed by this guardrail must arrive. \u0060global\u0060 is https://openrouter.ai, \u0060europe\u0060 is https://eu.openrouter.ai, and \u0060us\u0060 is https://us.openrouter.ai. Requests arriving through any other region are rejected. \u0060null\u0060 leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value.",
+            "example": [
+              "europe"
+            ]
           },
           "allowed_models": {
             "type": [
@@ -80356,7 +81352,12 @@
             "items": {
               "type": "string"
             },
-            "description": "Array of model canonical_slugs (immutable identifiers)"
+            "description": "Array of model canonical_slugs (immutable identifiers)",
+            "example": [
+              "openai/gpt-5.2-20251211",
+              "anthropic/claude-4.5-opus-20251124",
+              "deepseek/deepseek-r1-0528:free"
+            ]
           },
           "allowed_providers": {
             "type": [
@@ -80366,7 +81367,12 @@
             "items": {
               "type": "string"
             },
-            "description": "List of allowed provider IDs"
+            "description": "List of allowed provider IDs",
+            "example": [
+              "openai",
+              "anthropic",
+              "google"
+            ]
           },
           "content_filter_builtins": {
             "type": [
@@ -80376,7 +81382,14 @@
             "items": {
               "$ref": "#/components/schemas/ContentFilterBuiltinEntry"
             },
-            "description": "Builtin content filters applied to requests. Includes PII detectors and the regex-based prompt injection detector."
+            "description": "Builtin content filters applied to requests. Includes PII detectors and the regex-based prompt injection detector.",
+            "example": [
+              {
+                "action": "redact",
+                "label": "[EMAIL]",
+                "slug": "email"
+              }
+            ]
           },
           "content_filters": {
             "type": [
@@ -80386,7 +81399,15 @@
             "items": {
               "$ref": "#/components/schemas/ContentFilterReadEntry"
             },
-            "description": "Custom regex content filters applied to request messages"
+            "description": "Custom regex content filters applied to request messages",
+            "example": [
+              {
+                "action": "redact",
+                "is_enforced": true,
+                "label": "[API_KEY]",
+                "pattern": "\\b(sk-[a-zA-Z0-9]{48})\\b"
+              }
+            ]
           },
           "created_at": {
             "type": "string",
@@ -80439,8 +81460,8 @@
               "boolean"
             ],
             "description": "Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforce_zdr_other instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.",
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           },
           "enforce_zdr_anthropic": {
             "type": [
@@ -80496,7 +81517,10 @@
             "items": {
               "type": "string"
             },
-            "description": "Array of model canonical_slugs to exclude from routing"
+            "description": "Array of model canonical_slugs to exclude from routing",
+            "example": [
+              "openai/gpt-4o-mini-2024-07-18"
+            ]
           },
           "ignored_providers": {
             "type": [
@@ -80506,7 +81530,10 @@
             "items": {
               "type": "string"
             },
-            "description": "List of provider IDs to exclude from routing"
+            "description": "List of provider IDs to exclude from routing",
+            "example": [
+              "azure"
+            ]
           },
           "include_byok_in_budgets": {
             "type": "boolean",
@@ -80985,6 +82012,16 @@
         ],
         "description": "A plain string, or a JSON object or array of structured guidance."
       },
+      "DecisionsEvidenceSourcePathItem": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      },
       "DecisionsNoulQuestionCriteriaFalse": {
         "anyOf": [
           {
@@ -81069,7 +82106,11 @@
               "type": "string",
               "x-client-inline-scalar": true
             },
-            "description": "List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request."
+            "description": "List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request.",
+            "example": [
+              "openai",
+              "anthropic"
+            ]
           },
           "max_price": {
             "$ref": "#/components/schemas/ProviderPreferencesMaxPrice"
@@ -81083,7 +82124,11 @@
               "type": "string",
               "x-client-inline-scalar": true
             },
-            "description": "List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request."
+            "description": "List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request.",
+            "example": [
+              "openai",
+              "anthropic"
+            ]
           },
           "options": {
             "description": "Provider-specific options keyed by provider slug. The provider segment is case-insensitive; an endpoint tag after \u0060/\u0060 must match the endpoint slug exactly. Only options for the matched provider are forwarded; the rest are ignored. Unrecognized keys are silently dropped.",
@@ -81098,7 +82143,11 @@
               "type": "string",
               "x-client-inline-scalar": true
             },
-            "description": "An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message."
+            "description": "An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message.",
+            "example": [
+              "openai",
+              "anthropic"
+            ]
           },
           "preferred_max_latency": {
             "description": "Preferred maximum latency (in seconds). Can be a number (applies to p50) or an object with percentile-specific cutoffs. Endpoints above the threshold(s) may still be used, but are deprioritized in routing. When using fallback models, this may cause a fallback model to be used instead of the primary model if it meets the threshold.",
@@ -81502,7 +82551,11 @@
               "type": "string",
               "x-client-inline-scalar": true
             },
-            "description": "List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request."
+            "description": "List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request.",
+            "example": [
+              "openai",
+              "anthropic"
+            ]
           },
           "max_price": {
             "$ref": "#/components/schemas/ProviderPreferencesMaxPrice"
@@ -81516,7 +82569,11 @@
               "type": "string",
               "x-client-inline-scalar": true
             },
-            "description": "List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request."
+            "description": "List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request.",
+            "example": [
+              "openai",
+              "anthropic"
+            ]
           },
           "options": {
             "description": "Provider-specific options keyed by provider slug. The provider segment is case-insensitive; an endpoint tag after \u0060/\u0060 must match the endpoint slug exactly. Only options for the matched provider are forwarded; the rest are ignored. Unrecognized keys are silently dropped.",
@@ -81531,7 +82588,11 @@
               "type": "string",
               "x-client-inline-scalar": true
             },
-            "description": "An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message."
+            "description": "An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message.",
+            "example": [
+              "openai",
+              "anthropic"
+            ]
           },
           "preferred_max_latency": {
             "description": "Preferred maximum latency (in seconds). Can be a number (applies to p50) or an object with percentile-specific cutoffs. Endpoints above the threshold(s) may still be used, but are deprioritized in routing. When using fallback models, this may cause a fallback model to be used instead of the primary model if it meets the threshold.",
@@ -82179,7 +83240,11 @@
               "type": "string",
               "x-client-inline-scalar": true
             },
-            "description": "List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request."
+            "description": "List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request.",
+            "example": [
+              "openai",
+              "anthropic"
+            ]
           },
           "max_price": {
             "$ref": "#/components/schemas/ProviderPreferencesMaxPrice"
@@ -82193,7 +83258,11 @@
               "type": "string",
               "x-client-inline-scalar": true
             },
-            "description": "List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request."
+            "description": "List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request.",
+            "example": [
+              "openai",
+              "anthropic"
+            ]
           },
           "options": {
             "description": "Provider-specific options keyed by provider slug. The provider segment is case-insensitive; an endpoint tag after \u0060/\u0060 must match the endpoint slug exactly. Only options for the matched provider are forwarded; the rest are ignored. Unrecognized keys are silently dropped.",
@@ -82208,7 +83277,11 @@
               "type": "string",
               "x-client-inline-scalar": true
             },
-            "description": "An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message."
+            "description": "An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message.",
+            "example": [
+              "openai",
+              "anthropic"
+            ]
           },
           "preferred_max_latency": {
             "description": "Preferred maximum latency (in seconds). Can be a number (applies to p50) or an object with percentile-specific cutoffs. Endpoints above the threshold(s) may still be used, but are deprioritized in routing. When using fallback models, this may cause a fallback model to be used instead of the primary model if it meets the threshold.",
@@ -82441,7 +83514,10 @@
             "items": {
               "type": "string"
             },
-            "description": "Optional allowlist of OpenRouter API key hashes (\u0060api_keys.hash\u0060) that may use this credential. \u0060null\u0060 means no restriction. Keys newly added to a credential pinned to a workspace must be in that workspace; a listed key that has since moved to another workspace stays listed."
+            "description": "Optional allowlist of OpenRouter API key hashes (\u0060api_keys.hash\u0060) that may use this credential. \u0060null\u0060 means no restriction. Keys newly added to a credential pinned to a workspace must be in that workspace; a listed key that has since moved to another workspace stays listed.",
+            "example": [
+              "f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943"
+            ]
           },
           "allowed_models": {
             "maxItems": 100,
@@ -82597,7 +83673,10 @@
             "items": {
               "$ref": "#/components/schemas/GuardrailDataRegion"
             },
-            "description": "Data regions through which requests governed by this guardrail must arrive. \u0060global\u0060 is https://openrouter.ai, \u0060europe\u0060 is https://eu.openrouter.ai, and \u0060us\u0060 is https://us.openrouter.ai. Requests arriving through any other region are rejected. \u0060null\u0060 leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value."
+            "description": "Data regions through which requests governed by this guardrail must arrive. \u0060global\u0060 is https://openrouter.ai, \u0060europe\u0060 is https://eu.openrouter.ai, and \u0060us\u0060 is https://us.openrouter.ai. Requests arriving through any other region are rejected. \u0060null\u0060 leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value.",
+            "example": [
+              "europe"
+            ]
           },
           "allowed_models": {
             "type": [
@@ -82607,7 +83686,12 @@
             "items": {
               "type": "string"
             },
-            "description": "Array of model canonical_slugs (immutable identifiers)"
+            "description": "Array of model canonical_slugs (immutable identifiers)",
+            "example": [
+              "openai/gpt-5.2-20251211",
+              "anthropic/claude-4.5-opus-20251124",
+              "deepseek/deepseek-r1-0528:free"
+            ]
           },
           "allowed_providers": {
             "type": [
@@ -82617,7 +83701,12 @@
             "items": {
               "type": "string"
             },
-            "description": "List of allowed provider IDs"
+            "description": "List of allowed provider IDs",
+            "example": [
+              "openai",
+              "anthropic",
+              "google"
+            ]
           },
           "content_filter_builtins": {
             "type": [
@@ -82627,7 +83716,14 @@
             "items": {
               "$ref": "#/components/schemas/ContentFilterBuiltinEntry"
             },
-            "description": "Builtin content filters applied to requests. Includes PII detectors and the regex-based prompt injection detector."
+            "description": "Builtin content filters applied to requests. Includes PII detectors and the regex-based prompt injection detector.",
+            "example": [
+              {
+                "action": "redact",
+                "label": "[EMAIL]",
+                "slug": "email"
+              }
+            ]
           },
           "content_filters": {
             "type": [
@@ -82637,7 +83733,15 @@
             "items": {
               "$ref": "#/components/schemas/ContentFilterReadEntry"
             },
-            "description": "Custom regex content filters applied to request messages"
+            "description": "Custom regex content filters applied to request messages",
+            "example": [
+              {
+                "action": "redact",
+                "is_enforced": true,
+                "label": "[API_KEY]",
+                "pattern": "\\b(sk-[a-zA-Z0-9]{48})\\b"
+              }
+            ]
           },
           "created_at": {
             "type": "string",
@@ -82690,8 +83794,8 @@
               "boolean"
             ],
             "description": "Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforce_zdr_other instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.",
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           },
           "enforce_zdr_anthropic": {
             "type": [
@@ -82747,7 +83851,10 @@
             "items": {
               "type": "string"
             },
-            "description": "Array of model canonical_slugs to exclude from routing"
+            "description": "Array of model canonical_slugs to exclude from routing",
+            "example": [
+              "openai/gpt-4o-mini-2024-07-18"
+            ]
           },
           "ignored_providers": {
             "type": [
@@ -82757,7 +83864,10 @@
             "items": {
               "type": "string"
             },
-            "description": "List of provider IDs to exclude from routing"
+            "description": "List of provider IDs to exclude from routing",
+            "example": [
+              "azure"
+            ]
           },
           "include_byok_in_budgets": {
             "type": "boolean",
@@ -83477,6 +84587,9 @@
           "inocloud": {
             "$ref": "#/components/schemas/ImageGenerationProviderPreferencesOptionsInocloud"
           },
+          "inworld": {
+            "$ref": "#/components/schemas/ImageGenerationProviderPreferencesOptionsInworld"
+          },
           "io-net": {
             "$ref": "#/components/schemas/ImageGenerationProviderPreferencesOptionsIoNet"
           },
@@ -83699,6 +84812,9 @@
           "streamlake": {
             "$ref": "#/components/schemas/ImageGenerationProviderPreferencesOptionsStreamlake"
           },
+          "subquadratic": {
+            "$ref": "#/components/schemas/ImageGenerationProviderPreferencesOptionsSubquadratic"
+          },
           "switchpoint": {
             "$ref": "#/components/schemas/ImageGenerationProviderPreferencesOptionsSwitchpoint"
           },
@@ -83820,6 +84936,9 @@
           },
           {
             "$ref": "#/components/schemas/InputVideo"
+          },
+          {
+            "$ref": "#/components/schemas/InputVideoReference"
           }
         ],
         "discriminator": {
@@ -83829,7 +84948,8 @@
             "input_image": "#/components/schemas/InputMessageItemContentItemOneOf2",
             "input_file": "#/components/schemas/InputFile",
             "input_audio": "#/components/schemas/InputAudio",
-            "input_video": "#/components/schemas/InputVideo"
+            "input_video": "#/components/schemas/InputVideo",
+            "input_video_reference": "#/components/schemas/InputVideoReference"
           }
         }
       },
@@ -84031,6 +85151,18 @@
           },
           {
             "$ref": "#/components/schemas/ToolSearchOutputItem"
+          },
+          {
+            "$ref": "#/components/schemas/VideoMetadataCallItem"
+          },
+          {
+            "$ref": "#/components/schemas/VideoMetadataCallOutputItem"
+          },
+          {
+            "$ref": "#/components/schemas/VideoReadCallItem"
+          },
+          {
+            "$ref": "#/components/schemas/VideoReadCallOutputItem"
           }
         ]
       },
@@ -85264,6 +86396,9 @@
           },
           {
             "$ref": "#/components/schemas/ClockTool"
+          },
+          {
+            "$ref": "#/components/schemas/VideoReadTool"
           }
         ],
         "discriminator": {
@@ -85298,7 +86433,8 @@
             "openrouter:shell": "#/components/schemas/ShellServerToolOpenRouter",
             "openrouter:tool_search": "#/components/schemas/ToolSearchServerTool",
             "openrouter:mcp": "#/components/schemas/McpServerToolOpenRouter",
-            "clock": "#/components/schemas/ClockTool"
+            "clock": "#/components/schemas/ClockTool",
+            "video_read": "#/components/schemas/VideoReadTool"
           }
         }
       },
@@ -85852,6 +86988,9 @@
           },
           {
             "$ref": "#/components/schemas/ClockTool"
+          },
+          {
+            "$ref": "#/components/schemas/VideoReadTool"
           }
         ]
       },
@@ -86069,7 +87208,10 @@
             "items": {
               "type": "string"
             },
-            "description": "Optional allowlist of OpenRouter API key hashes (\u0060api_keys.hash\u0060) that may use this credential. \u0060null\u0060 means no restriction. Keys newly added to a credential pinned to a workspace must be in that workspace; a listed key that has since moved to another workspace stays listed."
+            "description": "Optional allowlist of OpenRouter API key hashes (\u0060api_keys.hash\u0060) that may use this credential. \u0060null\u0060 means no restriction. Keys newly added to a credential pinned to a workspace must be in that workspace; a listed key that has since moved to another workspace stays listed.",
+            "example": [
+              "f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943"
+            ]
           },
           "allowed_models": {
             "maxItems": 100,
@@ -86225,7 +87367,10 @@
             "items": {
               "$ref": "#/components/schemas/GuardrailDataRegion"
             },
-            "description": "Data regions through which requests governed by this guardrail must arrive. \u0060global\u0060 is https://openrouter.ai, \u0060europe\u0060 is https://eu.openrouter.ai, and \u0060us\u0060 is https://us.openrouter.ai. Requests arriving through any other region are rejected. \u0060null\u0060 leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value."
+            "description": "Data regions through which requests governed by this guardrail must arrive. \u0060global\u0060 is https://openrouter.ai, \u0060europe\u0060 is https://eu.openrouter.ai, and \u0060us\u0060 is https://us.openrouter.ai. Requests arriving through any other region are rejected. \u0060null\u0060 leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value.",
+            "example": [
+              "europe"
+            ]
           },
           "allowed_models": {
             "type": [
@@ -86235,7 +87380,12 @@
             "items": {
               "type": "string"
             },
-            "description": "Array of model canonical_slugs (immutable identifiers)"
+            "description": "Array of model canonical_slugs (immutable identifiers)",
+            "example": [
+              "openai/gpt-5.2-20251211",
+              "anthropic/claude-4.5-opus-20251124",
+              "deepseek/deepseek-r1-0528:free"
+            ]
           },
           "allowed_providers": {
             "type": [
@@ -86245,7 +87395,12 @@
             "items": {
               "type": "string"
             },
-            "description": "List of allowed provider IDs"
+            "description": "List of allowed provider IDs",
+            "example": [
+              "openai",
+              "anthropic",
+              "google"
+            ]
           },
           "content_filter_builtins": {
             "type": [
@@ -86255,7 +87410,14 @@
             "items": {
               "$ref": "#/components/schemas/ContentFilterBuiltinEntry"
             },
-            "description": "Builtin content filters applied to requests. Includes PII detectors and the regex-based prompt injection detector."
+            "description": "Builtin content filters applied to requests. Includes PII detectors and the regex-based prompt injection detector.",
+            "example": [
+              {
+                "action": "redact",
+                "label": "[EMAIL]",
+                "slug": "email"
+              }
+            ]
           },
           "content_filters": {
             "type": [
@@ -86265,7 +87427,15 @@
             "items": {
               "$ref": "#/components/schemas/ContentFilterReadEntry"
             },
-            "description": "Custom regex content filters applied to request messages"
+            "description": "Custom regex content filters applied to request messages",
+            "example": [
+              {
+                "action": "redact",
+                "is_enforced": true,
+                "label": "[API_KEY]",
+                "pattern": "\\b(sk-[a-zA-Z0-9]{48})\\b"
+              }
+            ]
           },
           "created_at": {
             "type": "string",
@@ -86318,8 +87488,8 @@
               "boolean"
             ],
             "description": "Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforce_zdr_other instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.",
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           },
           "enforce_zdr_anthropic": {
             "type": [
@@ -86375,7 +87545,10 @@
             "items": {
               "type": "string"
             },
-            "description": "Array of model canonical_slugs to exclude from routing"
+            "description": "Array of model canonical_slugs to exclude from routing",
+            "example": [
+              "openai/gpt-4o-mini-2024-07-18"
+            ]
           },
           "ignored_providers": {
             "type": [
@@ -86385,7 +87558,10 @@
             "items": {
               "type": "string"
             },
-            "description": "List of provider IDs to exclude from routing"
+            "description": "List of provider IDs to exclude from routing",
+            "example": [
+              "azure"
+            ]
           },
           "include_byok_in_budgets": {
             "type": "boolean",
@@ -87206,6 +88382,9 @@
           "inocloud": {
             "$ref": "#/components/schemas/VideoGenerationRequestProviderOptionsInocloud"
           },
+          "inworld": {
+            "$ref": "#/components/schemas/VideoGenerationRequestProviderOptionsInworld"
+          },
           "io-net": {
             "$ref": "#/components/schemas/VideoGenerationRequestProviderOptionsIoNet"
           },
@@ -87428,6 +88607,9 @@
           "streamlake": {
             "$ref": "#/components/schemas/VideoGenerationRequestProviderOptionsStreamlake"
           },
+          "subquadratic": {
+            "$ref": "#/components/schemas/VideoGenerationRequestProviderOptionsSubquadratic"
+          },
           "switchpoint": {
             "$ref": "#/components/schemas/VideoGenerationRequestProviderOptionsSwitchpoint"
           },
@@ -87496,6 +88678,30 @@
             }
           }
         }
+      },
+      "VideoMetadataCallOutputItemOutput": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/VideoMetadata"
+          },
+          {
+            "type": "string",
+            "description": "A short diagnostic for the model when the result could not be produced.",
+            "example": "The video could not be decoded."
+          }
+        ]
+      },
+      "VideoReadCallOutputItemOutput": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/VideoReadResult"
+          },
+          {
+            "type": "string",
+            "description": "A short diagnostic for the model when the result could not be produced.",
+            "example": "The video could not be decoded."
+          }
+        ]
       },
       "WebSearchPluginUserLocation": {
         "required": [
@@ -87874,6 +89080,9 @@
           },
           {
             "$ref": "#/components/schemas/InputVideo"
+          },
+          {
+            "$ref": "#/components/schemas/InputVideoReference"
           }
         ],
         "discriminator": {
@@ -87883,7 +89092,8 @@
             "input_image": "#/components/schemas/EasyInputMessageContentAnyOf1ItemOneOf2",
             "input_file": "#/components/schemas/InputFile",
             "input_audio": "#/components/schemas/InputAudio",
-            "input_video": "#/components/schemas/InputVideo"
+            "input_video": "#/components/schemas/InputVideo",
+            "input_video_reference": "#/components/schemas/InputVideoReference"
           }
         }
       },
@@ -88740,7 +89950,12 @@
             "type": "string"
           }
         ],
-        "description": "Embedding vector as an array of floats or a base64 string"
+        "description": "Embedding vector as an array of floats or a base64 string",
+        "example": [
+          0.0023064255,
+          -0.009327292,
+          0.015797347
+        ]
       },
       "BatchResultResponseBodyAnyOf5Audio": {
         "anyOf": [
@@ -92130,7 +93345,7 @@
           },
           "pathTemplate": {
             "type": "string",
-            "description": "Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}",
+            "description": "Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}",
             "default": "{prefix}/{date}"
           },
           "prefix": {
@@ -92953,7 +94168,11 @@
               "type": "string",
               "x-client-inline-scalar": true
             },
-            "description": "List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request."
+            "description": "List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request.",
+            "example": [
+              "openai",
+              "anthropic"
+            ]
           },
           "only": {
             "type": [
@@ -92964,7 +94183,11 @@
               "type": "string",
               "x-client-inline-scalar": true
             },
-            "description": "List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request."
+            "description": "List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request.",
+            "example": [
+              "openai",
+              "anthropic"
+            ]
           },
           "options": {
             "description": "Provider-specific options keyed by provider slug. The provider segment is case-insensitive; an endpoint tag after \u0060/\u0060 must match the endpoint slug exactly. Only options for the matched provider are forwarded; the rest are ignored. Unrecognized keys are silently dropped.",
@@ -92979,7 +94202,11 @@
               "type": "string",
               "x-client-inline-scalar": true
             },
-            "description": "An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message."
+            "description": "An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message.",
+            "example": [
+              "openai",
+              "anthropic"
+            ]
           },
           "zdr": {
             "type": [
@@ -93014,7 +94241,11 @@
               "type": "string",
               "x-client-inline-scalar": true
             },
-            "description": "List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request."
+            "description": "List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request.",
+            "example": [
+              "openai",
+              "anthropic"
+            ]
           },
           "only": {
             "type": [
@@ -93025,7 +94256,11 @@
               "type": "string",
               "x-client-inline-scalar": true
             },
-            "description": "List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request."
+            "description": "List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request.",
+            "example": [
+              "openai",
+              "anthropic"
+            ]
           },
           "options": {
             "description": "Provider-specific options keyed by provider slug. The provider segment is case-insensitive; an endpoint tag after \u0060/\u0060 must match the endpoint slug exactly. Only options for the matched provider are forwarded; the rest are ignored. Unrecognized keys are silently dropped.",
@@ -93040,7 +94275,11 @@
               "type": "string",
               "x-client-inline-scalar": true
             },
-            "description": "An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message."
+            "description": "An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message.",
+            "example": [
+              "openai",
+              "anthropic"
+            ]
           },
           "zdr": {
             "type": [
@@ -93063,8 +94302,8 @@
             "type": "boolean",
             "description": "Whether the feedback was recorded",
             "default": true,
-            "example": true,
-            "x-client-original-const": true
+            "x-client-original-const": true,
+            "example": true
           }
         }
       },
@@ -93436,7 +94675,11 @@
               "type": "string",
               "x-client-inline-scalar": true
             },
-            "description": "List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request."
+            "description": "List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request.",
+            "example": [
+              "openai",
+              "anthropic"
+            ]
           },
           "only": {
             "type": [
@@ -93447,7 +94690,11 @@
               "type": "string",
               "x-client-inline-scalar": true
             },
-            "description": "List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request."
+            "description": "List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request.",
+            "example": [
+              "openai",
+              "anthropic"
+            ]
           },
           "options": {
             "$ref": "#/components/schemas/VideoGenerationRequestProviderOptions"
@@ -93461,7 +94708,10 @@
               "type": "string",
               "x-client-inline-scalar": true
             },
-            "description": "An ordered list of provider slugs to prefer when choosing an eligible video endpoint. The request is submitted to one endpoint and is not retried on another provider if submission fails."
+            "description": "An ordered list of provider slugs to prefer when choosing an eligible video endpoint. The request is submitted to one endpoint and is not retried on another provider if submission fails.",
+            "example": [
+              "minimax"
+            ]
           },
           "zdr": {
             "type": [
@@ -93496,6 +94746,95 @@
           }
         },
         "description": "Supported upscale factor range for video upscaling models"
+      },
+      "VideoReadFramesCrop": {
+        "required": [
+          "x",
+          "y",
+          "width",
+          "height"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "height": {
+            "type": "number",
+            "format": "double"
+          },
+          "width": {
+            "type": "number",
+            "format": "double"
+          },
+          "x": {
+            "type": "number",
+            "format": "double"
+          },
+          "y": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": {}
+      },
+      "VideoReadFramesSize": {
+        "required": [
+          "width",
+          "height"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "height": {
+            "type": "number",
+            "format": "double"
+          },
+          "width": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": {}
+      },
+      "VideoReadResultAudio": {
+        "required": [
+          "start_seconds",
+          "audio_url"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "audio_url": {
+            "type": "string"
+          },
+          "start_seconds": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": {}
+      },
+      "VideoReadResultFramesItem": {
+        "required": [
+          "timestamp_seconds",
+          "image_url"
+        ],
+        "type": "object",
+        "properties": {
+          "image_url": {
+            "type": "string"
+          },
+          "timestamp_seconds": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": {}
       },
       "ChatAssistantImagesItemImageUrl": {
         "required": [
@@ -96570,8 +97909,8 @@
             "type": "boolean",
             "description": "Confirmation that the API key was deleted",
             "default": true,
-            "example": true,
-            "x-client-original-const": true
+            "x-client-original-const": true,
+            "example": true
           },
           "propagation_seconds": {
             "$ref": "#/components/schemas/DeleteKeys200ResponsePropagationSeconds"
@@ -98253,7 +99592,11 @@
               "type": "string",
               "x-client-inline-scalar": true
             },
-            "description": "List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request."
+            "description": "List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request.",
+            "example": [
+              "openai",
+              "anthropic"
+            ]
           },
           "max_price": {
             "$ref": "#/components/schemas/ProviderPreferencesMaxPrice"
@@ -98267,7 +99610,11 @@
               "type": "string",
               "x-client-inline-scalar": true
             },
-            "description": "List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request."
+            "description": "List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request.",
+            "example": [
+              "openai",
+              "anthropic"
+            ]
           },
           "options": {
             "description": "Provider-specific options keyed by provider slug. The provider segment is case-insensitive; an endpoint tag after \u0060/\u0060 must match the endpoint slug exactly. Only options for the matched provider are forwarded; the rest are ignored. Unrecognized keys are silently dropped.",
@@ -98282,7 +99629,11 @@
               "type": "string",
               "x-client-inline-scalar": true
             },
-            "description": "An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message."
+            "description": "An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message.",
+            "example": [
+              "openai",
+              "anthropic"
+            ]
           },
           "preferred_max_latency": {
             "description": "Preferred maximum latency (in seconds). Can be a number (applies to p50) or an object with percentile-specific cutoffs. Endpoints above the threshold(s) may still be used, but are deprioritized in routing. When using fallback models, this may cause a fallback model to be used instead of the primary model if it meets the threshold.",
@@ -98474,7 +99825,11 @@
               "type": "string",
               "x-client-inline-scalar": true
             },
-            "description": "List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request."
+            "description": "List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request.",
+            "example": [
+              "openai",
+              "anthropic"
+            ]
           },
           "max_price": {
             "$ref": "#/components/schemas/ProviderPreferencesMaxPrice"
@@ -98488,7 +99843,11 @@
               "type": "string",
               "x-client-inline-scalar": true
             },
-            "description": "List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request."
+            "description": "List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request.",
+            "example": [
+              "openai",
+              "anthropic"
+            ]
           },
           "options": {
             "description": "Provider-specific options keyed by provider slug. The provider segment is case-insensitive; an endpoint tag after \u0060/\u0060 must match the endpoint slug exactly. Only options for the matched provider are forwarded; the rest are ignored. Unrecognized keys are silently dropped.",
@@ -98503,7 +99862,11 @@
               "type": "string",
               "x-client-inline-scalar": true
             },
-            "description": "An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message."
+            "description": "An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message.",
+            "example": [
+              "openai",
+              "anthropic"
+            ]
           },
           "preferred_max_latency": {
             "description": "Preferred maximum latency (in seconds). Can be a number (applies to p50) or an object with percentile-specific cutoffs. Endpoints above the threshold(s) may still be used, but are deprioritized in routing. When using fallback models, this may cause a fallback model to be used instead of the primary model if it meets the threshold.",
@@ -98890,7 +100253,8 @@
       },
       "FilesServerToolParameters": {
         "type": "object",
-        "description": "Configuration for the openrouter:files server tool"
+        "description": "Configuration for the openrouter:files server tool",
+        "example": {}
       },
       "ForbiddenResponseOpenrouterMetadataProperty": {
         "type": [
@@ -99410,6 +100774,10 @@
         "type": "object",
         "additionalProperties": {}
       },
+      "ProviderOptionsInworldProperty": {
+        "type": "object",
+        "additionalProperties": {}
+      },
       "ProviderOptionsIoNetProperty": {
         "type": "object",
         "additionalProperties": {}
@@ -99703,6 +101071,10 @@
         "additionalProperties": {}
       },
       "ProviderOptionsStreamlakeProperty": {
+        "type": "object",
+        "additionalProperties": {}
+      },
+      "ProviderOptionsSubquadraticProperty": {
         "type": "object",
         "additionalProperties": {}
       },
@@ -100367,6 +101739,10 @@
         "type": "object",
         "additionalProperties": {}
       },
+      "ImageGenerationProviderPreferencesOptionsInworld": {
+        "type": "object",
+        "additionalProperties": {}
+      },
       "ImageGenerationProviderPreferencesOptionsIoNet": {
         "type": "object",
         "additionalProperties": {}
@@ -100660,6 +102036,10 @@
         "additionalProperties": {}
       },
       "ImageGenerationProviderPreferencesOptionsStreamlake": {
+        "type": "object",
+        "additionalProperties": {}
+      },
+      "ImageGenerationProviderPreferencesOptionsSubquadratic": {
         "type": "object",
         "additionalProperties": {}
       },
@@ -101165,6 +102545,10 @@
         "type": "object",
         "additionalProperties": {}
       },
+      "VideoGenerationRequestProviderOptionsInworld": {
+        "type": "object",
+        "additionalProperties": {}
+      },
       "VideoGenerationRequestProviderOptionsIoNet": {
         "type": "object",
         "additionalProperties": {}
@@ -101458,6 +102842,10 @@
         "additionalProperties": {}
       },
       "VideoGenerationRequestProviderOptionsStreamlake": {
+        "type": "object",
+        "additionalProperties": {}
+      },
+      "VideoGenerationRequestProviderOptionsSubquadratic": {
         "type": "object",
         "additionalProperties": {}
       },
@@ -102163,8 +103551,8 @@
           "is_provisioning_key": {
             "type": "boolean",
             "description": "Whether this is a management key",
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           },
           "label": {
             "type": "string",
@@ -103330,7 +104718,11 @@
             "items": {
               "$ref": "#/components/schemas/ListProviders200ResponseDataItemDatacentersItem"
             },
-            "description": "ISO 3166-1 Alpha-2 country codes of the provider datacenter locations"
+            "description": "ISO 3166-1 Alpha-2 country codes of the provider datacenter locations",
+            "example": [
+              "US",
+              "IE"
+            ]
           },
           "headquarters": {
             "$ref": "#/components/schemas/ListProviders200ResponseDataItemHeadquarters"
@@ -103676,12 +105068,12 @@
           }
         },
         "description": "Legacy rate limit information about a key. Will always return -1.",
+        "deprecated": true,
         "example": {
           "interval": "1h",
           "note": "This field is deprecated and safe to ignore.",
           "requests": 1000
-        },
-        "deprecated": true
+        }
       },
       "List200ResponseDataItemTagsItem": {
         "required": [
@@ -110142,6 +111534,40 @@
           ]
         }
       },
+      "ClientExecution": {
+        "enum": [
+          "client"
+        ],
+        "type": "string",
+        "description": "Where the video is read. Only \u0060client\u0060 is supported: your app reads the frames and audio and returns them.",
+        "example": "client",
+        "x-ms-enum": {
+          "name": "ClientExecution",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "client",
+              "name": "Client"
+            }
+          ]
+        }
+      },
+      "InputVideoReferenceType": {
+        "enum": [
+          "input_video_reference"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "InputVideoReferenceType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "input_video_reference",
+              "name": "InputVideoReference"
+            }
+          ]
+        }
+      },
       "ItemReferenceType": {
         "enum": [
           "item_reference"
@@ -111931,22 +113357,6 @@
           ]
         }
       },
-      "ClientExecution": {
-        "enum": [
-          "client"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "ClientExecution",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "client",
-              "name": "Client"
-            }
-          ]
-        }
-      },
       "OutputItemToolSearchCallStatus": {
         "enum": [
           "in_progress",
@@ -111985,6 +113395,64 @@
             {
               "value": "tool_search_call",
               "name": "ToolSearchCall"
+            }
+          ]
+        }
+      },
+      "VideoMetadataCallType": {
+        "enum": [
+          "video_metadata_call"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "VideoMetadataCallType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "video_metadata_call",
+              "name": "VideoMetadataCall"
+            }
+          ]
+        }
+      },
+      "OutputItemVideoReadCallStatus": {
+        "enum": [
+          "in_progress",
+          "completed",
+          "incomplete"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "OutputItemVideoReadCallStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "in_progress",
+              "name": "InProgress"
+            },
+            {
+              "value": "completed",
+              "name": "Completed"
+            },
+            {
+              "value": "incomplete",
+              "name": "Incomplete"
+            }
+          ]
+        }
+      },
+      "VideoReadCallType": {
+        "enum": [
+          "video_read_call"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "VideoReadCallType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "video_read_call",
+              "name": "VideoReadCall"
             }
           ]
         }
@@ -112671,7 +114139,7 @@
           "Amazon Bedrock",
           "Amazon Nova",
           "Anthropic",
-          "AnyScale",
+          "Anyscale",
           "Arcee AI",
           "AssemblyAI",
           "AtlasCloud",
@@ -112721,6 +114189,7 @@
           "Io Net",
           "Inferact vLLM",
           "Inflection",
+          "Inworld",
           "Juice",
           "KT",
           "LangChain",
@@ -112777,6 +114246,7 @@
           "StepFun",
           "Stealth",
           "StreamLake",
+          "Subquadratic",
           "Switchpoint",
           "Tencent",
           "Tenstorrent",
@@ -112798,8 +114268,8 @@
         ],
         "type": "string",
         "description": "Name of the provider",
-        "example": "OpenAI",
         "x-speakeasy-unknown-values": "allow",
+        "example": "OpenAI",
         "x-ms-enum": {
           "name": "ProviderResponseProviderName",
           "modelAsString": false,
@@ -115411,6 +116881,22 @@
           ]
         }
       },
+      "VideoMetadataCallOutputType": {
+        "enum": [
+          "video_metadata_call_output"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "VideoMetadataCallOutputType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "video_metadata_call_output",
+              "name": "VideoMetadataCallOutput"
+            }
+          ]
+        }
+      },
       "VideoModelDefaultResolution": {
         "enum": [
           "360p",
@@ -116121,6 +117607,85 @@
             {
               "value": "extend",
               "name": "Extend"
+            }
+          ]
+        }
+      },
+      "VideoReadCallItemModalitiesItem": {
+        "enum": [
+          "frames",
+          "audio"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "VideoReadCallItemModalitiesItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "frames",
+              "name": "Frames"
+            },
+            {
+              "value": "audio",
+              "name": "Audio"
+            }
+          ]
+        }
+      },
+      "VideoReadCallItemStatus": {
+        "enum": [
+          "in_progress",
+          "completed",
+          "incomplete"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "VideoReadCallItemStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "in_progress",
+              "name": "InProgress"
+            },
+            {
+              "value": "completed",
+              "name": "Completed"
+            },
+            {
+              "value": "incomplete",
+              "name": "Incomplete"
+            }
+          ]
+        }
+      },
+      "VideoReadCallOutputType": {
+        "enum": [
+          "video_read_call_output"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "VideoReadCallOutputType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "video_read_call_output",
+              "name": "VideoReadCallOutput"
+            }
+          ]
+        }
+      },
+      "VideoReadType": {
+        "enum": [
+          "video_read"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "VideoReadType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "video_read",
+              "name": "VideoRead"
             }
           ]
         }
@@ -123683,6 +125248,7 @@
           "inference-net",
           "infermatic",
           "inflection",
+          "inworld",
           "io-net",
           "ionstream",
           "juice",
@@ -123743,6 +125309,7 @@
           "speechify",
           "stepfun",
           "streamlake",
+          "subquadratic",
           "switchpoint",
           "tencent",
           "tenstorrent",
@@ -124009,6 +125576,10 @@
               "name": "Inflection"
             },
             {
+              "value": "inworld",
+              "name": "Inworld"
+            },
+            {
               "value": "io-net",
               "name": "IoNet"
             },
@@ -124249,6 +125820,10 @@
               "name": "Streamlake"
             },
             {
+              "value": "subquadratic",
+              "name": "Subquadratic"
+            },
+            {
               "value": "switchpoint",
               "name": "Switchpoint"
             },
@@ -124342,7 +125917,9 @@
           "coding",
           "creative",
           "productivity",
-          "entertainment"
+          "entertainment",
+          "business",
+          "developer-tools"
         ],
         "type": "string",
         "description": "Marketplace category group to filter by (e.g. \u0060coding\u0060). Only apps tagged with a subcategory inside this group are returned. Mutually combinable with \u0060subcategory\u0060 \u2014 when both are supplied the \u0060subcategory\u0060 must belong to the \u0060category\u0060 group.",
@@ -124366,6 +125943,14 @@
             {
               "value": "entertainment",
               "name": "Entertainment"
+            },
+            {
+              "value": "business",
+              "name": "Business"
+            },
+            {
+              "value": "developer-tools",
+              "name": "DeveloperTools"
             }
           ]
         }
@@ -124377,16 +125962,25 @@
           "cloud-agent",
           "programming-app",
           "native-app-builder",
+          "agent-framework",
+          "security",
           "creative-writing",
           "video-gen",
           "image-gen",
           "audio-gen",
+          "design",
           "roleplay",
           "game",
           "writing-assistant",
           "general-chat",
           "personal-agent",
-          "legal"
+          "legal",
+          "research",
+          "education",
+          "workflow-automation",
+          "meeting-assistant",
+          "sales-marketing",
+          "customer-support"
         ],
         "type": "string",
         "description": "Marketplace subcategory to filter by (e.g. \u0060cli-agent\u0060). Takes precedence over \u0060category\u0060 for the actual filter; when \u0060category\u0060 is also supplied the pair must be consistent.",
@@ -124416,6 +126010,14 @@
               "name": "NativeAppBuilder"
             },
             {
+              "value": "agent-framework",
+              "name": "AgentFramework"
+            },
+            {
+              "value": "security",
+              "name": "Security"
+            },
+            {
               "value": "creative-writing",
               "name": "CreativeWriting"
             },
@@ -124430,6 +126032,10 @@
             {
               "value": "audio-gen",
               "name": "AudioGen"
+            },
+            {
+              "value": "design",
+              "name": "Design"
             },
             {
               "value": "roleplay",
@@ -124454,6 +126060,30 @@
             {
               "value": "legal",
               "name": "Legal"
+            },
+            {
+              "value": "research",
+              "name": "Research"
+            },
+            {
+              "value": "education",
+              "name": "Education"
+            },
+            {
+              "value": "workflow-automation",
+              "name": "WorkflowAutomation"
+            },
+            {
+              "value": "meeting-assistant",
+              "name": "MeetingAssistant"
+            },
+            {
+              "value": "sales-marketing",
+              "name": "SalesMarketing"
+            },
+            {
+              "value": "customer-support",
+              "name": "CustomerSupport"
             }
           ]
         }
@@ -125323,8 +126953,8 @@
         ],
         "type": "string",
         "description": "Required to delete the default workspace. Deleting it permanently disables the account\u2019s unscoped inference API keys (management/provisioning keys are retained) and its budgets, guardrails, classifiers, and broadcast destinations. Ignored for non-default workspaces.",
-        "example": "false",
         "x-openrouter-type": "boolean",
+        "example": "false",
         "x-ms-enum": {
           "name": "DeleteWorkspaceConfirmDefaultWorkspaceDeletionParameter",
           "modelAsString": false,
@@ -127804,6 +129434,139 @@
           }
         ]
       },
+      "AlignmentResponsesRejectedItemOutputItemVideoMetadataCall": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AlignmentResponsesRejectedItem"
+          },
+          {
+            "required": [
+              "type",
+              "id",
+              "call_id"
+            ],
+            "type": "object",
+            "properties": {
+              "call_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "execution": {
+                "type": "string"
+              },
+              "id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": {
+                "$ref": "#/components/schemas/VideoMetadataCallType"
+              },
+              "video_id": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": {},
+            "description": "The model asks your app for the metadata of a video. Answer with a \u0060video_metadata_call_output\u0060.",
+            "example": {
+              "call_id": "call_meta",
+              "execution": "client",
+              "id": "vmc_123",
+              "type": "video_metadata_call",
+              "video_id": "checkout"
+            }
+          }
+        ]
+      },
+      "AlignmentResponsesRejectedItemOutputItemVideoReadCall": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AlignmentResponsesRejectedItem"
+          },
+          {
+            "required": [
+              "type",
+              "id",
+              "call_id"
+            ],
+            "type": "object",
+            "properties": {
+              "call_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "compression": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "format": "double"
+              },
+              "end_seconds": {
+                "type": "number",
+                "format": "double"
+              },
+              "execution": {
+                "type": "string"
+              },
+              "frames": {
+                "description": "How to sample frames: crop in source pixels first, then resize to \u0060size\u0060.",
+                "$ref": "#/components/schemas/VideoReadFrames"
+              },
+              "id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "modalities": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "start_seconds": {
+                "type": "number",
+                "format": "double"
+              },
+              "status": {
+                "$ref": "#/components/schemas/OutputItemVideoReadCallStatus"
+              },
+              "type": {
+                "$ref": "#/components/schemas/VideoReadCallType"
+              },
+              "video_id": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": {},
+            "description": "The model asks your app for frames or audio from a video. Answer with a \u0060video_read_call_output\u0060, and replay this item unchanged.",
+            "example": {
+              "call_id": "call_123",
+              "compression": 0.05,
+              "end_seconds": 3,
+              "execution": "client",
+              "frames": {
+                "fps": 2,
+                "size": {
+                  "height": 432,
+                  "width": 768
+                }
+              },
+              "id": "vrc_123",
+              "modalities": [
+                "frames",
+                "audio"
+              ],
+              "start_seconds": 1,
+              "status": "completed",
+              "type": "video_read_call",
+              "video_id": "checkout"
+            }
+          }
+        ]
+      },
       "AnthropicDocumentBlockSourceAnthropicBase64PdfSource": {
         "allOf": [
           {
@@ -129037,6 +130800,34 @@
           }
         ]
       },
+      "BaseResponsesResultToolsItemVideoReadTool": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BaseResponsesResultToolsItem"
+          },
+          {
+            "required": [
+              "type",
+              "execution"
+            ],
+            "type": "object",
+            "properties": {
+              "execution": {
+                "$ref": "#/components/schemas/ClientExecution"
+              },
+              "type": {
+                "$ref": "#/components/schemas/VideoReadType"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Lets GPT-6.3 Astra ask your app for frames and audio from a video you reference with \u0060input_video_reference\u0060. Supply it once.",
+            "example": {
+              "execution": "client",
+              "type": "video_read"
+            }
+          }
+        ]
+      },
       "ChatFileAnnotationFileContentItemOneOf1Variant": {
         "allOf": [
           {
@@ -129111,8 +130902,8 @@
                 "minimum": 0,
                 "type": "integer",
                 "description": "Deprecated: Use cost_tier instead. Balances routing between cost and quality on a 0-10 scale. The auto-router ranks models for the classified task type by community spend share, then filters candidates by their average cost per generation for that task. Higher values favor cheaper models: 10 keeps only models around the cheapest 10th percentile, while 0 permits models up to the 90th percentile for cost. Defaults to 9 when no cost setting is provided. It remains supported and retains ceiling behavior, but cost_tier takes precedence when both are provided.",
-                "example": 9,
-                "deprecated": true
+                "deprecated": true,
+                "example": 9
               },
               "cost_tier": {
                 "$ref": "#/components/schemas/AutoRouterPluginCostTier"
@@ -129189,8 +130980,8 @@
                 "minimum": 0,
                 "type": "integer",
                 "description": "Deprecated: Use cost_tier instead. Balances routing between cost and quality on a 0-10 scale. The auto-beta-router ranks models for the classified task type by community spend share, then filters candidates by their average cost per generation for that task. Higher values favor cheaper models: 10 keeps only models around the cheapest 10th percentile, while 0 permits models up to the 90th percentile for cost. Defaults to 9 when no cost setting is provided. It remains supported and retains ceiling behavior, but cost_tier takes precedence when both are provided.",
-                "example": 9,
-                "deprecated": true
+                "deprecated": true,
+                "example": 9
               },
               "cost_tier": {
                 "$ref": "#/components/schemas/AutoBetaRouterPluginCostTier"
@@ -132182,6 +133973,13 @@
                 "type": "number",
                 "format": "double"
               },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/DecisionsEvidence"
+                },
+                "description": "Supporting excerpts for this answer, when available. An empty array means the provider returned no excerpts."
+              },
               "noul": {
                 "type": "number",
                 "format": "double"
@@ -132212,6 +134010,13 @@
                 "type": "number",
                 "format": "double"
               },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/DecisionsEvidence"
+                },
+                "description": "Supporting excerpts for this answer, when available. An empty array means the provider returned no excerpts."
+              },
               "probabilities": {
                 "$ref": "#/components/schemas/DecisionsChoiceAnswerProbabilitiesProperty"
               },
@@ -132237,6 +134042,13 @@
               "confidence": {
                 "type": "number",
                 "format": "double"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/DecisionsEvidence"
+                },
+                "description": "Supporting excerpts for this answer, when available. An empty array means the provider returned no excerpts."
               },
               "legend": {
                 "$ref": "#/components/schemas/DecisionsScoreAnswerLegendProperty"
@@ -140355,8 +142167,8 @@
           "minimum": 0,
           "type": "integer",
           "description": "Deprecated: Use cost_tier instead. Balances routing between cost and quality on a 0-10 scale. The auto-beta-router ranks models for the classified task type by community spend share, then filters candidates by their average cost per generation for that task. Higher values favor cheaper models: 10 keeps only models around the cheapest 10th percentile, while 0 permits models up to the 90th percentile for cost. Defaults to 9 when no cost setting is provided. It remains supported and retains ceiling behavior, but cost_tier takes precedence when both are provided.",
-          "example": 9,
-          "deprecated": true
+          "deprecated": true,
+          "example": 9
         },
         "cost_tier": {
           "$ref": "#/components/schemas/AutoBetaRouterPluginCostTier"
@@ -140420,8 +142232,8 @@
           "minimum": 0,
           "type": "integer",
           "description": "Deprecated: Use cost_tier instead. Balances routing between cost and quality on a 0-10 scale. The auto-router ranks models for the classified task type by community spend share, then filters candidates by their average cost per generation for that task. Higher values favor cheaper models: 10 keeps only models around the cheapest 10th percentile, while 0 permits models up to the 90th percentile for cost. Defaults to 9 when no cost setting is provided. It remains supported and retains ceiling behavior, but cost_tier takes precedence when both are provided.",
-          "example": 9,
-          "deprecated": true
+          "deprecated": true,
+          "example": 9
         },
         "cost_tier": {
           "$ref": "#/components/schemas/AutoRouterPluginCostTier"
@@ -141812,6 +143624,7 @@
         }
       },
       "description": "Streaming chat completion chunk",
+      "x-speakeasy-entity": "ChatStreamChunk",
       "example": {
         "choices": [
           {
@@ -141827,8 +143640,7 @@
         "id": "chatcmpl-123",
         "model": "openai/gpt-4",
         "object": "chat.completion.chunk"
-      },
-      "x-speakeasy-entity": "ChatStreamChunk"
+      }
     },
     "ChatStreamDelta": {
       "type": "object",
@@ -142697,6 +144509,16 @@
         "sequence_number": 1,
         "type": "response.debug"
       }
+    },
+    "DecisionsNativePathSegment": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer"
+        }
+      ]
     },
     "ErrorEvent": {
       "required": [
@@ -143631,7 +145453,8 @@
     },
     "FilesServerToolConfig": {
       "type": "object",
-      "description": "Configuration for the openrouter:files server tool"
+      "description": "Configuration for the openrouter:files server tool",
+      "example": {}
     },
     "FunctionCallArgsDeltaEvent": {
       "required": [
@@ -148752,6 +150575,12 @@
         },
         {
           "$ref": "#/components/schemas/OutputItemToolSearchCall"
+        },
+        {
+          "$ref": "#/components/schemas/OutputItemVideoMetadataCall"
+        },
+        {
+          "$ref": "#/components/schemas/OutputItemVideoReadCall"
         }
       ],
       "x-client-original-discriminator": {
@@ -148774,6 +150603,8 @@
           "reasoning": "#/components/schemas/OutputItemReasoning",
           "reasoning_deadline": "#/components/schemas/ReasoningDeadlineItem",
           "tool_search_call": "#/components/schemas/OutputItemToolSearchCall",
+          "video_metadata_call": "#/components/schemas/OutputItemVideoMetadataCall",
+          "video_read_call": "#/components/schemas/OutputItemVideoReadCall",
           "web_search_call": "#/components/schemas/OutputItemWebSearchCall"
         }
       },
@@ -148797,7 +150628,9 @@
           "mcp_list_tools": "#/components/schemas/OutputItemMcpListTools",
           "mcp_call": "#/components/schemas/OutputItemMcpCall",
           "mcp_approval_request": "#/components/schemas/OutputItemMcpApprovalRequest",
-          "tool_search_call": "#/components/schemas/OutputItemToolSearchCall"
+          "tool_search_call": "#/components/schemas/OutputItemToolSearchCall",
+          "video_metadata_call": "#/components/schemas/OutputItemVideoMetadataCall",
+          "video_read_call": "#/components/schemas/OutputItemVideoReadCall"
         }
       }
     },
@@ -150331,6 +152164,12 @@
         },
         {
           "$ref": "#/components/schemas/OutputItemToolSearchCall"
+        },
+        {
+          "$ref": "#/components/schemas/OutputItemVideoMetadataCall"
+        },
+        {
+          "$ref": "#/components/schemas/OutputItemVideoReadCall"
         }
       ],
       "x-client-original-discriminator": {
@@ -150353,6 +152192,8 @@
           "reasoning": "#/components/schemas/OutputItemReasoning",
           "reasoning_deadline": "#/components/schemas/ReasoningDeadlineItem",
           "tool_search_call": "#/components/schemas/OutputItemToolSearchCall",
+          "video_metadata_call": "#/components/schemas/OutputItemVideoMetadataCall",
+          "video_read_call": "#/components/schemas/OutputItemVideoReadCall",
           "web_search_call": "#/components/schemas/OutputItemWebSearchCall"
         }
       },
@@ -150376,7 +152217,9 @@
           "mcp_list_tools": "#/components/schemas/OutputItemMcpListTools",
           "mcp_call": "#/components/schemas/OutputItemMcpCall",
           "mcp_approval_request": "#/components/schemas/OutputItemMcpApprovalRequest",
-          "tool_search_call": "#/components/schemas/OutputItemToolSearchCall"
+          "tool_search_call": "#/components/schemas/OutputItemToolSearchCall",
+          "video_metadata_call": "#/components/schemas/OutputItemVideoMetadataCall",
+          "video_read_call": "#/components/schemas/OutputItemVideoReadCall"
         }
       }
     },
@@ -150435,6 +152278,12 @@
         },
         {
           "$ref": "#/components/schemas/OutputItemToolSearchCall"
+        },
+        {
+          "$ref": "#/components/schemas/OutputItemVideoMetadataCall"
+        },
+        {
+          "$ref": "#/components/schemas/OutputItemVideoReadCall"
         }
       ],
       "x-client-original-discriminator": {
@@ -150457,6 +152306,8 @@
           "reasoning": "#/components/schemas/OutputItemReasoning",
           "reasoning_deadline": "#/components/schemas/ReasoningDeadlineItem",
           "tool_search_call": "#/components/schemas/OutputItemToolSearchCall",
+          "video_metadata_call": "#/components/schemas/OutputItemVideoMetadataCall",
+          "video_read_call": "#/components/schemas/OutputItemVideoReadCall",
           "web_search_call": "#/components/schemas/OutputItemWebSearchCall"
         }
       },
@@ -150480,7 +152331,9 @@
           "mcp_list_tools": "#/components/schemas/OutputItemMcpListTools",
           "mcp_call": "#/components/schemas/OutputItemMcpCall",
           "mcp_approval_request": "#/components/schemas/OutputItemMcpApprovalRequest",
-          "tool_search_call": "#/components/schemas/OutputItemToolSearchCall"
+          "tool_search_call": "#/components/schemas/OutputItemToolSearchCall",
+          "video_metadata_call": "#/components/schemas/OutputItemVideoMetadataCall",
+          "video_read_call": "#/components/schemas/OutputItemVideoReadCall"
         }
       }
     },
@@ -150931,7 +152784,10 @@
           "type": "null"
         }
       ],
-      "description": "Stop sequences (up to 4)"
+      "description": "Stop sequences (up to 4)",
+      "example": [
+        "\n"
+      ]
     },
     "ServerToolDetailsAllOf2": {
       "type": "object",
@@ -153500,6 +155356,10 @@
       "type": "object",
       "additionalProperties": {}
     },
+    "ProviderOptionsInworld": {
+      "type": "object",
+      "additionalProperties": {}
+    },
     "ProviderOptionsIoNet": {
       "type": "object",
       "additionalProperties": {}
@@ -153793,6 +155653,10 @@
       "additionalProperties": {}
     },
     "ProviderOptionsStreamlake": {
+      "type": "object",
+      "additionalProperties": {}
+    },
+    "ProviderOptionsSubquadratic": {
       "type": "object",
       "additionalProperties": {}
     },
@@ -155636,6 +157500,28 @@
         },
         {
           "$ref": "#/components/schemas/StreamEventsResponseOutputItemAddedItemOneOf18"
+        },
+        {
+          "allOf": [
+            {
+              "description": "An output item from the response",
+              "$ref": "#/components/schemas/OutputItems"
+            },
+            {
+              "$ref": "#/components/schemas/OutputItemVideoMetadataCall"
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "description": "An output item from the response",
+              "$ref": "#/components/schemas/OutputItems"
+            },
+            {
+              "$ref": "#/components/schemas/OutputItemVideoReadCall"
+            }
+          ]
         }
       ]
     },
@@ -155742,6 +157628,28 @@
         },
         {
           "$ref": "#/components/schemas/StreamEventsResponseOutputItemDoneItemOneOf18"
+        },
+        {
+          "allOf": [
+            {
+              "description": "An output item from the response",
+              "$ref": "#/components/schemas/OutputItems"
+            },
+            {
+              "$ref": "#/components/schemas/OutputItemVideoMetadataCall"
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "description": "An output item from the response",
+              "$ref": "#/components/schemas/OutputItems"
+            },
+            {
+              "$ref": "#/components/schemas/OutputItemVideoReadCall"
+            }
+          ]
         }
       ]
     },
@@ -155916,7 +157824,12 @@
           "type": "string"
         }
       ],
-      "description": "Embedding vector as an array of floats or a base64 string"
+      "description": "Embedding vector as an array of floats or a base64 string",
+      "example": [
+        0.0023064255,
+        -0.009327292,
+        0.015797347
+      ]
     },
     "CreateEmbeddingsRequestInputAnyOf6ItemContentItemOneOf1": {
       "required": [
@@ -157818,7 +159731,7 @@
         "Amazon Bedrock",
         "Amazon Nova",
         "Anthropic",
-        "AnyScale",
+        "Anyscale",
         "Arcee AI",
         "AssemblyAI",
         "AtlasCloud",
@@ -157868,6 +159781,7 @@
         "Io Net",
         "Inferact vLLM",
         "Inflection",
+        "Inworld",
         "Juice",
         "KT",
         "LangChain",
@@ -157924,6 +159838,7 @@
         "StepFun",
         "Stealth",
         "StreamLake",
+        "Subquadratic",
         "Switchpoint",
         "Tencent",
         "Tenstorrent",

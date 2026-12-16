@@ -23,5 +23,13 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         #pragma warning disable CS1591
         Entertainment,
         #pragma warning restore CS1591
+        [EnumMember(Value = "business")]
+        #pragma warning disable CS1591
+        Business,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "developer-tools")]
+        #pragma warning disable CS1591
+        DeveloperTools,
+        #pragma warning restore CS1591
     }
 }

@@ -157,6 +157,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("inflection") is { } nullNodeInflection && nullNodeInflection.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Inflection = null;
             if (parseNode.GetChildNode("inocloud") is null) { _explicitNullValueInocloud = default!; _explicitNullProperties?.Remove("inocloud"); }
             else if (parseNode.GetChildNode("inocloud") is { } nullNodeInocloud && nullNodeInocloud.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Inocloud = null;
+            if (parseNode.GetChildNode("inworld") is null) { _explicitNullValueInworld = default!; _explicitNullProperties?.Remove("inworld"); }
+            else if (parseNode.GetChildNode("inworld") is { } nullNodeInworld && nullNodeInworld.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Inworld = null;
             if (parseNode.GetChildNode("io-net") is null) { _explicitNullValueIoNet = default!; _explicitNullProperties?.Remove("io-net"); }
             else if (parseNode.GetChildNode("io-net") is { } nullNodeIoNet && nullNodeIoNet.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IoNet = null;
             if (parseNode.GetChildNode("ionstream") is null) { _explicitNullValueIonstream = default!; _explicitNullProperties?.Remove("ionstream"); }
@@ -305,6 +307,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("stepfun") is { } nullNodeStepfun && nullNodeStepfun.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Stepfun = null;
             if (parseNode.GetChildNode("streamlake") is null) { _explicitNullValueStreamlake = default!; _explicitNullProperties?.Remove("streamlake"); }
             else if (parseNode.GetChildNode("streamlake") is { } nullNodeStreamlake && nullNodeStreamlake.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Streamlake = null;
+            if (parseNode.GetChildNode("subquadratic") is null) { _explicitNullValueSubquadratic = default!; _explicitNullProperties?.Remove("subquadratic"); }
+            else if (parseNode.GetChildNode("subquadratic") is { } nullNodeSubquadratic && nullNodeSubquadratic.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Subquadratic = null;
             if (parseNode.GetChildNode("switchpoint") is null) { _explicitNullValueSwitchpoint = default!; _explicitNullProperties?.Remove("switchpoint"); }
             else if (parseNode.GetChildNode("switchpoint") is { } nullNodeSwitchpoint && nullNodeSwitchpoint.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Switchpoint = null;
             if (parseNode.GetChildNode("targon") is null) { _explicitNullValueTargon = default!; _explicitNullProperties?.Remove("targon"); }
@@ -1051,6 +1055,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsInocloud Inocloud { get => _explicitNullValueInocloud; set { _explicitNullValueInocloud = value; AdditionalData?.Remove("inocloud"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inocloud"); else _explicitNullProperties?.Remove("inocloud"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsInocloud _explicitNullValueInocloud = default!;
 #endif
+        /// <summary>The inworld property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsInworld? Inworld { get => _explicitNullValueInworld; set { _explicitNullValueInworld = value; AdditionalData?.Remove("inworld"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inworld"); else _explicitNullProperties?.Remove("inworld"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsInworld? _explicitNullValueInworld = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsInworld Inworld { get => _explicitNullValueInworld; set { _explicitNullValueInworld = value; AdditionalData?.Remove("inworld"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inworld"); else _explicitNullProperties?.Remove("inworld"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsInworld _explicitNullValueInworld = default!;
+#endif
         /// <summary>The ioNet property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -1791,6 +1805,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsStreamlake Streamlake { get => _explicitNullValueStreamlake; set { _explicitNullValueStreamlake = value; AdditionalData?.Remove("streamlake"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("streamlake"); else _explicitNullProperties?.Remove("streamlake"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsStreamlake _explicitNullValueStreamlake = default!;
 #endif
+        /// <summary>The subquadratic property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsSubquadratic? Subquadratic { get => _explicitNullValueSubquadratic; set { _explicitNullValueSubquadratic = value; AdditionalData?.Remove("subquadratic"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("subquadratic"); else _explicitNullProperties?.Remove("subquadratic"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsSubquadratic? _explicitNullValueSubquadratic = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsSubquadratic Subquadratic { get => _explicitNullValueSubquadratic; set { _explicitNullValueSubquadratic = value; AdditionalData?.Remove("subquadratic"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("subquadratic"); else _explicitNullProperties?.Remove("subquadratic"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsSubquadratic _explicitNullValueSubquadratic = default!;
+#endif
         /// <summary>The switchpoint property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -2024,7 +2048,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(165)
+            return new Dictionary<string, Action<IParseNode>>(167)
             {
                 { "ai21", n => { Ai21 = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsAi21>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsAi21.CreateFromDiscriminatorValue); } },
                 { "aion-labs", n => { AionLabs = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsAionLabs>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsAionLabs.CreateFromDiscriminatorValue); } },
@@ -2096,6 +2120,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 { "infermatic", n => { Infermatic = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsInfermatic>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsInfermatic.CreateFromDiscriminatorValue); } },
                 { "inflection", n => { Inflection = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsInflection>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsInflection.CreateFromDiscriminatorValue); } },
                 { "inocloud", n => { Inocloud = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsInocloud>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsInocloud.CreateFromDiscriminatorValue); } },
+                { "inworld", n => { Inworld = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsInworld>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsInworld.CreateFromDiscriminatorValue); } },
                 { "io-net", n => { IoNet = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsIoNet>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsIoNet.CreateFromDiscriminatorValue); } },
                 { "ionstream", n => { Ionstream = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsIonstream>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsIonstream.CreateFromDiscriminatorValue); } },
                 { "juice", n => { Juice = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsJuice>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsJuice.CreateFromDiscriminatorValue); } },
@@ -2170,6 +2195,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 { "stealth", n => { Stealth = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsStealth>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsStealth.CreateFromDiscriminatorValue); } },
                 { "stepfun", n => { Stepfun = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsStepfun>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsStepfun.CreateFromDiscriminatorValue); } },
                 { "streamlake", n => { Streamlake = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsStreamlake>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsStreamlake.CreateFromDiscriminatorValue); } },
+                { "subquadratic", n => { Subquadratic = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsSubquadratic>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsSubquadratic.CreateFromDiscriminatorValue); } },
                 { "switchpoint", n => { Switchpoint = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsSwitchpoint>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsSwitchpoint.CreateFromDiscriminatorValue); } },
                 { "targon", n => { Targon = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsTargon>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsTargon.CreateFromDiscriminatorValue); } },
                 { "tencent", n => { Tencent = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsTencent>(global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsTencent.CreateFromDiscriminatorValue); } },
@@ -2270,6 +2296,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsInfermatic>("infermatic", Infermatic);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsInflection>("inflection", Inflection);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsInocloud>("inocloud", Inocloud);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsInworld>("inworld", Inworld);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsIoNet>("io-net", IoNet);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsIonstream>("ionstream", Ionstream);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsJuice>("juice", Juice);
@@ -2344,6 +2371,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsStealth>("stealth", Stealth);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsStepfun>("stepfun", Stepfun);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsStreamlake>("streamlake", Streamlake);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsSubquadratic>("subquadratic", Subquadratic);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsSwitchpoint>("switchpoint", Switchpoint);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsTargon>("targon", Targon);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.VideoGenerationRequestProviderOptionsTencent>("tencent", Tencent);
