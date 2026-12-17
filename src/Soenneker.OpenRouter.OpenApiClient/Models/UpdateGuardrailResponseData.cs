@@ -48,6 +48,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("enable_paid_model_training") is { } nullNodeEnablePaidModelTraining && nullNodeEnablePaidModelTraining.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnablePaidModelTraining = null;
             if (parseNode.GetChildNode("enforce_first_party_harness_models") is null) { _explicitNullValueEnforceFirstPartyHarnessModels = default!; _explicitNullProperties?.Remove("enforce_first_party_harness_models"); }
             else if (parseNode.GetChildNode("enforce_first_party_harness_models") is { } nullNodeEnforceFirstPartyHarnessModels && nullNodeEnforceFirstPartyHarnessModels.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnforceFirstPartyHarnessModels = null;
+            if (parseNode.GetChildNode("enforce_verified_zdr") is null) { _explicitNullValueEnforceVerifiedZdr = default!; _explicitNullProperties?.Remove("enforce_verified_zdr"); }
+            else if (parseNode.GetChildNode("enforce_verified_zdr") is { } nullNodeEnforceVerifiedZdr && nullNodeEnforceVerifiedZdr.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnforceVerifiedZdr = null;
             if (parseNode.GetChildNode("enforce_zdr") is null) { _explicitNullValueEnforceZdr = default!; _explicitNullProperties?.Remove("enforce_zdr"); }
             else if (parseNode.GetChildNode("enforce_zdr") is { } nullNodeEnforceZdr && nullNodeEnforceZdr.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnforceZdr = null;
             if (parseNode.GetChildNode("enforce_zdr_anthropic") is null) { _explicitNullValueEnforceZdrAnthropic = default!; _explicitNullProperties?.Remove("enforce_zdr_anthropic"); }
@@ -176,6 +178,9 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <summary>Whether coding harnesses list only their vendor&apos;s own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.</summary>
         public bool? EnforceFirstPartyHarnessModels { get => _explicitNullValueEnforceFirstPartyHarnessModels; set { _explicitNullValueEnforceFirstPartyHarnessModels = value; AdditionalData?.Remove("enforce_first_party_harness_models"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enforce_first_party_harness_models"); else _explicitNullProperties?.Remove("enforce_first_party_harness_models"); } }
         private bool? _explicitNullValueEnforceFirstPartyHarnessModels = default!;
+        /// <summary>Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.</summary>
+        public bool? EnforceVerifiedZdr { get => _explicitNullValueEnforceVerifiedZdr; set { _explicitNullValueEnforceVerifiedZdr = value; AdditionalData?.Remove("enforce_verified_zdr"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enforce_verified_zdr"); else _explicitNullProperties?.Remove("enforce_verified_zdr"); } }
+        private bool? _explicitNullValueEnforceVerifiedZdr = default!;
         /// <summary>Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforce_zdr_other instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.</summary>
         [Obsolete("")]
         public bool? EnforceZdr { get => _explicitNullValueEnforceZdr; set { _explicitNullValueEnforceZdr = value; AdditionalData?.Remove("enforce_zdr"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enforce_zdr"); else _explicitNullProperties?.Remove("enforce_zdr"); } }
@@ -198,7 +203,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <summary>Unique identifier for the guardrail</summary>
         public Guid? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private Guid? _explicitNullValueId = default!;
-        /// <summary>Array of model canonical_slugs to exclude from routing</summary>
+        /// <summary>Array of model canonical_slugs to exclude from routing. `[&quot;all&quot;]` blocks every model.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? IgnoredModels { get => _explicitNullValueIgnoredModels; set { _explicitNullValueIgnoredModels = value; AdditionalData?.Remove("ignored_models"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ignored_models"); else _explicitNullProperties?.Remove("ignored_models"); } }
@@ -287,7 +292,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(30)
+            return new Dictionary<string, Action<IParseNode>>(31)
             {
                 { "allow_provisional_providers", n => { AllowProvisionalProviders = n.GetBoolValue(); } },
                 { "allow_safety_retention_google", n => { AllowSafetyRetentionGoogle = n.GetBoolValue(); } },
@@ -304,6 +309,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 { "enable_free_model_training", n => { EnableFreeModelTraining = n.GetBoolValue(); } },
                 { "enable_paid_model_training", n => { EnablePaidModelTraining = n.GetBoolValue(); } },
                 { "enforce_first_party_harness_models", n => { EnforceFirstPartyHarnessModels = n.GetBoolValue(); } },
+                { "enforce_verified_zdr", n => { EnforceVerifiedZdr = n.GetBoolValue(); } },
                 { "enforce_zdr", n => { EnforceZdr = n.GetBoolValue(); } },
                 { "enforce_zdr_anthropic", n => { EnforceZdrAnthropic = n.GetBoolValue(); } },
                 { "enforce_zdr_google", n => { EnforceZdrGoogle = n.GetBoolValue(); } },
@@ -343,6 +349,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteBoolValue("enable_free_model_training", EnableFreeModelTraining);
             writer.WriteBoolValue("enable_paid_model_training", EnablePaidModelTraining);
             writer.WriteBoolValue("enforce_first_party_harness_models", EnforceFirstPartyHarnessModels);
+            writer.WriteBoolValue("enforce_verified_zdr", EnforceVerifiedZdr);
             writer.WriteBoolValue("enforce_zdr", EnforceZdr);
             writer.WriteBoolValue("enforce_zdr_anthropic", EnforceZdrAnthropic);
             writer.WriteBoolValue("enforce_zdr_google", EnforceZdrGoogle);

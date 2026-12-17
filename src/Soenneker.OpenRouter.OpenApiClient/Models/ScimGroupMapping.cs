@@ -58,7 +58,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public string OrganizationId { get => _explicitNullValueOrganizationId; set { _explicitNullValueOrganizationId = value; AdditionalData?.Remove("organization_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("organization_id"); else _explicitNullProperties?.Remove("organization_id"); } }
         private string _explicitNullValueOrganizationId = default!;
 #endif
-        /// <summary>The role property</summary>
+        /// <summary>Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).</summary>
         public global::Soenneker.OpenRouter.OpenApiClient.Models.ScimGroupMappingRole? Role { get => _explicitNullValueRole; set { _explicitNullValueRole = value; AdditionalData?.Remove("role"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("role"); else _explicitNullProperties?.Remove("role"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.ScimGroupMappingRole? _explicitNullValueRole = default!;
         /// <summary>The scim_group_id property</summary>

@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.OpenRouter.OpenApiClient.Models
 {
+    /// <summary>Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum CreateScimGroupMappingRequestRole
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "admin")]
         #pragma warning disable CS1591
@@ -15,6 +14,14 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         [EnumMember(Value = "member")]
         #pragma warning disable CS1591
         Member,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "viewer")]
+        #pragma warning disable CS1591
+        Viewer,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "restricted_viewer")]
+        #pragma warning disable CS1591
+        RestrictedViewer,
         #pragma warning restore CS1591
     }
 }

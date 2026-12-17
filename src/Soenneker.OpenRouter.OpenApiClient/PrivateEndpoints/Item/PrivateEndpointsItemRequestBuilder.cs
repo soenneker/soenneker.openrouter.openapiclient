@@ -99,7 +99,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.PrivateEndpoints.Item
             return await RequestAdapter.SendAsync<global::Soenneker.OpenRouter.OpenApiClient.Models.DeletePrivateEndpointResponse>(requestInfo, global::Soenneker.OpenRouter.OpenApiClient.Models.DeletePrivateEndpointResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get one private endpoint with its upstream configuration and current pricing. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+        /// Get one private endpoint your organization manages, with its upstream configuration and current pricing. For an endpoint your organization can route to but does not manage (`is_owner: false` in the list), returns 403 `endpoint_not_managed`. [Management key](/docs/guides/overview/auth/management-api-keys) required.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenRouter.OpenApiClient.Models.PrivateEndpointResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -194,7 +194,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.PrivateEndpoints.Item
             return requestInfo;
         }
         /// <summary>
-        /// Get one private endpoint with its upstream configuration and current pricing. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+        /// Get one private endpoint your organization manages, with its upstream configuration and current pricing. For an endpoint your organization can route to but does not manage (`is_owner: false` in the list), returns 403 `endpoint_not_managed`. [Management key](/docs/guides/overview/auth/management-api-keys) required.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

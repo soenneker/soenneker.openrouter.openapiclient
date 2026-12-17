@@ -52,6 +52,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             return mappingValue switch
             {
                 "audio" => new global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf4Variant(),
+                "decisions" => new global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf6Variant(),
                 "file" => new global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf5Variant(),
                 "image" => new global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2Variant(),
                 "text" => new global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf1Variant(),

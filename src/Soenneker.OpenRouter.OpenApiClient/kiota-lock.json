@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "9A88C3DC36A90E968740DB71F1BCBBE1D0A1DCDD93E71B63A5666F238474802DAE366E9BE7B32B09D08E69451A126CD1B67D8E3D860947BDAFF8F38C3CFD93E1",
+  "descriptionHash": "0F37A5981EC2F67FA34C3F1C0DFC801704A79ED7E0285DF9DBAC7662FD006052A77422B1776E3AAA960DFBCCD93E3898E7BB94FE762A9D10F06316FD53781B01",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "OpenRouterOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.OpenRouter.OpenApiClient",

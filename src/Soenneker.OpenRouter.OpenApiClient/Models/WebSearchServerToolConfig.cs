@@ -24,6 +24,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("engine") is { } nullNodeEngine && nullNodeEngine.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Engine = null;
             if (parseNode.GetChildNode("excluded_domains") is null) { _explicitNullValueExcludedDomains = default!; _explicitNullProperties?.Remove("excluded_domains"); }
             else if (parseNode.GetChildNode("excluded_domains") is { } nullNodeExcludedDomains && nullNodeExcludedDomains.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExcludedDomains = null;
+            if (parseNode.GetChildNode("exclude_domains") is null) { _explicitNullValueExcludeDomains = default!; _explicitNullProperties?.Remove("exclude_domains"); }
+            else if (parseNode.GetChildNode("exclude_domains") is { } nullNodeExcludeDomains && nullNodeExcludeDomains.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExcludeDomains = null;
+            if (parseNode.GetChildNode("include_domains") is null) { _explicitNullValueIncludeDomains = default!; _explicitNullProperties?.Remove("include_domains"); }
+            else if (parseNode.GetChildNode("include_domains") is { } nullNodeIncludeDomains && nullNodeIncludeDomains.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncludeDomains = null;
             if (parseNode.GetChildNode("max_characters") is null) { _explicitNullValueMaxCharacters = default!; _explicitNullProperties?.Remove("max_characters"); }
             else if (parseNode.GetChildNode("max_characters") is { } nullNodeMaxCharacters && nullNodeMaxCharacters.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MaxCharacters = null;
             if (parseNode.GetChildNode("max_results") is null) { _explicitNullValueMaxResults = default!; _explicitNullProperties?.Remove("max_results"); }
@@ -66,6 +70,26 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 #else
         public List<string> ExcludedDomains { get => _explicitNullValueExcludedDomains; set { _explicitNullValueExcludedDomains = value; AdditionalData?.Remove("excluded_domains"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("excluded_domains"); else _explicitNullProperties?.Remove("excluded_domains"); } }
         private List<string> _explicitNullValueExcludedDomains = default!;
+#endif
+        /// <summary>Alias of `excluded_domains`, matching the name the `web` plugin uses. Cannot be set together with `excluded_domains`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? ExcludeDomains { get => _explicitNullValueExcludeDomains; set { _explicitNullValueExcludeDomains = value; AdditionalData?.Remove("exclude_domains"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("exclude_domains"); else _explicitNullProperties?.Remove("exclude_domains"); } }
+        private List<string>? _explicitNullValueExcludeDomains = default!;
+#nullable restore
+#else
+        public List<string> ExcludeDomains { get => _explicitNullValueExcludeDomains; set { _explicitNullValueExcludeDomains = value; AdditionalData?.Remove("exclude_domains"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("exclude_domains"); else _explicitNullProperties?.Remove("exclude_domains"); } }
+        private List<string> _explicitNullValueExcludeDomains = default!;
+#endif
+        /// <summary>Alias of `allowed_domains`, matching the name the `web` plugin uses. Cannot be set together with `allowed_domains`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? IncludeDomains { get => _explicitNullValueIncludeDomains; set { _explicitNullValueIncludeDomains = value; AdditionalData?.Remove("include_domains"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("include_domains"); else _explicitNullProperties?.Remove("include_domains"); } }
+        private List<string>? _explicitNullValueIncludeDomains = default!;
+#nullable restore
+#else
+        public List<string> IncludeDomains { get => _explicitNullValueIncludeDomains; set { _explicitNullValueIncludeDomains = value; AdditionalData?.Remove("include_domains"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("include_domains"); else _explicitNullProperties?.Remove("include_domains"); } }
+        private List<string> _explicitNullValueIncludeDomains = default!;
 #endif
         /// <summary>Exact maximum number of characters of content per search result. Applies to the Exa, Parallel, and Perplexity engines; ignored with native provider search and Firecrawl. For Exa, caps highlight content per result. For Parallel, caps excerpt content per result (default 1,500 when omitted). For Perplexity, maps to the native `max_tokens_per_page` parameter (converted from characters to tokens) and trims the response to the exact character cap. When both `max_characters` and `search_context_size` are set, `max_characters` takes precedence. When omitted, falls back to `search_context_size` mapping (Exa) or engine defaults (Parallel, Perplexity).</summary>
         public int? MaxCharacters { get => _explicitNullValueMaxCharacters; set { _explicitNullValueMaxCharacters = value; AdditionalData?.Remove("max_characters"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_characters"); else _explicitNullProperties?.Remove("max_characters"); } }
@@ -128,11 +152,13 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(13)
             {
                 { "allowed_domains", n => { AllowedDomains = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "engine", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenRouter.OpenApiClient.Models.WebSearchEngineEnum>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueEngine = default; _explicitNullProperties?.Remove("engine"); AdditionalData["engine"] = unknown; } else { Engine = parsed; AdditionalData.Remove("engine"); } } },
+                { "exclude_domains", n => { ExcludeDomains = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "excluded_domains", n => { ExcludedDomains = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "include_domains", n => { IncludeDomains = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "max_characters", n => { MaxCharacters = n.GetIntValue(); } },
                 { "max_results", n => { MaxResults = n.GetIntValue(); } },
                 { "max_total_results", n => { MaxTotalResults = n.GetIntValue(); } },
@@ -153,6 +179,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteCollectionOfPrimitiveValues<string>("allowed_domains", AllowedDomains);
             writer.WriteEnumValue<global::Soenneker.OpenRouter.OpenApiClient.Models.WebSearchEngineEnum>("engine", Engine);
             writer.WriteCollectionOfPrimitiveValues<string>("excluded_domains", ExcludedDomains);
+            writer.WriteCollectionOfPrimitiveValues<string>("exclude_domains", ExcludeDomains);
+            writer.WriteCollectionOfPrimitiveValues<string>("include_domains", IncludeDomains);
             writer.WriteIntValue("max_characters", MaxCharacters);
             writer.WriteIntValue("max_results", MaxResults);
             writer.WriteIntValue("max_total_results", MaxTotalResults);

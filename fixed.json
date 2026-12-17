@@ -18840,6 +18840,17 @@
                     "byok_usage_monthly": 17.38,
                     "byok_usage_weekly": 17.38,
                     "creator_user_id": "user_2dHFtVWx2n56w6HkM0000000000",
+                    "data_policy": {
+                      "free_model_training_disabled": true,
+                      "paid_model_training_disabled": true,
+                      "zdr_required": {
+                        "anthropic": true,
+                        "google": true,
+                        "openai": true,
+                        "other": true,
+                        "xai": true
+                      }
+                    },
                     "effective_budget": {
                       "budget_id": null,
                       "guardrail_id": "0df9e665-d932-5740-b2c7-b52af166bc11",
@@ -25041,7 +25052,7 @@
           "Private Endpoints"
         ],
         "summary": "Get a private endpoint",
-        "description": "Get one private endpoint with its upstream configuration and current pricing. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "Get one private endpoint your organization manages, with its upstream configuration and current pricing. For an endpoint your organization can route to but does not manage (\u0060is_owner: false\u0060 in the list), returns 403 \u0060endpoint_not_managed\u0060. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "GetPrivateEndpoint",
         "parameters": [
           {
@@ -44590,12 +44601,26 @@
             "description": "Which search engine to use. \u0022auto\u0022 (default) uses native if the provider supports it, otherwise Exa. \u0022native\u0022 forces the provider\u0027s built-in search. \u0022exa\u0022 forces the Exa search API. \u0022firecrawl\u0022 uses the Firecrawl search API. \u0022parallel\u0022 uses the Parallel search API. \u0022perplexity\u0022 uses the Perplexity Search API (raw ranked results).",
             "$ref": "#/components/schemas/WebSearchEngineEnum"
           },
+          "exclude_domains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Alias of \u0060excluded_domains\u0060, matching the name the \u0060web\u0060 plugin uses. Cannot be set together with \u0060excluded_domains\u0060."
+          },
           "excluded_domains": {
             "type": "array",
             "items": {
               "type": "string"
             },
             "description": "Exclude search results from these domains. Supported by Exa, Firecrawl, Parallel, Perplexity, Anthropic, OpenAI, and SpaceXSI. Cannot be used with allowed_domains."
+          },
+          "include_domains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Alias of \u0060allowed_domains\u0060, matching the name the \u0060web\u0060 plugin uses. Cannot be set together with \u0060allowed_domains\u0060."
           },
           "max_characters": {
             "type": "integer",
@@ -46290,6 +46315,14 @@
             "description": "Whether coding harnesses list only their vendor\u0027s own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.",
             "example": false
           },
+          "enforce_verified_zdr": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.",
+            "example": false
+          },
           "enforce_zdr": {
             "type": [
               "null",
@@ -46348,7 +46381,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Array of model identifiers to exclude from routing (slug or canonical_slug accepted)",
+            "description": "Array of model identifiers to exclude from routing (slug or canonical_slug accepted). \u0060[\u0022all\u0022]\u0060 blocks every model; \u0060all\u0060 must be the only entry.",
             "example": [
               "openai/gpt-4o-mini"
             ]
@@ -51894,6 +51927,14 @@
             "description": "Whether coding harnesses list only their vendor\u0027s own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.",
             "example": false
           },
+          "enforce_verified_zdr": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.",
+            "example": false
+          },
           "enforce_zdr": {
             "type": [
               "null",
@@ -51957,7 +51998,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Array of model canonical_slugs to exclude from routing",
+            "description": "Array of model canonical_slugs to exclude from routing. \u0060[\u0022all\u0022]\u0060 blocks every model.",
             "example": [
               "openai/gpt-4o-mini-2024-07-18"
             ]
@@ -52322,6 +52363,12 @@
               "boolean"
             ]
           },
+          "enforce_verified_zdr": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
           "enforce_zdr": {
             "type": [
               "null",
@@ -52365,7 +52412,11 @@
             ],
             "items": {
               "type": "string"
-            }
+            },
+            "description": "Model identifiers to exclude from routing (slug or canonical_slug accepted). \u0060[\u0022all\u0022]\u0060 blocks every model wherever this policy applies; \u0060all\u0060 must be the only entry.",
+            "example": [
+              "openai/gpt-4o-mini"
+            ]
           },
           "ignored_providers": {
             "type": [
@@ -52502,6 +52553,12 @@
               "boolean"
             ]
           },
+          "enforce_verified_zdr": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
           "enforce_zdr": {
             "type": [
               "null",
@@ -52545,7 +52602,11 @@
             ],
             "items": {
               "type": "string"
-            }
+            },
+            "description": "Model identifiers to exclude from routing (slug or canonical_slug accepted). \u0060[\u0022all\u0022]\u0060 blocks every model wherever this policy applies; \u0060all\u0060 must be the only entry.",
+            "example": [
+              "openai/gpt-4o-mini"
+            ]
           },
           "ignored_providers": {
             "type": [
@@ -54124,11 +54185,15 @@
               "string"
             ]
           },
+          "prompt_cache_breakpoint": {
+            "description": "Marks an explicit prompt-cache boundary on this content block (OpenAI-style). Everything through the block carrying this marker is part of the candidate cached prefix. Supported natively by OpenAI GPT-5.6 and newer; on providers that use Anthropic-style \u0060cache_control\u0060, OpenRouter converts the marker to that format automatically. \u0060ttl\u0060 (\u002230m\u0022 or \u002212h\u0022) overrides the request-level \u0060prompt_cache_options.ttl\u0060 for this boundary; 12h writes bill at the higher cache-write rate.",
+            "$ref": "#/components/schemas/PromptCacheBreakpoint"
+          },
           "type": {
             "$ref": "#/components/schemas/InputImageType"
           }
         },
-        "description": "Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image.",
+        "description": "Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image. prompt_cache_breakpoint is forwarded only for image_url inputs; it is ignored when the image is sent by file_id.",
         "example": {
           "detail": "auto",
           "image_url": "https://example.com/image.jpg",
@@ -54712,6 +54777,90 @@
           "resets_at": "2026-10-12T00:00:00.000Z",
           "scope": "member",
           "spend_usd": 32.5
+        }
+      },
+      "KeyDataPolicy": {
+        "required": [
+          "zdr_required",
+          "free_model_training_disabled",
+          "paid_model_training_disabled"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "free_model_training_disabled": {
+            "type": "boolean",
+            "description": "Whether this key\u0027s account settings or guardrails stop providers from training on prompts to free models.",
+            "example": true
+          },
+          "paid_model_training_disabled": {
+            "type": "boolean",
+            "description": "Whether this key\u0027s account settings or guardrails stop providers from training on prompts to paid models.",
+            "example": true
+          },
+          "zdr_required": {
+            "description": "Whether this key\u0027s account settings or guardrails require Zero Data Retention for models from each lab.",
+            "$ref": "#/components/schemas/KeyDataPolicyZdrRequired"
+          }
+        },
+        "description": "Zero Data Retention and training rules for requests made with this key. Null when the key cannot read guardrails: a Custom management key without the \u0060guardrails:read\u0060 grant.",
+        "example": {
+          "free_model_training_disabled": true,
+          "paid_model_training_disabled": true,
+          "zdr_required": {
+            "anthropic": true,
+            "google": true,
+            "openai": true,
+            "other": true,
+            "xai": true
+          }
+        }
+      },
+      "KeyDataPolicyZdrRequired": {
+        "required": [
+          "anthropic",
+          "openai",
+          "google",
+          "xai",
+          "other"
+        ],
+        "type": "object",
+        "properties": {
+          "anthropic": {
+            "type": "boolean",
+            "description": "Anthropic models",
+            "example": true
+          },
+          "google": {
+            "type": "boolean",
+            "description": "Google models",
+            "example": true
+          },
+          "openai": {
+            "type": "boolean",
+            "description": "OpenAI models",
+            "example": true
+          },
+          "other": {
+            "type": "boolean",
+            "description": "Models from every other author",
+            "example": true
+          },
+          "xai": {
+            "type": "boolean",
+            "description": "SpaceXSI models (author \u0060x-ai\u0060)",
+            "example": true
+          }
+        },
+        "description": "Whether this key\u0027s account settings or guardrails require Zero Data Retention for models from each lab.",
+        "example": {
+          "anthropic": true,
+          "google": true,
+          "openai": true,
+          "other": true,
+          "xai": true
         }
       },
       "LegacyChatContentVideo": {
@@ -57473,7 +57622,8 @@
             "image": "#/components/schemas/ModelInputModalityV2OneOf2Variant",
             "video": "#/components/schemas/ModelInputModalityV2OneOf3Variant",
             "audio": "#/components/schemas/ModelInputModalityV2OneOf4Variant",
-            "file": "#/components/schemas/ModelInputModalityV2OneOf5Variant"
+            "file": "#/components/schemas/ModelInputModalityV2OneOf5Variant",
+            "decisions": "#/components/schemas/ModelInputModalityV2OneOf6Variant"
           }
         },
         "x-client-original-tagged-union": {
@@ -57492,6 +57642,9 @@
             },
             {
               "$ref": "#/components/schemas/ModelInputModalityV2OneOf5"
+            },
+            {
+              "$ref": "#/components/schemas/ModelInputModalityV2OneOf6"
             }
           ],
           "discriminator": {
@@ -57501,7 +57654,8 @@
               "image": "#/components/schemas/ModelInputModalityV2OneOf2",
               "video": "#/components/schemas/ModelInputModalityV2OneOf3",
               "audio": "#/components/schemas/ModelInputModalityV2OneOf4",
-              "file": "#/components/schemas/ModelInputModalityV2OneOf5"
+              "file": "#/components/schemas/ModelInputModalityV2OneOf5",
+              "decisions": "#/components/schemas/ModelInputModalityV2OneOf6"
             }
           }
         },
@@ -66564,7 +66718,7 @@
           },
           "is_owner": {
             "type": "boolean",
-            "description": "Whether your organization manages this endpoint. \u0060false\u0060 means your organization has a routing grant but someone else, usually OpenRouter, manages the endpoint, so get, update, delete and state-change calls return 404. Check \u0060status\u0060 for whether the endpoint is currently routable.",
+            "description": "Whether your organization manages this endpoint. \u0060false\u0060 means your organization has a routing grant but someone else, usually OpenRouter, manages the endpoint, so get, update, delete and state-change calls return 403 \u0060endpoint_not_managed\u0060. Check \u0060status\u0060 for whether the endpoint is currently routable.",
             "example": true
           }
         }
@@ -71511,7 +71665,7 @@
               "null",
               "integer"
             ],
-            "description": "Number of web searches performed by server-side tools. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two."
+            "description": "Number of billed web searches run by server-side tools. A server-orchestrated search call that did not run (for example, refused by max_uses or the key spend limit) or that failed is not counted, so this can be lower than tool_calls_requested. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two."
           }
         },
         "description": "Usage for server-side tool execution (e.g., web search)",
@@ -76190,6 +76344,14 @@
             "description": "Whether coding harnesses list only their vendor\u0027s own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.",
             "example": true
           },
+          "enforce_verified_zdr": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.",
+            "example": false
+          },
           "enforce_zdr": {
             "type": [
               "null",
@@ -76248,7 +76410,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Array of model identifiers to exclude from routing (slug or canonical_slug accepted)",
+            "description": "Array of model identifiers to exclude from routing (slug or canonical_slug accepted). \u0060[\u0022all\u0022]\u0060 blocks every model; \u0060all\u0060 must be the only entry.",
             "example": [
               "openai/gpt-4o-mini"
             ]
@@ -78745,12 +78907,26 @@
             "description": "Which search engine to use. \u0022auto\u0022 (default) uses native if the provider supports it, otherwise Exa. \u0022native\u0022 forces the provider\u0027s built-in search. \u0022exa\u0022 forces the Exa search API. \u0022firecrawl\u0022 uses the Firecrawl search API. \u0022parallel\u0022 uses the Parallel search API. \u0022perplexity\u0022 uses the Perplexity Search API (raw ranked results).",
             "$ref": "#/components/schemas/WebSearchEngineEnum"
           },
+          "exclude_domains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Alias of \u0060excluded_domains\u0060, matching the name the \u0060web\u0060 plugin uses. Cannot be set together with \u0060excluded_domains\u0060."
+          },
           "excluded_domains": {
             "type": "array",
             "items": {
               "type": "string"
             },
             "description": "Exclude search results from these domains. Supported by Exa, Firecrawl, Parallel, Perplexity, Anthropic, OpenAI, and SpaceXSI. Cannot be used with allowed_domains."
+          },
+          "include_domains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Alias of \u0060allowed_domains\u0060, matching the name the \u0060web\u0060 plugin uses. Cannot be set together with \u0060allowed_domains\u0060."
           },
           "max_characters": {
             "type": "integer",
@@ -79069,12 +79245,26 @@
             "description": "Which search engine to use. \u0022auto\u0022 (default) uses native if the provider supports it, otherwise Exa. \u0022native\u0022 forces the provider\u0027s built-in search. \u0022exa\u0022 forces the Exa search API. \u0022firecrawl\u0022 uses the Firecrawl search API. \u0022parallel\u0022 uses the Parallel search API. \u0022perplexity\u0022 uses the Perplexity Search API (raw ranked results).",
             "$ref": "#/components/schemas/WebSearchEngineEnum"
           },
+          "exclude_domains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Alias of \u0060excluded_domains\u0060, matching the name the \u0060web\u0060 plugin uses. Cannot be set together with \u0060excluded_domains\u0060."
+          },
           "excluded_domains": {
             "type": "array",
             "items": {
               "type": "string"
             },
             "description": "Exclude search results from these domains. Supported by Exa, Firecrawl, Parallel, Perplexity, Anthropic, OpenAI, and SpaceXSI. Cannot be used with allowed_domains."
+          },
+          "include_domains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Alias of \u0060allowed_domains\u0060, matching the name the \u0060web\u0060 plugin uses. Cannot be set together with \u0060allowed_domains\u0060."
           },
           "max_characters": {
             "type": "integer",
@@ -81528,6 +81718,14 @@
             "description": "Whether coding harnesses list only their vendor\u0027s own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.",
             "example": false
           },
+          "enforce_verified_zdr": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.",
+            "example": false
+          },
           "enforce_zdr": {
             "type": [
               "null",
@@ -81591,7 +81789,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Array of model canonical_slugs to exclude from routing",
+            "description": "Array of model canonical_slugs to exclude from routing. \u0060[\u0022all\u0022]\u0060 blocks every model.",
             "example": [
               "openai/gpt-4o-mini-2024-07-18"
             ]
@@ -83862,6 +84060,14 @@
             "description": "Whether coding harnesses list only their vendor\u0027s own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.",
             "example": false
           },
+          "enforce_verified_zdr": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.",
+            "example": false
+          },
           "enforce_zdr": {
             "type": [
               "null",
@@ -83925,7 +84131,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Array of model canonical_slugs to exclude from routing",
+            "description": "Array of model canonical_slugs to exclude from routing. \u0060[\u0022all\u0022]\u0060 blocks every model.",
             "example": [
               "openai/gpt-4o-mini-2024-07-18"
             ]
@@ -87559,6 +87765,14 @@
             "description": "Whether coding harnesses list only their vendor\u0027s own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.",
             "example": false
           },
+          "enforce_verified_zdr": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.",
+            "example": false
+          },
           "enforce_zdr": {
             "type": [
               "null",
@@ -87622,7 +87836,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Array of model canonical_slugs to exclude from routing",
+            "description": "Array of model canonical_slugs to exclude from routing. \u0060[\u0022all\u0022]\u0060 blocks every model.",
             "example": [
               "openai/gpt-4o-mini-2024-07-18"
             ]
@@ -92124,6 +92338,9 @@
             "format": "double",
             "example": 1250
           },
+          "metadata": {
+            "$ref": "#/components/schemas/GenerationResponseDataMetadataProperty"
+          },
           "model": {
             "type": "string",
             "description": "Model used for the generation",
@@ -92652,7 +92869,7 @@
               "null",
               "integer"
             ],
-            "description": "Number of web searches performed by server-side tools. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two."
+            "description": "Number of billed web searches run by server-side tools. A server-orchestrated search call that did not run (for example, refused by max_uses or the key spend limit) or that failed is not counted, so this can be lower than tool_calls_requested. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two."
           }
         },
         "description": "Usage for server-side tool execution (e.g., web search)"
@@ -95110,6 +95327,21 @@
         },
         "additionalProperties": false
       },
+      "ModelInputModalityV2OneOf6SupportedInputs": {
+        "type": "object",
+        "properties": {
+          "assets": {
+            "$ref": "#/components/schemas/ModelInputModalityV2OneOf6SupportedInputsAssets"
+          },
+          "media_parts": {
+            "$ref": "#/components/schemas/ModelInputModalityV2OneOf6SupportedInputsMediaParts"
+          },
+          "state": {
+            "$ref": "#/components/schemas/ModelInputModalityV2OneOf6SupportedInputsState"
+          }
+        },
+        "additionalProperties": false
+      },
       "ModelOutputModalityV2OneOf1MaxLength": {
         "required": [
           "value"
@@ -95883,7 +96115,7 @@
               "null",
               "integer"
             ],
-            "description": "Number of web searches performed by server-side tools. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two."
+            "description": "Number of billed web searches run by server-side tools. A server-orchestrated search call that did not run (for example, refused by max_uses or the key spend limit) or that failed is not counted, so this can be lower than tool_calls_requested. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two."
           }
         },
         "description": "Usage for server-side tool execution (e.g., web search)"
@@ -95986,7 +96218,7 @@
               "null",
               "integer"
             ],
-            "description": "Number of web searches performed by server-side tools. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two."
+            "description": "Number of billed web searches run by server-side tools. A server-orchestrated search call that did not run (for example, refused by max_uses or the key spend limit) or that failed is not counted, so this can be lower than tool_calls_requested. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two."
           }
         },
         "description": "Usage for server-side tool execution (e.g., web search)"
@@ -96089,7 +96321,7 @@
               "null",
               "integer"
             ],
-            "description": "Number of web searches performed by server-side tools. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two."
+            "description": "Number of billed web searches run by server-side tools. A server-orchestrated search call that did not run (for example, refused by max_uses or the key spend limit) or that failed is not counted, so this can be lower than tool_calls_requested. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two."
           }
         },
         "description": "Usage for server-side tool execution (e.g., web search)"
@@ -96752,6 +96984,63 @@
         },
         "additionalProperties": false
       },
+      "ModelInputModalityV2OneOf6SupportedInputsAssets": {
+        "required": [
+          "type",
+          "values"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/EnumValueType"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ModelInputModalityV2OneOf6SupportedInputsAssetsValuesItem"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "ModelInputModalityV2OneOf6SupportedInputsMediaParts": {
+        "required": [
+          "type",
+          "values"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/EnumValueType"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ModelInputModalityV2OneOf6SupportedInputsMediaPartsValuesItem"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "ModelInputModalityV2OneOf6SupportedInputsState": {
+        "required": [
+          "type",
+          "values"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/EnumValueType"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ModelInputModalityV2OneOf6SupportedInputsStateValuesItem"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
       "BatchResultResponseBodyAnyOf1ChoicesItemLogprobs": {
         "required": [
           "content"
@@ -96960,7 +97249,7 @@
               "null",
               "integer"
             ],
-            "description": "Number of web searches performed by server-side tools. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two."
+            "description": "Number of billed web searches run by server-side tools. A server-orchestrated search call that did not run (for example, refused by max_uses or the key spend limit) or that failed is not counted, so this can be lower than tool_calls_requested. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two."
           }
         },
         "description": "Usage for server-side tool execution (e.g., web search)"
@@ -96990,7 +97279,7 @@
               "null",
               "integer"
             ],
-            "description": "Number of web searches performed by server-side tools. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two."
+            "description": "Number of billed web searches run by server-side tools. A server-orchestrated search call that did not run (for example, refused by max_uses or the key spend limit) or that failed is not counted, so this can be lower than tool_calls_requested. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two."
           }
         },
         "description": "Usage for server-side tool execution (e.g., web search)"
@@ -97770,6 +98059,17 @@
             "byok_usage_monthly": 17.38,
             "byok_usage_weekly": 17.38,
             "creator_user_id": "user_2dHFtVWx2n56w6HkM0000000000",
+            "data_policy": {
+              "free_model_training_disabled": true,
+              "paid_model_training_disabled": true,
+              "zdr_required": {
+                "anthropic": true,
+                "google": true,
+                "openai": true,
+                "other": true,
+                "xai": true
+              }
+            },
             "effective_budget": {
               "budget_id": null,
               "guardrail_id": "0df9e665-d932-5740-b2c7-b52af166bc11",
@@ -99144,11 +99444,15 @@
               "string"
             ]
           },
+          "prompt_cache_breakpoint": {
+            "description": "Marks an explicit prompt-cache boundary on this content block (OpenAI-style). Everything through the block carrying this marker is part of the candidate cached prefix. Supported natively by OpenAI GPT-5.6 and newer; on providers that use Anthropic-style \u0060cache_control\u0060, OpenRouter converts the marker to that format automatically. \u0060ttl\u0060 (\u002230m\u0022 or \u002212h\u0022) overrides the request-level \u0060prompt_cache_options.ttl\u0060 for this boundary; 12h writes bill at the higher cache-write rate.",
+            "$ref": "#/components/schemas/PromptCacheBreakpoint"
+          },
           "type": {
             "$ref": "#/components/schemas/InputImageType"
           }
         },
-        "description": "Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image.",
+        "description": "Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image. prompt_cache_breakpoint is forwarded only for image_url inputs; it is ignored when the image is sent by file_id.",
         "example": {
           "detail": "auto",
           "image_url": "https://example.com/image.jpg",
@@ -99498,11 +99802,15 @@
               "string"
             ]
           },
+          "prompt_cache_breakpoint": {
+            "description": "Marks an explicit prompt-cache boundary on this content block (OpenAI-style). Everything through the block carrying this marker is part of the candidate cached prefix. Supported natively by OpenAI GPT-5.6 and newer; on providers that use Anthropic-style \u0060cache_control\u0060, OpenRouter converts the marker to that format automatically. \u0060ttl\u0060 (\u002230m\u0022 or \u002212h\u0022) overrides the request-level \u0060prompt_cache_options.ttl\u0060 for this boundary; 12h writes bill at the higher cache-write rate.",
+            "$ref": "#/components/schemas/PromptCacheBreakpoint"
+          },
           "type": {
             "$ref": "#/components/schemas/InputImageType"
           }
         },
-        "description": "Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image.",
+        "description": "Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image. prompt_cache_breakpoint is forwarded only for image_url inputs; it is ignored when the image is sent by file_id.",
         "example": {
           "detail": "auto",
           "image_url": "https://example.com/image.jpg",
@@ -99541,11 +99849,15 @@
               "string"
             ]
           },
+          "prompt_cache_breakpoint": {
+            "description": "Marks an explicit prompt-cache boundary on this content block (OpenAI-style). Everything through the block carrying this marker is part of the candidate cached prefix. Supported natively by OpenAI GPT-5.6 and newer; on providers that use Anthropic-style \u0060cache_control\u0060, OpenRouter converts the marker to that format automatically. \u0060ttl\u0060 (\u002230m\u0022 or \u002212h\u0022) overrides the request-level \u0060prompt_cache_options.ttl\u0060 for this boundary; 12h writes bill at the higher cache-write rate.",
+            "$ref": "#/components/schemas/PromptCacheBreakpoint"
+          },
           "type": {
             "$ref": "#/components/schemas/InputImageType"
           }
         },
-        "description": "Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image.",
+        "description": "Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image. prompt_cache_breakpoint is forwarded only for image_url inputs; it is ignored when the image is sent by file_id.",
         "example": {
           "detail": "auto",
           "image_url": "https://example.com/image.jpg",
@@ -99574,11 +99886,15 @@
               "string"
             ]
           },
+          "prompt_cache_breakpoint": {
+            "description": "Marks an explicit prompt-cache boundary on this content block (OpenAI-style). Everything through the block carrying this marker is part of the candidate cached prefix. Supported natively by OpenAI GPT-5.6 and newer; on providers that use Anthropic-style \u0060cache_control\u0060, OpenRouter converts the marker to that format automatically. \u0060ttl\u0060 (\u002230m\u0022 or \u002212h\u0022) overrides the request-level \u0060prompt_cache_options.ttl\u0060 for this boundary; 12h writes bill at the higher cache-write rate.",
+            "$ref": "#/components/schemas/PromptCacheBreakpoint"
+          },
           "type": {
             "$ref": "#/components/schemas/InputImageType"
           }
         },
-        "description": "Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image.",
+        "description": "Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image. prompt_cache_breakpoint is forwarded only for image_url inputs; it is ignored when the image is sent by file_id.",
         "example": {
           "detail": "auto",
           "image_url": "https://example.com/image.jpg",
@@ -102244,6 +102560,12 @@
           "$ref": "#/components/schemas/ParameterDescriptor"
         }
       },
+      "ModelInputModalityV2OneOf6PassthroughParametersProperty": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/ParameterDescriptor"
+        }
+      },
       "ModelOutputModalityV2OneOf1PassthroughParametersProperty": {
         "type": "object",
         "additionalProperties": {
@@ -103046,6 +103368,16 @@
         "additionalProperties": {},
         "description": "Optional configuration forwarded as the tool\u0027s \u0060parameters\u0060 object."
       },
+      "GenerationResponseDataMetadataProperty": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Metadata stored on this generation: the request body \u0060metadata\u0060 plus custom \u0060trace\u0060 keys. Present only when the workspace has request metadata storage enabled and the generation has metadata.",
+        "example": {
+          "customer_id": "cust_123"
+        }
+      },
       "LocalShellCallItemActionEnvProperty": {
         "type": "object",
         "additionalProperties": {
@@ -103555,6 +103887,7 @@
           "organization_id",
           "workspace_id",
           "allowed_data_regions",
+          "data_policy",
           "free_model_daily_requests",
           "rate_limit"
         ],
@@ -103623,6 +103956,10 @@
             ],
             "description": "The user ID of the key creator. For organization-owned keys, this is the member who created the key. For individual users, this is the user\u0027s own ID.",
             "example": "user_2dHFtVWx2n56w6HkM0000000000"
+          },
+          "data_policy": {
+            "description": "Zero Data Retention and training rules for requests made with this key. Null when the key cannot read guardrails: a Custom management key without the \u0060guardrails:read\u0060 grant.",
+            "$ref": "#/components/schemas/KeyDataPolicy"
           },
           "effective_budget": {
             "$ref": "#/components/schemas/GetCurrentKey200ResponseDataEffectiveBudget"
@@ -103761,6 +104098,17 @@
           "byok_usage_monthly": 17.38,
           "byok_usage_weekly": 17.38,
           "creator_user_id": "user_2dHFtVWx2n56w6HkM0000000000",
+          "data_policy": {
+            "free_model_training_disabled": true,
+            "paid_model_training_disabled": true,
+            "zdr_required": {
+              "anthropic": true,
+              "google": true,
+              "openai": true,
+              "other": true,
+              "xai": true
+            }
+          },
           "effective_budget": {
             "budget_id": null,
             "guardrail_id": "0df9e665-d932-5740-b2c7-b52af166bc11",
@@ -108952,9 +109300,12 @@
       "CreateScimGroupMappingRequestRole": {
         "enum": [
           "admin",
-          "member"
+          "member",
+          "viewer",
+          "restricted_viewer"
         ],
         "type": "string",
+        "description": "Workspace role granted to members of the SCIM group. \u0060viewer\u0060 and \u0060restricted_viewer\u0060 are coming soon and not yet available (\u0060viewer\u0060 is read-only for the whole workspace; \u0060restricted_viewer\u0060 is read-only for the member\u2019s own activity).",
         "x-ms-enum": {
           "name": "CreateScimGroupMappingRequestRole",
           "modelAsString": false,
@@ -108966,6 +109317,14 @@
             {
               "value": "member",
               "name": "Member"
+            },
+            {
+              "value": "viewer",
+              "name": "Viewer"
+            },
+            {
+              "value": "restricted_viewer",
+              "name": "RestrictedViewer"
             }
           ]
         }
@@ -115039,9 +115398,12 @@
       "ScimGroupMappingRole": {
         "enum": [
           "admin",
-          "member"
+          "member",
+          "viewer",
+          "restricted_viewer"
         ],
         "type": "string",
+        "description": "Workspace role granted to members of the SCIM group. \u0060viewer\u0060 and \u0060restricted_viewer\u0060 are coming soon and not yet available (\u0060viewer\u0060 is read-only for the whole workspace; \u0060restricted_viewer\u0060 is read-only for the member\u2019s own activity).",
         "x-ms-enum": {
           "name": "ScimGroupMappingRole",
           "modelAsString": false,
@@ -115053,6 +115415,14 @@
             {
               "value": "member",
               "name": "Member"
+            },
+            {
+              "value": "viewer",
+              "name": "Viewer"
+            },
+            {
+              "value": "restricted_viewer",
+              "name": "RestrictedViewer"
             }
           ]
         }
@@ -116623,9 +116993,12 @@
       "UpdateScimGroupMappingRequestRole": {
         "enum": [
           "admin",
-          "member"
+          "member",
+          "viewer",
+          "restricted_viewer"
         ],
         "type": "string",
+        "description": "Workspace role granted to members of the SCIM group. \u0060viewer\u0060 and \u0060restricted_viewer\u0060 are coming soon and not yet available (\u0060viewer\u0060 is read-only for the whole workspace; \u0060restricted_viewer\u0060 is read-only for the member\u2019s own activity).",
         "x-ms-enum": {
           "name": "UpdateScimGroupMappingRequestRole",
           "modelAsString": false,
@@ -116637,6 +117010,14 @@
             {
               "value": "member",
               "name": "Member"
+            },
+            {
+              "value": "viewer",
+              "name": "Viewer"
+            },
+            {
+              "value": "restricted_viewer",
+              "name": "RestrictedViewer"
             }
           ]
         }
@@ -118404,6 +118785,22 @@
           ]
         }
       },
+      "DecisionsType": {
+        "enum": [
+          "decisions"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "DecisionsType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "decisions",
+              "name": "Decisions"
+            }
+          ]
+        }
+      },
       "TranscriptionType": {
         "enum": [
           "transcription"
@@ -118448,22 +118845,6 @@
             {
               "value": "rerank",
               "name": "Rerank"
-            }
-          ]
-        }
-      },
-      "DecisionsType": {
-        "enum": [
-          "decisions"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "DecisionsType",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "decisions",
-              "name": "Decisions"
             }
           ]
         }
@@ -122073,6 +122454,99 @@
             {
               "value": "base64",
               "name": "Base64"
+            }
+          ]
+        }
+      },
+      "ModelInputModalityV2OneOf6SupportedInputsAssetsValuesItem": {
+        "enum": [
+          "png",
+          "jpg",
+          "jpeg",
+          "webp",
+          "pdf"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ModelInputModalityV2OneOf6SupportedInputsAssetsValuesItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "png",
+              "name": "Png"
+            },
+            {
+              "value": "jpg",
+              "name": "Jpg"
+            },
+            {
+              "value": "jpeg",
+              "name": "Jpeg"
+            },
+            {
+              "value": "webp",
+              "name": "Webp"
+            },
+            {
+              "value": "pdf",
+              "name": "Pdf"
+            }
+          ]
+        }
+      },
+      "ModelInputModalityV2OneOf6SupportedInputsMediaPartsValuesItem": {
+        "enum": [
+          "image_url",
+          "input_audio",
+          "video_url",
+          "file"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ModelInputModalityV2OneOf6SupportedInputsMediaPartsValuesItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "image_url",
+              "name": "ImageUrl"
+            },
+            {
+              "value": "input_audio",
+              "name": "InputAudio"
+            },
+            {
+              "value": "video_url",
+              "name": "VideoUrl"
+            },
+            {
+              "value": "file",
+              "name": "File"
+            }
+          ]
+        }
+      },
+      "ModelInputModalityV2OneOf6SupportedInputsStateValuesItem": {
+        "enum": [
+          "string",
+          "object",
+          "array"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ModelInputModalityV2OneOf6SupportedInputsStateValuesItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "string",
+              "name": "StringValue"
+            },
+            {
+              "value": "object",
+              "name": "ObjectValue"
+            },
+            {
+              "value": "array",
+              "name": "Array"
             }
           ]
         }
@@ -128239,6 +128713,31 @@
           }
         ]
       },
+      "ModelInputModalityV2OneOf6Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ModelInputModalityV2"
+          },
+          {
+            "required": [
+              "type"
+            ],
+            "type": "object",
+            "properties": {
+              "passthrough_parameters": {
+                "$ref": "#/components/schemas/ModelInputModalityV2OneOf6PassthroughParametersProperty"
+              },
+              "supported_inputs": {
+                "$ref": "#/components/schemas/ModelInputModalityV2OneOf6SupportedInputs"
+              },
+              "type": {
+                "$ref": "#/components/schemas/DecisionsType"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
       "ModelOutputModalityV2OneOf1Variant": {
         "allOf": [
           {
@@ -128730,11 +129229,15 @@
                   "string"
                 ]
               },
+              "prompt_cache_breakpoint": {
+                "description": "Marks an explicit prompt-cache boundary on this content block (OpenAI-style). Everything through the block carrying this marker is part of the candidate cached prefix. Supported natively by OpenAI GPT-5.6 and newer; on providers that use Anthropic-style \u0060cache_control\u0060, OpenRouter converts the marker to that format automatically. \u0060ttl\u0060 (\u002230m\u0022 or \u002212h\u0022) overrides the request-level \u0060prompt_cache_options.ttl\u0060 for this boundary; 12h writes bill at the higher cache-write rate.",
+                "$ref": "#/components/schemas/PromptCacheBreakpoint"
+              },
               "type": {
                 "$ref": "#/components/schemas/InputImageType"
               }
             },
-            "description": "Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image.",
+            "description": "Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image. prompt_cache_breakpoint is forwarded only for image_url inputs; it is ignored when the image is sent by file_id.",
             "example": {
               "detail": "auto",
               "image_url": "https://example.com/image.jpg",
@@ -151892,6 +152395,24 @@
       },
       "additionalProperties": false
     },
+    "ModelInputModalityV2OneOf6": {
+      "required": [
+        "type"
+      ],
+      "type": "object",
+      "properties": {
+        "passthrough_parameters": {
+          "$ref": "#/components/schemas/ModelInputModalityV2OneOf6PassthroughParametersProperty"
+        },
+        "supported_inputs": {
+          "$ref": "#/components/schemas/ModelInputModalityV2OneOf6SupportedInputs"
+        },
+        "type": {
+          "$ref": "#/components/schemas/DecisionsType"
+        }
+      },
+      "additionalProperties": false
+    },
     "ModelOutputModalityV2OneOf1": {
       "required": [
         "type",
@@ -152524,7 +153045,7 @@
       "properties": {
         "is_owner": {
           "type": "boolean",
-          "description": "Whether your organization manages this endpoint. \u0060false\u0060 means your organization has a routing grant but someone else, usually OpenRouter, manages the endpoint, so get, update, delete and state-change calls return 404. Check \u0060status\u0060 for whether the endpoint is currently routable.",
+          "description": "Whether your organization manages this endpoint. \u0060false\u0060 means your organization has a routing grant but someone else, usually OpenRouter, manages the endpoint, so get, update, delete and state-change calls return 403 \u0060endpoint_not_managed\u0060. Check \u0060status\u0060 for whether the endpoint is currently routable.",
           "example": true
         }
       }
@@ -156119,6 +156640,12 @@
         "$ref": "#/components/schemas/ParameterDescriptor"
       }
     },
+    "ModelInputModalityV2OneOf6PassthroughParameters": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/components/schemas/ParameterDescriptor"
+      }
+    },
     "ModelOutputModalityV2OneOf1PassthroughParameters": {
       "type": "object",
       "additionalProperties": {
@@ -156317,6 +156844,16 @@
       "type": "object",
       "additionalProperties": {},
       "description": "Optional configuration forwarded as the tool\u0027s \u0060parameters\u0060 object."
+    },
+    "GenerationResponseDataMetadata": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Metadata stored on this generation: the request body \u0060metadata\u0060 plus custom \u0060trace\u0060 keys. Present only when the workspace has request metadata storage enabled and the generation has metadata.",
+      "example": {
+        "customer_id": "cust_123"
+      }
     },
     "LocalShellCallItemActionEnv": {
       "type": "object",
@@ -157855,11 +158392,15 @@
             "string"
           ]
         },
+        "prompt_cache_breakpoint": {
+          "description": "Marks an explicit prompt-cache boundary on this content block (OpenAI-style). Everything through the block carrying this marker is part of the candidate cached prefix. Supported natively by OpenAI GPT-5.6 and newer; on providers that use Anthropic-style \u0060cache_control\u0060, OpenRouter converts the marker to that format automatically. \u0060ttl\u0060 (\u002230m\u0022 or \u002212h\u0022) overrides the request-level \u0060prompt_cache_options.ttl\u0060 for this boundary; 12h writes bill at the higher cache-write rate.",
+          "$ref": "#/components/schemas/PromptCacheBreakpoint"
+        },
         "type": {
           "$ref": "#/components/schemas/InputImageType"
         }
       },
-      "description": "Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image.",
+      "description": "Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image. prompt_cache_breakpoint is forwarded only for image_url inputs; it is ignored when the image is sent by file_id.",
       "example": {
         "detail": "auto",
         "image_url": "https://example.com/image.jpg",

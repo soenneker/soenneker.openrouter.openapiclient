@@ -32,6 +32,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("byok_usage_weekly") is { } nullNodeByokUsageWeekly && nullNodeByokUsageWeekly.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ByokUsageWeekly = null;
             if (parseNode.GetChildNode("creator_user_id") is null) { _explicitNullValueCreatorUserId = default!; _explicitNullProperties?.Remove("creator_user_id"); }
             else if (parseNode.GetChildNode("creator_user_id") is { } nullNodeCreatorUserId && nullNodeCreatorUserId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CreatorUserId = null;
+            if (parseNode.GetChildNode("data_policy") is null) { _explicitNullValueDataPolicy = default!; _explicitNullProperties?.Remove("data_policy"); }
+            else if (parseNode.GetChildNode("data_policy") is { } nullNodeDataPolicy && nullNodeDataPolicy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DataPolicy = null;
             if (parseNode.GetChildNode("effective_budget") is null) { _explicitNullValueEffectiveBudget = default!; _explicitNullProperties?.Remove("effective_budget"); }
             else if (parseNode.GetChildNode("effective_budget") is { } nullNodeEffectiveBudget && nullNodeEffectiveBudget.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EffectiveBudget = null;
             if (parseNode.GetChildNode("expires_at") is null) { _explicitNullValueExpiresAt = default!; _explicitNullProperties?.Remove("expires_at"); }
@@ -113,6 +115,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 #else
         public string CreatorUserId { get => _explicitNullValueCreatorUserId; set { _explicitNullValueCreatorUserId = value; AdditionalData?.Remove("creator_user_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("creator_user_id"); else _explicitNullProperties?.Remove("creator_user_id"); } }
         private string _explicitNullValueCreatorUserId = default!;
+#endif
+        /// <summary>Zero Data Retention and training rules for requests made with this key. Null when the key cannot read guardrails: a Custom management key without the `guardrails:read` grant.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.KeyDataPolicy? DataPolicy { get => _explicitNullValueDataPolicy; set { _explicitNullValueDataPolicy = value; AdditionalData?.Remove("data_policy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data_policy"); else _explicitNullProperties?.Remove("data_policy"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.KeyDataPolicy? _explicitNullValueDataPolicy = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.KeyDataPolicy DataPolicy { get => _explicitNullValueDataPolicy; set { _explicitNullValueDataPolicy = value; AdditionalData?.Remove("data_policy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data_policy"); else _explicitNullProperties?.Remove("data_policy"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.KeyDataPolicy _explicitNullValueDataPolicy = default!;
 #endif
         /// <summary>One budget layer that applies to requests made with this key, with the spend enforcement compares against it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -242,7 +254,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(25)
+            return new Dictionary<string, Action<IParseNode>>(26)
             {
                 { "allowed_data_regions", n => { AllowedDataRegions = n.GetCollectionOfEnumValues<global::Soenneker.OpenRouter.OpenApiClient.Models.GetCurrentKey200ResponseDataAllowedDataRegionsItem>()?.AsList(); } },
                 { "budgets", n => { Budgets = n.GetCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.KeyBudget>(global::Soenneker.OpenRouter.OpenApiClient.Models.KeyBudget.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -251,6 +263,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 { "byok_usage_monthly", n => { ByokUsageMonthly = n.GetDoubleValue(); } },
                 { "byok_usage_weekly", n => { ByokUsageWeekly = n.GetDoubleValue(); } },
                 { "creator_user_id", n => { CreatorUserId = n.GetStringValue(); } },
+                { "data_policy", n => { DataPolicy = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.KeyDataPolicy>(global::Soenneker.OpenRouter.OpenApiClient.Models.KeyDataPolicy.CreateFromDiscriminatorValue); } },
                 { "effective_budget", n => { EffectiveBudget = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.GetCurrentKey200ResponseDataEffectiveBudget>(global::Soenneker.OpenRouter.OpenApiClient.Models.GetCurrentKey200ResponseDataEffectiveBudget.CreateFromDiscriminatorValue); } },
                 { "expires_at", n => { ExpiresAt = n.GetDateTimeOffsetValue(); } },
                 { "free_model_daily_requests", n => { FreeModelDailyRequests = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.FreeModelDailyRequests>(global::Soenneker.OpenRouter.OpenApiClient.Models.FreeModelDailyRequests.CreateFromDiscriminatorValue); } },
@@ -285,6 +298,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteDoubleValue("byok_usage_monthly", ByokUsageMonthly);
             writer.WriteDoubleValue("byok_usage_weekly", ByokUsageWeekly);
             writer.WriteStringValue("creator_user_id", CreatorUserId);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.KeyDataPolicy>("data_policy", DataPolicy);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.GetCurrentKey200ResponseDataEffectiveBudget>("effective_budget", EffectiveBudget);
             writer.WriteDateTimeOffsetValue("expires_at", ExpiresAt);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.FreeModelDailyRequests>("free_model_daily_requests", FreeModelDailyRequests);
