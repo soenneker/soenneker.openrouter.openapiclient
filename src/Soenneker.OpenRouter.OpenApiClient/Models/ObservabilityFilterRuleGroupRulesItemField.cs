@@ -32,6 +32,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         #pragma warning disable CS1591
         FinishReason,
         #pragma warning restore CS1591
+        [EnumMember(Value = "zdr_enforced")]
+        #pragma warning disable CS1591
+        ZdrEnforced,
+        #pragma warning restore CS1591
         [EnumMember(Value = "input")]
         #pragma warning disable CS1591
         Input,

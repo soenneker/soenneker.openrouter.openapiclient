@@ -26,6 +26,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("frame_count") is { } nullNodeFrameCount && nullNodeFrameCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FrameCount = null;
             if (parseNode.GetChildNode("frame_duration_ms") is null) { _explicitNullValueFrameDurationMs = default!; _explicitNullProperties?.Remove("frame_duration_ms"); }
             else if (parseNode.GetChildNode("frame_duration_ms") is { } nullNodeFrameDurationMs && nullNodeFrameDurationMs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FrameDurationMs = null;
+            if (parseNode.GetChildNode("image_edit_details") is null) { _explicitNullValueImageEditDetails = default!; _explicitNullProperties?.Remove("image_edit_details"); }
+            else if (parseNode.GetChildNode("image_edit_details") is { } nullNodeImageEditDetails && nullNodeImageEditDetails.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ImageEditDetails = null;
             if (parseNode.GetChildNode("input_references") is null) { _explicitNullValueInputReferences = default!; _explicitNullProperties?.Remove("input_references"); }
             else if (parseNode.GetChildNode("input_references") is { } nullNodeInputReferences && nullNodeInputReferences.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InputReferences = null;
             if (parseNode.GetChildNode("markup") is null) { _explicitNullValueMarkup = default!; _explicitNullProperties?.Remove("markup"); }
@@ -76,6 +78,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <summary>Display time of each animation frame in milliseconds (20-2000) when `output_format` is `gif`. Ignored by models that do not produce animations.</summary>
         public int? FrameDurationMs { get => _explicitNullValueFrameDurationMs; set { _explicitNullValueFrameDurationMs = value; AdditionalData?.Remove("frame_duration_ms"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("frame_duration_ms"); else _explicitNullProperties?.Remove("frame_duration_ms"); } }
         private int? _explicitNullValueFrameDurationMs = default!;
+        /// <summary>Provider edit state from a previous image response (`data[].image_edit_details`), passed back unchanged together with that image in `input_references` to continue editing it. Forwarded only to the provider named by its `format` (OpenAI gpt-image `encrypted_edit_state`, Gemini `thoughtSignature`) and ignored by other providers. For Gemini, put that image first in `input_references`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageEditDetail>? ImageEditDetails { get => _explicitNullValueImageEditDetails; set { _explicitNullValueImageEditDetails = value; AdditionalData?.Remove("image_edit_details"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("image_edit_details"); else _explicitNullProperties?.Remove("image_edit_details"); } }
+        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageEditDetail>? _explicitNullValueImageEditDetails = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageEditDetail> ImageEditDetails { get => _explicitNullValueImageEditDetails; set { _explicitNullValueImageEditDetails = value; AdditionalData?.Remove("image_edit_details"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("image_edit_details"); else _explicitNullProperties?.Remove("image_edit_details"); } }
+        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageEditDetail> _explicitNullValueImageEditDetails = default!;
+#endif
         /// <summary>Reference images to guide image-to-image generation, as base64 data URLs or HTTP(S) URLs.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -213,12 +225,13 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(21)
+            return new Dictionary<string, Action<IParseNode>>(22)
             {
                 { "aspect_ratio", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationRequestAspectRatio>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAspectRatio = default; _explicitNullProperties?.Remove("aspect_ratio"); AdditionalData["aspect_ratio"] = unknown; } else { AspectRatio = parsed; AdditionalData.Remove("aspect_ratio"); } } },
                 { "background", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationRequestBackground>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueBackground = default; _explicitNullProperties?.Remove("background"); AdditionalData["background"] = unknown; } else { Background = parsed; AdditionalData.Remove("background"); } } },
                 { "frame_count", n => { FrameCount = n.GetIntValue(); } },
                 { "frame_duration_ms", n => { FrameDurationMs = n.GetIntValue(); } },
+                { "image_edit_details", n => { ImageEditDetails = n.GetCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageEditDetail>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageEditDetail.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "input_references", n => { InputReferences = n.GetCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.ContentPartImage>(global::Soenneker.OpenRouter.OpenApiClient.Models.ContentPartImage.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "markup", n => { Markup = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationRequestMarkup>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationRequestMarkup.CreateFromDiscriminatorValue); } },
                 { "model", n => { Model = n.GetStringValue(); } },
@@ -249,6 +262,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationRequestBackground>("background", Background);
             writer.WriteIntValue("frame_count", FrameCount);
             writer.WriteIntValue("frame_duration_ms", FrameDurationMs);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageEditDetail>("image_edit_details", ImageEditDetails);
             writer.WriteCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.ContentPartImage>("input_references", InputReferences);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationRequestMarkup>("markup", Markup);
             writer.WriteStringValue("model", Model);

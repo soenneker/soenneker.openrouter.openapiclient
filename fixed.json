@@ -28341,6 +28341,848 @@
         "x-speakeasy-name-override": "update"
       }
     },
+    "/routing/shadow-rules": {
+      "get": {
+        "tags": [
+          "Shadow Routing"
+        ],
+        "summary": "List shadow rules",
+        "description": "List a workspace\u0027s shadow rules, oldest first. A workspace holds at most 20 rules. Enterprise private beta. Accounts without access receive 403. Requires an organization [management key](/docs/guides/overview/auth/management-api-keys) with \u0060shadow_rules:read\u0060, \u0060private_endpoints:read\u0060 and \u0060byok:read\u0060.",
+        "operationId": "ListShadowRules",
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "query",
+            "description": "The workspace whose rules are listed.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The workspace whose rules are listed.",
+              "format": "uuid",
+              "example": "550e8400-e29b-41d4-a716-446655440000"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The workspace shadow rules",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListShadowRulesResponse"
+                },
+                "example": {
+                  "data": [
+                    {
+                      "created_at": "2026-10-21T10:30:00.000Z",
+                      "enabled": true,
+                      "id": "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b",
+                      "sample_percent": 10,
+                      "source_model": "anthropic/claude-opus-5.5-20260921",
+                      "target_byok_key_id": null,
+                      "target_endpoint_id": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890",
+                      "target_model": null,
+                      "updated_at": "2026-10-21T10:30:00.000Z",
+                      "workspace_id": "550e8400-e29b-41d4-a716-446655440000"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid request parameters or malformed input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 400,
+                    "message": "Invalid request parameters"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 401,
+                    "message": "Missing Authentication header"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden - Authentication successful but insufficient permissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 403,
+                    "message": "Only management keys can perform this operation"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found - Resource does not exist",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 404,
+                    "message": "Resource not found"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error - Unexpected server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 500,
+                    "message": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-speakeasy-name-override": "list"
+      },
+      "post": {
+        "tags": [
+          "Shadow Routing"
+        ],
+        "summary": "Create a shadow rule",
+        "description": "Create a shadow rule that copies the traffic \u0060source_model\u0060 serves in a workspace to one pinned target. The workspace must have a shadow key, and its mode must allow shadow traffic (HIPAA workspaces refuse it). A workspace holds at most 20 rules; a 21st returns 409. A target the workspace cannot use, including an endpoint its data policy refuses (see \u0060ineligibility_reasons\u0060 on the targets list), returns 400. Copies start only once shadow routing is enabled for your account. Enterprise private beta. Accounts without access receive 403. Requires an organization [management key](/docs/guides/overview/auth/management-api-keys) with \u0060shadow_rules:write\u0060, \u0060private_endpoints:read\u0060 and \u0060byok:read\u0060.",
+        "operationId": "CreateShadowRule",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateShadowRuleRequest"
+              },
+              "example": {
+                "sample_percent": 10,
+                "source_model": "anthropic/claude-opus-5.5-20260921",
+                "target_endpoint_id": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890",
+                "workspace_id": "550e8400-e29b-41d4-a716-446655440000"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Shadow rule created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShadowRuleResponse"
+                },
+                "example": {
+                  "data": {
+                    "created_at": "2026-10-21T10:30:00.000Z",
+                    "enabled": true,
+                    "id": "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b",
+                    "sample_percent": 10,
+                    "source_model": "anthropic/claude-opus-5.5-20260921",
+                    "target_byok_key_id": null,
+                    "target_endpoint_id": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890",
+                    "target_model": null,
+                    "updated_at": "2026-10-21T10:30:00.000Z",
+                    "workspace_id": "550e8400-e29b-41d4-a716-446655440000"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid request parameters or malformed input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 400,
+                    "message": "Invalid request parameters"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 401,
+                    "message": "Missing Authentication header"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden - Authentication successful but insufficient permissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 403,
+                    "message": "Only management keys can perform this operation"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found - Resource does not exist",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 404,
+                    "message": "Resource not found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict - Resource conflict or concurrent modification",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 409,
+                    "message": "Resource conflict. Please try again later."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error - Unexpected server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 500,
+                    "message": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Shadow rule created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShadowRuleResponse"
+                },
+                "example": {
+                  "data": {
+                    "created_at": "2026-10-21T10:30:00.000Z",
+                    "enabled": true,
+                    "id": "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b",
+                    "sample_percent": 10,
+                    "source_model": "anthropic/claude-opus-5.5-20260921",
+                    "target_byok_key_id": null,
+                    "target_endpoint_id": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890",
+                    "target_model": null,
+                    "updated_at": "2026-10-21T10:30:00.000Z",
+                    "workspace_id": "550e8400-e29b-41d4-a716-446655440000"
+                  }
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        },
+        "x-speakeasy-name-override": "create"
+      }
+    },
+    "/routing/shadow-rules/{id}": {
+      "delete": {
+        "tags": [
+          "Shadow Routing"
+        ],
+        "summary": "Delete a shadow rule",
+        "description": "Delete a shadow rule by its \u0060id\u0060. Deleting stays available in every workspace mode, so a restricted workspace can always remove the rules it holds. Enterprise private beta. Accounts without access receive 403. Requires an organization [management key](/docs/guides/overview/auth/management-api-keys) with \u0060shadow_rules:write\u0060, \u0060private_endpoints:read\u0060 and \u0060byok:read\u0060.",
+        "operationId": "DeleteShadowRule",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The shadow rule ID.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The shadow rule ID.",
+              "format": "uuid",
+              "example": "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Shadow rule deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteShadowRuleResponse"
+                },
+                "example": {
+                  "deleted": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid request parameters or malformed input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 400,
+                    "message": "Invalid request parameters"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 401,
+                    "message": "Missing Authentication header"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden - Authentication successful but insufficient permissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 403,
+                    "message": "Only management keys can perform this operation"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found - Resource does not exist",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 404,
+                    "message": "Resource not found"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error - Unexpected server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 500,
+                    "message": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-speakeasy-name-override": "delete"
+      },
+      "get": {
+        "tags": [
+          "Shadow Routing"
+        ],
+        "summary": "Get a shadow rule",
+        "description": "Get a shadow rule by its \u0060id\u0060. Enterprise private beta. Accounts without access receive 403. Requires an organization [management key](/docs/guides/overview/auth/management-api-keys) with \u0060shadow_rules:read\u0060, \u0060private_endpoints:read\u0060 and \u0060byok:read\u0060.",
+        "operationId": "GetShadowRule",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The shadow rule ID.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The shadow rule ID.",
+              "format": "uuid",
+              "example": "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The shadow rule",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShadowRuleResponse"
+                },
+                "example": {
+                  "data": {
+                    "created_at": "2026-10-21T10:30:00.000Z",
+                    "enabled": true,
+                    "id": "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b",
+                    "sample_percent": 10,
+                    "source_model": "anthropic/claude-opus-5.5-20260921",
+                    "target_byok_key_id": null,
+                    "target_endpoint_id": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890",
+                    "target_model": null,
+                    "updated_at": "2026-10-21T10:30:00.000Z",
+                    "workspace_id": "550e8400-e29b-41d4-a716-446655440000"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid request parameters or malformed input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 400,
+                    "message": "Invalid request parameters"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 401,
+                    "message": "Missing Authentication header"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden - Authentication successful but insufficient permissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 403,
+                    "message": "Only management keys can perform this operation"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found - Resource does not exist",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 404,
+                    "message": "Resource not found"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error - Unexpected server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 500,
+                    "message": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-speakeasy-name-override": "get"
+      },
+      "patch": {
+        "tags": [
+          "Shadow Routing"
+        ],
+        "summary": "Update a shadow rule",
+        "description": "Update a shadow rule by its \u0060id\u0060. Omitted fields keep their value and \u0060null\u0060 clears a nullable field; a field equal to its stored value is not a change. \u0060workspace_id\u0060 and \u0060source_model\u0060 are fixed at creation and return 400 when they differ. Editing the target, \u0060target_model\u0060 or \u0060sample_percent\u0060, and resuming a paused rule, need the same workspace shadow key and mode as creating one. Pausing (\u0060enabled: false\u0060) is always allowed. Enterprise private beta. Accounts without access receive 403. Requires an organization [management key](/docs/guides/overview/auth/management-api-keys) with \u0060shadow_rules:write\u0060, \u0060private_endpoints:read\u0060 and \u0060byok:read\u0060.",
+        "operationId": "UpdateShadowRule",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The shadow rule ID.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The shadow rule ID.",
+              "format": "uuid",
+              "example": "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateShadowRuleRequest"
+              },
+              "example": {
+                "enabled": false,
+                "sample_percent": 25
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The updated shadow rule",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShadowRuleResponse"
+                },
+                "example": {
+                  "data": {
+                    "created_at": "2026-10-21T10:30:00.000Z",
+                    "enabled": false,
+                    "id": "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b",
+                    "sample_percent": 25,
+                    "source_model": "anthropic/claude-opus-5.5-20260921",
+                    "target_byok_key_id": null,
+                    "target_endpoint_id": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890",
+                    "target_model": null,
+                    "updated_at": "2026-10-21T10:30:00.000Z",
+                    "workspace_id": "550e8400-e29b-41d4-a716-446655440000"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid request parameters or malformed input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 400,
+                    "message": "Invalid request parameters"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 401,
+                    "message": "Missing Authentication header"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden - Authentication successful but insufficient permissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 403,
+                    "message": "Only management keys can perform this operation"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found - Resource does not exist",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 404,
+                    "message": "Resource not found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict - Resource conflict or concurrent modification",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 409,
+                    "message": "Resource conflict. Please try again later."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error - Unexpected server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 500,
+                    "message": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-speakeasy-name-override": "update"
+      }
+    },
+    "/routing/shadow-rules/targets": {
+      "get": {
+        "tags": [
+          "Shadow Routing"
+        ],
+        "summary": "List shadow rule targets",
+        "description": "List the endpoints and BYOK credentials a workspace\u0027s shadow rules may pin copies to, by the same eligibility rule writes enforce. Each endpoint lists the reasons the workspace\u0027s data policy refuses its copies there, empty when a rule can pin it. Pass \u0060model\u0060 to include the public endpoints serving it. Enterprise private beta. Accounts without access receive 403. Requires an organization [management key](/docs/guides/overview/auth/management-api-keys) with \u0060shadow_rules:read\u0060, \u0060private_endpoints:read\u0060 and \u0060byok:read\u0060.",
+        "operationId": "ListShadowRuleTargets",
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "query",
+            "description": "The workspace whose rules would pin the targets.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The workspace whose rules would pin the targets.",
+              "format": "uuid",
+              "example": "550e8400-e29b-41d4-a716-446655440000"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "description": "Also list the public endpoints serving this model. A model variant permaslug: the \u0060canonical_slug\u0060 of a model in \u0060GET /api/v1/models\u0060, followed by the variant suffix of its \u0060id\u0060 for a variant such as \u0060:free\u0060. Stored and returned exactly as sent; slugs and aliases are rejected, not resolved.",
+            "schema": {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string",
+              "description": "Also list the public endpoints serving this model. A model variant permaslug: the \u0060canonical_slug\u0060 of a model in \u0060GET /api/v1/models\u0060, followed by the variant suffix of its \u0060id\u0060 for a variant such as \u0060:free\u0060. Stored and returned exactly as sent; slugs and aliases are rejected, not resolved.",
+              "example": "anthropic/claude-opus-5.5-20260921"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The targets the workspace rules may pin",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListShadowRuleTargetsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid request parameters or malformed input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 400,
+                    "message": "Invalid request parameters"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 401,
+                    "message": "Missing Authentication header"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden - Authentication successful but insufficient permissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 403,
+                    "message": "Only management keys can perform this operation"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found - Resource does not exist",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 404,
+                    "message": "Resource not found"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error - Unexpected server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 500,
+                    "message": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-speakeasy-name-override": "listTargets"
+      }
+    },
     "/scim/group-mappings": {
       "get": {
         "tags": [
@@ -30243,7 +31085,7 @@
           "Vault"
         ],
         "summary": "List the connections an intern can use",
-        "description": "Lists the connections in scope for the intern, by the key of their card on the dashboard\u0027s Connections tab: \u0060github\u0060, \u0060slack\u0060, \u0060google\u0060, a catalog MCP server such as \u0060linear\u0060 or \u0060notion\u0060, or \u0060mcp:\u003Chost\u003E\u0060 for a custom MCP server. A connection is listed when it is stored, enabled, and not turned off or hidden for this intern, as the Connections tab lists it; whether its last test passed is not part of the rule. \u0060ori features add\u0060 checks a feature\u0027s \u0060ori.requires.connections\u0060 against this list. \u0060routing\u0060 is the vault\u0027s routing table for the intern: the credentials it holds and what it would inject each for, from the same lookups the egress proxy picks a credential with, GitHub repository coverage read through the installation token and cached. \u0060routing_text\u0060 is that table as the lines the intern reads in its instructions. Never credentials. Returns 404 for an intern the key cannot see. The scope is selected by the API key: workspace routes act on the key\u0027s active workspace and intern routes act on one intern inside that workspace. There is no default workspace and no fallback to another scope. Every vault route, including reads, requires access to the Intern API programme and returns 404 outside it. An intern\u0027s own API key is confined to that intern: it can always read the intern\u0027s secrets and effective secrets, writes to them follow the rules above, and every other intern and every workspace route answers 404. Requests on regional hostnames such as \u0060eu.openrouter.ai\u0060 are refused. [API key](/docs/api-reference/authentication) required.",
+        "description": "Lists the connections in scope for the intern, by the key of their card on the dashboard\u0027s Connections tab: \u0060github\u0060, \u0060slack\u0060, \u0060google\u0060, a catalog MCP server such as \u0060linear\u0060 or \u0060notion\u0060, or \u0060mcp:\u003Chost\u003E\u0060 for a custom MCP server. A catalog MCP server is also listed as \u0060mcp:\u003Chost\u003E\u0060, the key it had before the catalog named it, so a feature that requires either one finds it. A connection is listed when it is stored, enabled, and not turned off or hidden for this intern, as the Connections tab lists it; whether its last test passed is not part of the rule. \u0060ori features add\u0060 checks a feature\u0027s \u0060ori.requires.connections\u0060 against this list. \u0060routing\u0060 is the vault\u0027s routing table for the intern: the credentials it holds and what it would inject each for, from the same lookups the egress proxy picks a credential with, GitHub repository coverage read through the installation token and cached. \u0060routing_text\u0060 is that table as the lines the intern reads in its instructions. Never credentials. Returns 404 for an intern the key cannot see. The scope is selected by the API key: workspace routes act on the key\u0027s active workspace and intern routes act on one intern inside that workspace. There is no default workspace and no fallback to another scope. Every vault route, including reads, requires access to the Intern API programme and returns 404 outside it. An intern\u0027s own API key is confined to that intern: it can always read the intern\u0027s secrets and effective secrets, writes to them follow the rules above, and every other intern and every workspace route answers 404. Requests on regional hostnames such as \u0060eu.openrouter.ai\u0060 are refused. [API key](/docs/api-reference/authentication) required.",
         "operationId": "ListInternConnections",
         "parameters": [
           {
@@ -40608,6 +41450,13 @@
         ],
         "type": "object",
         "properties": {
+          "image_edit_details": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImageEditDetail"
+            },
+            "description": "Encrypted provider state for continuing an edit of this image, such as OpenAI gpt-image \u0060encrypted_edit_state\u0060 or the Gemini image \u0060thoughtSignature\u0060. Pass the entries back unchanged as \u0060image_edit_details\u0060, together with this image in \u0060input_references\u0060, on a follow-up image-to-image request to the same provider. Present only when the provider returned it."
+          },
           "layer": {
             "description": "Layer metadata, present when the request asked the provider to split the image into layers (Seedream: \u0060provider.options.seed.layer_decomposition: true\u0060 with the required \u0060layer_decomposition_options.max_images\u0060, 2 to 16). Decomposition requires \u0060n\u0060 to be 1 or omitted; the response returns up to \u0060max_images\u0060 images (the base image plus its layers).",
             "$ref": "#/components/schemas/ImageGenerationLayer"
@@ -47049,6 +47898,81 @@
           }
         }
       },
+      "CreateShadowRuleRequest": {
+        "required": [
+          "workspace_id",
+          "source_model"
+        ],
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether the rule copies traffic. A paused rule keeps its settings. Defaults to \u0060true\u0060.",
+            "default": true,
+            "example": true
+          },
+          "sample_percent": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The sampling percentage for matching traffic. Requests are bucketed by resolved session ID, then by conversation ID when available, otherwise sampled individually. \u0060null\u0060 and \u0060100\u0060 copy every matching request. Defaults to \u0060null\u0060.",
+            "example": 10
+          },
+          "source_model": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string",
+            "description": "The model whose requests are copied: a request matches when the first model the router resolves for it is this one. A model variant permaslug: the \u0060canonical_slug\u0060 of a model in \u0060GET /api/v1/models\u0060, followed by the variant suffix of its \u0060id\u0060 for a variant such as \u0060:free\u0060. Stored and returned exactly as sent; slugs and aliases are rejected, not resolved. Fixed at creation.",
+            "example": "anthropic/claude-opus-5.5-20260921"
+          },
+          "target_byok_key_id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The BYOK credential (\u0060id\u0060 from \u0060/api/v1/byok\u0060) every copy is pinned to, with no fallback. Exactly one of this and \u0060target_endpoint_id\u0060 is set.",
+            "format": "uuid",
+            "default": null,
+            "example": null
+          },
+          "target_endpoint_id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The endpoint every copy is pinned to, with no fallback: a private endpoint granted to your organization or a public endpoint, as listed by \u0060GET /api/v1/routing/shadow-rules/targets\u0060. Exactly one of this and \u0060target_byok_key_id\u0060 is set.",
+            "format": "uuid",
+            "default": null,
+            "example": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890"
+          },
+          "target_model": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The model each copy runs. \u0060null\u0060 runs the copy on \u0060source_model\u0060. A model variant permaslug: the \u0060canonical_slug\u0060 of a model in \u0060GET /api/v1/models\u0060, followed by the variant suffix of its \u0060id\u0060 for a variant such as \u0060:free\u0060. Stored and returned exactly as sent; slugs and aliases are rejected, not resolved. Defaults to \u0060null\u0060.",
+            "default": null,
+            "example": null
+          },
+          "workspace_id": {
+            "type": "string",
+            "description": "The workspace whose traffic the rule copies. Fixed at creation: a rule cannot move between workspaces.",
+            "format": "uuid",
+            "example": "550e8400-e29b-41d4-a716-446655440000"
+          }
+        },
+        "example": {
+          "sample_percent": 10,
+          "source_model": "anthropic/claude-opus-5.5-20260921",
+          "target_endpoint_id": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890",
+          "workspace_id": "550e8400-e29b-41d4-a716-446655440000"
+        }
+      },
       "CreateWorkspaceRequest": {
         "required": [
           "name",
@@ -47730,6 +48654,52 @@
         },
         "additionalProperties": false,
         "description": "An image sent once and referenced by its key in the \u0060assets\u0060 map. \u0060data_base64\u0060 is the PNG or JPEG file in standard base64 with no \u0060data:\u0060 prefix. The multipart \u0060part\u0060 field of TypeSafe\u0027s API is not accepted."
+      },
+      "DecisionsMultiChoiceAnswer": {
+        "required": [
+          "type",
+          "choices"
+        ],
+        "type": "object",
+        "properties": {
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Every selected option key; empty when no option applies."
+          },
+          "confidence": {
+            "type": "number",
+            "description": "The probability that \u0060choices\u0060 is exactly the right set.",
+            "format": "double"
+          },
+          "probabilities": {
+            "$ref": "#/components/schemas/DecisionsMultiChoiceAnswerProbabilitiesProperty"
+          },
+          "type": {
+            "$ref": "#/components/schemas/MultiChoiceType"
+          }
+        }
+      },
+      "DecisionsMultiChoiceQuestion": {
+        "required": [
+          "type",
+          "criteria"
+        ],
+        "type": "object",
+        "properties": {
+          "criteria": {
+            "$ref": "#/components/schemas/DecisionsMultiChoiceQuestionCriteriaProperty"
+          },
+          "instructions": {
+            "$ref": "#/components/schemas/DecisionsMultiChoiceQuestionInstructions"
+          },
+          "type": {
+            "$ref": "#/components/schemas/MultiChoiceType"
+          }
+        },
+        "description": "Selects every option in \u0060criteria\u0060 that applies, possibly none, in one pass. Answered only by endpoints that serve it natively; every other endpoint rejects it with \u0060400\u0060 before anything is sent upstream."
       },
       "DecisionsNativeEvidenceSource": {
         "required": [
@@ -49374,6 +50344,24 @@
             "default": true,
             "x-client-original-const": true
           }
+        }
+      },
+      "DeleteShadowRuleResponse": {
+        "required": [
+          "deleted"
+        ],
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "boolean",
+            "description": "Confirmation that the shadow rule was deleted.",
+            "default": true,
+            "x-client-original-const": true,
+            "example": true
+          }
+        },
+        "example": {
+          "deleted": true
         }
       },
       "DeleteWorkspaceBudgetResponse": {
@@ -52806,6 +53794,37 @@
           }
         }
       },
+      "ImageEditDetail": {
+        "required": [
+          "type",
+          "format",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "string",
+            "description": "Opaque provider state. Pass it back unchanged."
+          },
+          "format": {
+            "$ref": "#/components/schemas/ImageEditDetailFormat"
+          },
+          "id": {
+            "type": "string",
+            "description": "Provider identifier of the generation the state belongs to, when it returns one."
+          },
+          "type": {
+            "$ref": "#/components/schemas/ImageEditEncryptedType"
+          }
+        },
+        "description": "Encrypted provider state for continuing an edit of a generated image, such as OpenAI gpt-image \u0060encrypted_edit_state\u0060 or the Gemini image \u0060thoughtSignature\u0060.",
+        "example": {
+          "data": "gAAAAABo...",
+          "format": "openai-images-v1",
+          "id": "6e9cd392-c86f-4fa9-92b4-b415e67cdb2a",
+          "type": "image_edit.encrypted"
+        }
+      },
       "ImageEndpoint": {
         "required": [
           "provider_name",
@@ -53291,6 +54310,14 @@
             "type": "integer",
             "description": "Display time of each animation frame in milliseconds (20-2000) when \u0060output_format\u0060 is \u0060gif\u0060. Ignored by models that do not produce animations.",
             "example": 100
+          },
+          "image_edit_details": {
+            "maxItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImageEditDetail"
+            },
+            "description": "Provider edit state from a previous image response (\u0060data[].image_edit_details\u0060), passed back unchanged together with that image in \u0060input_references\u0060 to continue editing it. Forwarded only to the provider named by its \u0060format\u0060 (OpenAI gpt-image \u0060encrypted_edit_state\u0060, Gemini \u0060thoughtSignature\u0060) and ignored by other providers. For Gemini, put that image first in \u0060input_references\u0060."
           },
           "input_references": {
             "maxItems": 16,
@@ -55665,6 +56692,72 @@
           }
         }
       },
+      "ListShadowRulesResponse": {
+        "required": [
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ShadowRule"
+            },
+            "description": "The workspace shadow rules, oldest first."
+          }
+        },
+        "example": {
+          "data": [
+            {
+              "created_at": "2026-10-21T10:30:00.000Z",
+              "enabled": true,
+              "id": "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b",
+              "sample_percent": 10,
+              "source_model": "anthropic/claude-opus-5.5-20260921",
+              "target_byok_key_id": null,
+              "target_endpoint_id": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890",
+              "target_model": null,
+              "updated_at": "2026-10-21T10:30:00.000Z",
+              "workspace_id": "550e8400-e29b-41d4-a716-446655440000"
+            }
+          ]
+        }
+      },
+      "ListShadowRuleTargetsResponse": {
+        "required": [
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ListShadowRuleTargetsResponseData"
+          }
+        },
+        "example": {
+          "data": {
+            "byok_keys": [
+              {
+                "allowed_models": null,
+                "id": "3f2b9c1e-5d6a-4e7b-9c8d-0a1b2c3d4e5f",
+                "name": "Production Anthropic Key"
+              }
+            ],
+            "endpoints": [
+              {
+                "id": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890",
+                "ineligibility_reasons": [],
+                "is_draft": false,
+                "is_private": true,
+                "model": "anthropic/claude-opus-5.5-20260921",
+                "provider_name": "Anthropic",
+                "provider_region": null,
+                "quantization": null,
+                "service_tier": null
+              }
+            ]
+          }
+        }
+      },
       "ListToolsResponse": {
         "required": [
           "data",
@@ -56560,7 +57653,7 @@
             "items": {
               "$ref": "#/components/schemas/MessagesMcpServer"
             },
-            "description": "MCP servers whose tools the model can call. Used only with deferred_tools: OpenRouter runs them as openrouter:mcp server tools in its own loop, so the response carries no mcp_tool_use or mcp_tool_result blocks for their calls. Without deferred_tools, entries without a connection_id are ignored."
+            "description": "MCP servers whose tools the model can call. OpenRouter runs them as openrouter:mcp server tools in its own loop, so the response carries no mcp_tool_use or mcp_tool_result blocks for their calls. Without deferred_tools, entries without a connection_id are ignored."
           },
           "messages": {
             "type": [
@@ -71838,6 +72931,228 @@
           ]
         }
       },
+      "ShadowRule": {
+        "required": [
+          "id",
+          "workspace_id",
+          "source_model",
+          "target_model",
+          "target_endpoint_id",
+          "target_byok_key_id",
+          "sample_percent",
+          "enabled",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object",
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "description": "ISO 8601 timestamp of when the rule was created.",
+            "example": "2026-10-21T10:30:00.000Z"
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether the rule copies traffic. A paused rule keeps its settings.",
+            "example": true
+          },
+          "id": {
+            "type": "string",
+            "description": "Stable identifier of the shadow rule.",
+            "format": "uuid",
+            "example": "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b"
+          },
+          "sample_percent": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The sampling percentage for matching traffic. Requests are bucketed by resolved session ID, then by conversation ID when available, otherwise sampled individually. \u0060null\u0060 and \u0060100\u0060 copy every matching request.",
+            "example": 10
+          },
+          "source_model": {
+            "type": "string",
+            "description": "The model whose requests are copied: a request matches when the first model the router resolves for it is this one. A model variant permaslug: the \u0060canonical_slug\u0060 of a model in \u0060GET /api/v1/models\u0060, followed by the variant suffix of its \u0060id\u0060 for a variant such as \u0060:free\u0060. Stored and returned exactly as sent; slugs and aliases are rejected, not resolved. Fixed at creation.",
+            "example": "anthropic/claude-opus-5.5-20260921"
+          },
+          "target_byok_key_id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The BYOK credential (\u0060id\u0060 from \u0060/api/v1/byok\u0060) every copy is pinned to, with no fallback. Exactly one of this and \u0060target_endpoint_id\u0060 is set.",
+            "format": "uuid",
+            "example": null
+          },
+          "target_endpoint_id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The endpoint every copy is pinned to, with no fallback: a private endpoint granted to your organization or a public endpoint, as listed by \u0060GET /api/v1/routing/shadow-rules/targets\u0060. Exactly one of this and \u0060target_byok_key_id\u0060 is set.",
+            "format": "uuid",
+            "example": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890"
+          },
+          "target_model": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The model each copy runs. \u0060null\u0060 runs the copy on \u0060source_model\u0060. A model variant permaslug: the \u0060canonical_slug\u0060 of a model in \u0060GET /api/v1/models\u0060, followed by the variant suffix of its \u0060id\u0060 for a variant such as \u0060:free\u0060. Stored and returned exactly as sent; slugs and aliases are rejected, not resolved.",
+            "example": null
+          },
+          "updated_at": {
+            "type": "string",
+            "description": "ISO 8601 timestamp of when the rule was last edited, paused or resumed.",
+            "example": "2026-10-21T10:30:00.000Z"
+          },
+          "workspace_id": {
+            "type": "string",
+            "description": "The workspace whose traffic the rule copies. Fixed at creation: a rule cannot move between workspaces.",
+            "format": "uuid",
+            "example": "550e8400-e29b-41d4-a716-446655440000"
+          }
+        },
+        "description": "A workspace shadow rule: copies of the live traffic one source model serves in a workspace, pinned to one target for testing under real load. Copies run as the workspace shadow key and never change the response the caller receives.",
+        "example": {
+          "created_at": "2026-10-21T10:30:00.000Z",
+          "enabled": true,
+          "id": "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b",
+          "sample_percent": 10,
+          "source_model": "anthropic/claude-opus-5.5-20260921",
+          "target_byok_key_id": null,
+          "target_endpoint_id": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890",
+          "target_model": null,
+          "updated_at": "2026-10-21T10:30:00.000Z",
+          "workspace_id": "550e8400-e29b-41d4-a716-446655440000"
+        }
+      },
+      "ShadowRuleByokKeyTarget": {
+        "required": [
+          "id",
+          "name",
+          "allowed_models"
+        ],
+        "type": "object",
+        "properties": {
+          "allowed_models": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "The model variants the credential is limited to; \u0060null\u0060 or an empty list serves any model of its provider.",
+            "example": null
+          },
+          "id": {
+            "type": "string",
+            "description": "The BYOK credential ID, for \u0060target_byok_key_id\u0060.",
+            "format": "uuid",
+            "example": "3f2b9c1e-5d6a-4e7b-9c8d-0a1b2c3d4e5f"
+          },
+          "name": {
+            "type": "string",
+            "description": "The credential name, or its masked label when it has none.",
+            "example": "Production Anthropic Key"
+          }
+        }
+      },
+      "ShadowRuleEndpointTarget": {
+        "required": [
+          "id",
+          "model",
+          "provider_name",
+          "is_private",
+          "is_draft",
+          "quantization",
+          "service_tier",
+          "provider_region",
+          "ineligibility_reasons"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The endpoint ID, for \u0060target_endpoint_id\u0060.",
+            "format": "uuid",
+            "example": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890"
+          },
+          "ineligibility_reasons": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/ShadowRuleEndpointTargetIneligibilityReasonsItem"
+            },
+            "description": "Why the workspace\u0027s data policy (account privacy settings and the guardrails its shadow key runs under) refuses copies on this endpoint. Empty when it accepts them; a rule can pin the endpoint only then. \u0060null\u0060 when the workspace has no live shadow key to check against.",
+            "example": []
+          },
+          "is_draft": {
+            "type": "boolean",
+            "description": "Whether the endpoint is not yet active, so it receives shadow copies only.",
+            "example": false
+          },
+          "is_private": {
+            "type": "boolean",
+            "description": "Whether this is a private endpoint granted to your organization.",
+            "example": true
+          },
+          "model": {
+            "type": "string",
+            "description": "The model variant the endpoint serves. A rule pinning the endpoint must copy this model: its \u0060target_model\u0060, or its \u0060source_model\u0060 when \u0060target_model\u0060 is \u0060null\u0060.",
+            "example": "anthropic/claude-opus-5.5-20260921"
+          },
+          "provider_name": {
+            "type": "string",
+            "description": "The provider as the catalog names it.",
+            "example": "Anthropic"
+          },
+          "provider_region": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The region the endpoint is pinned to, \u0060null\u0060 when it pins none.",
+            "example": null
+          },
+          "quantization": {
+            "$ref": "#/components/schemas/ShadowRuleEndpointTargetQuantization"
+          },
+          "service_tier": {
+            "$ref": "#/components/schemas/ShadowRuleEndpointTargetServiceTier"
+          }
+        }
+      },
+      "ShadowRuleResponse": {
+        "required": [
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ShadowRuleResponseData"
+          }
+        },
+        "example": {
+          "data": {
+            "created_at": "2026-10-21T10:30:00.000Z",
+            "enabled": true,
+            "id": "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b",
+            "sample_percent": 10,
+            "source_model": "anthropic/claude-opus-5.5-20260921",
+            "target_byok_key_id": null,
+            "target_endpoint_id": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890",
+            "target_model": null,
+            "updated_at": "2026-10-21T10:30:00.000Z",
+            "workspace_id": "550e8400-e29b-41d4-a716-446655440000"
+          }
+        }
+      },
       "ShellCallItem": {
         "required": [
           "type",
@@ -77057,6 +78372,71 @@
           "moderation": null
         }
       },
+      "UpdateShadowRuleRequest": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether the rule copies traffic. A paused rule keeps its settings. Omit to keep the stored value.",
+            "example": false
+          },
+          "sample_percent": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The sampling percentage for matching traffic. Requests are bucketed by resolved session ID, then by conversation ID when available, otherwise sampled individually. \u0060null\u0060 and \u0060100\u0060 copy every matching request. Omit to keep the stored value; \u0060null\u0060 copies every matching request.",
+            "example": 10
+          },
+          "source_model": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string",
+            "description": "The model whose requests are copied: a request matches when the first model the router resolves for it is this one. A model variant permaslug: the \u0060canonical_slug\u0060 of a model in \u0060GET /api/v1/models\u0060, followed by the variant suffix of its \u0060id\u0060 for a variant such as \u0060:free\u0060. Stored and returned exactly as sent; slugs and aliases are rejected, not resolved. Fixed at creation. Accepted only when equal to the stored value.",
+            "example": "anthropic/claude-opus-5.5-20260921"
+          },
+          "target_byok_key_id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The BYOK credential (\u0060id\u0060 from \u0060/api/v1/byok\u0060) every copy is pinned to, with no fallback. Exactly one of this and \u0060target_endpoint_id\u0060 is set. Omit to keep the stored value. Switching to an endpoint sends this as \u0060null\u0060 with \u0060target_endpoint_id\u0060.",
+            "format": "uuid",
+            "example": null
+          },
+          "target_endpoint_id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The endpoint every copy is pinned to, with no fallback: a private endpoint granted to your organization or a public endpoint, as listed by \u0060GET /api/v1/routing/shadow-rules/targets\u0060. Exactly one of this and \u0060target_byok_key_id\u0060 is set. Omit to keep the stored value. Switching to a BYOK credential sends this as \u0060null\u0060 with \u0060target_byok_key_id\u0060.",
+            "format": "uuid",
+            "example": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890"
+          },
+          "target_model": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The model each copy runs. \u0060null\u0060 runs the copy on \u0060source_model\u0060. A model variant permaslug: the \u0060canonical_slug\u0060 of a model in \u0060GET /api/v1/models\u0060, followed by the variant suffix of its \u0060id\u0060 for a variant such as \u0060:free\u0060. Stored and returned exactly as sent; slugs and aliases are rejected, not resolved. Omit to keep the stored value; \u0060null\u0060 clears it.",
+            "example": null
+          },
+          "workspace_id": {
+            "type": "string",
+            "description": "The workspace whose traffic the rule copies. Fixed at creation: a rule cannot move between workspaces. Accepted only when equal to the stored value.",
+            "format": "uuid",
+            "example": "550e8400-e29b-41d4-a716-446655440000"
+          }
+        },
+        "example": {
+          "enabled": false,
+          "sample_percent": 25
+        }
+      },
       "UpdateWorkspaceRequest": {
         "type": "object",
         "properties": {
@@ -77148,6 +78528,15 @@
             "type": "string",
             "description": "New name for the workspace",
             "example": "Updated Workspace"
+          },
+          "shadow_api_key_hash": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Enterprise private beta. The API key (\u0060hash\u0060 from \u0060/api/v1/keys\u0060) the workspace\u0027s shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. \u0060null\u0060 when unset or deleted. Omit to keep it; \u0060null\u0060 clears it. Changing it needs a management key granted \u0060shadow_rules:write\u0060. Setting one is refused in a workspace whose mode removes shadow traffic, such as HIPAA.",
+            "example": null
           },
           "slug": {
             "maxLength": 50,
@@ -79574,6 +80963,14 @@
             "type": "string",
             "description": "Name of the workspace",
             "example": "Production"
+          },
+          "shadow_api_key_hash": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Enterprise private beta. The API key (\u0060hash\u0060 from \u0060/api/v1/keys\u0060) the workspace\u0027s shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. \u0060null\u0060 when unset or deleted.",
+            "example": null
           },
           "slug": {
             "type": "string",
@@ -82088,6 +83485,14 @@
             "description": "Name of the workspace",
             "example": "Production"
           },
+          "shadow_api_key_hash": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Enterprise private beta. The API key (\u0060hash\u0060 from \u0060/api/v1/keys\u0060) the workspace\u0027s shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. \u0060null\u0060 when unset or deleted.",
+            "example": null
+          },
           "slug": {
             "type": "string",
             "description": "URL-friendly slug for the workspace",
@@ -82294,6 +83699,42 @@
           }
         ]
       },
+      "DecisionsMultiChoiceQuestionCriteriaAdditionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "$ref": "#/components/schemas/DecisionsMultiChoiceQuestionCriteriaAdditionalPropertiesAnyOf2"
+          },
+          {
+            "type": "array",
+            "items": {}
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "A plain string, or a JSON object or array of structured guidance."
+      },
+      "DecisionsMultiChoiceQuestionInstructions": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "$ref": "#/components/schemas/DecisionsMultiChoiceQuestionInstructionsAnyOf2"
+          },
+          {
+            "type": "array",
+            "items": {}
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "A plain string, or a JSON object or array of structured guidance."
+      },
       "DecisionsNoulQuestionCriteriaFalse": {
         "anyOf": [
           {
@@ -82473,12 +83914,13 @@
         }
       },
       "DecisionsRequestQuestionsAdditionalProperties": {
-        "description": "A Decisions question using a boolean, choice, ordered score, or image bounding-box evaluation.",
+        "description": "A Decisions question using a boolean, choice, multiple-choice, ordered score, or image bounding-box evaluation.",
         "x-client-original-discriminator": {
           "propertyName": "type",
           "mapping": {
             "box": "#/components/schemas/DecisionsBoxQuestion",
             "choice": "#/components/schemas/DecisionsChoiceQuestion",
+            "multi_choice": "#/components/schemas/DecisionsMultiChoiceQuestion",
             "noul": "#/components/schemas/DecisionsNoulQuestion",
             "score": "#/components/schemas/DecisionsScoreQuestion"
           }
@@ -82489,7 +83931,8 @@
             "noul": "#/components/schemas/DecisionsRequestQuestionsAdditionalPropertiesDecisionsNoulQuestion",
             "choice": "#/components/schemas/DecisionsRequestQuestionsAdditionalPropertiesDecisionsChoiceQuestion",
             "score": "#/components/schemas/DecisionsRequestQuestionsAdditionalPropertiesDecisionsScoreQuestion",
-            "box": "#/components/schemas/DecisionsRequestQuestionsAdditionalPropertiesDecisionsBoxQuestion"
+            "box": "#/components/schemas/DecisionsRequestQuestionsAdditionalPropertiesDecisionsBoxQuestion",
+            "multi_choice": "#/components/schemas/DecisionsRequestQuestionsAdditionalPropertiesDecisionsMultiChoiceQuestion"
           }
         },
         "x-client-original-tagged-union": {
@@ -82505,14 +83948,18 @@
             },
             {
               "$ref": "#/components/schemas/DecisionsBoxQuestion"
+            },
+            {
+              "$ref": "#/components/schemas/DecisionsMultiChoiceQuestion"
             }
           ],
-          "description": "A Decisions question using a boolean, choice, ordered score, or image bounding-box evaluation.",
+          "description": "A Decisions question using a boolean, choice, multiple-choice, ordered score, or image bounding-box evaluation.",
           "x-client-original-discriminator": {
             "propertyName": "type",
             "mapping": {
               "box": "#/components/schemas/DecisionsBoxQuestion",
               "choice": "#/components/schemas/DecisionsChoiceQuestion",
+              "multi_choice": "#/components/schemas/DecisionsMultiChoiceQuestion",
               "noul": "#/components/schemas/DecisionsNoulQuestion",
               "score": "#/components/schemas/DecisionsScoreQuestion"
             }
@@ -82523,7 +83970,8 @@
               "noul": "#/components/schemas/DecisionsNoulQuestion",
               "choice": "#/components/schemas/DecisionsChoiceQuestion",
               "score": "#/components/schemas/DecisionsScoreQuestion",
-              "box": "#/components/schemas/DecisionsBoxQuestion"
+              "box": "#/components/schemas/DecisionsBoxQuestion",
+              "multi_choice": "#/components/schemas/DecisionsMultiChoiceQuestion"
             }
           }
         },
@@ -82553,12 +84001,13 @@
         "description": "The content to evaluate: a plain string, or a JSON object or array of related context."
       },
       "DecisionsResponseAnswersAdditionalProperties": {
-        "description": "A Decisions answer using a boolean, choice, score, or image bounding-box evaluation, or a refusal of that question.",
+        "description": "A Decisions answer using a boolean, choice, multiple-choice, score, or image bounding-box evaluation, or a refusal of that question.",
         "x-client-original-discriminator": {
           "propertyName": "type",
           "mapping": {
             "box": "#/components/schemas/DecisionsBoxAnswer",
             "choice": "#/components/schemas/DecisionsChoiceAnswer",
+            "multi_choice": "#/components/schemas/DecisionsMultiChoiceAnswer",
             "noul": "#/components/schemas/DecisionsNoulAnswer",
             "refusal": "#/components/schemas/DecisionsRefusalAnswer",
             "score": "#/components/schemas/DecisionsScoreAnswer"
@@ -82571,6 +84020,7 @@
             "choice": "#/components/schemas/DecisionsResponseAnswersAdditionalPropertiesDecisionsChoiceAnswer",
             "score": "#/components/schemas/DecisionsResponseAnswersAdditionalPropertiesDecisionsScoreAnswer",
             "box": "#/components/schemas/DecisionsResponseAnswersAdditionalPropertiesDecisionsBoxAnswer",
+            "multi_choice": "#/components/schemas/DecisionsResponseAnswersAdditionalPropertiesDecisionsMultiChoiceAnswer",
             "refusal": "#/components/schemas/DecisionsResponseAnswersAdditionalPropertiesDecisionsRefusalAnswer"
           }
         },
@@ -82589,15 +84039,19 @@
               "$ref": "#/components/schemas/DecisionsBoxAnswer"
             },
             {
+              "$ref": "#/components/schemas/DecisionsMultiChoiceAnswer"
+            },
+            {
               "$ref": "#/components/schemas/DecisionsRefusalAnswer"
             }
           ],
-          "description": "A Decisions answer using a boolean, choice, score, or image bounding-box evaluation, or a refusal of that question.",
+          "description": "A Decisions answer using a boolean, choice, multiple-choice, score, or image bounding-box evaluation, or a refusal of that question.",
           "x-client-original-discriminator": {
             "propertyName": "type",
             "mapping": {
               "box": "#/components/schemas/DecisionsBoxAnswer",
               "choice": "#/components/schemas/DecisionsChoiceAnswer",
+              "multi_choice": "#/components/schemas/DecisionsMultiChoiceAnswer",
               "noul": "#/components/schemas/DecisionsNoulAnswer",
               "refusal": "#/components/schemas/DecisionsRefusalAnswer",
               "score": "#/components/schemas/DecisionsScoreAnswer"
@@ -82610,6 +84064,7 @@
               "choice": "#/components/schemas/DecisionsChoiceAnswer",
               "score": "#/components/schemas/DecisionsScoreAnswer",
               "box": "#/components/schemas/DecisionsBoxAnswer",
+              "multi_choice": "#/components/schemas/DecisionsMultiChoiceAnswer",
               "refusal": "#/components/schemas/DecisionsRefusalAnswer"
             }
           }
@@ -82935,6 +84390,9 @@
             "$ref": "#/components/schemas/DecisionsBoxQuestion"
           },
           {
+            "$ref": "#/components/schemas/DecisionsMultiChoiceQuestion"
+          },
+          {
             "$ref": "#/components/schemas/DecisionsV1ExtractTextQuestion"
           },
           {
@@ -82968,7 +84426,7 @@
             "$ref": "#/components/schemas/DecisionsV1ExtractForecastQuestion"
           }
         ],
-        "description": "A typed question. \u0060noul\u0060, \u0060choice\u0060, \u0060score\u0060 and \u0060box\u0060 are the original Decisions questions, and \u0060predicate\u0060 is another name for \u0060noul\u0060. The value types (\u0060extract_text\u0060, \u0060extract_number\u0060, \u0060extract_date\u0060, \u0060extract_time\u0060, \u0060extract_datetime\u0060, \u0060extract_duration\u0060, \u0060extract_estimate\u0060, \u0060extract_forecast\u0060) take their settings in \u0060criteria\u0060. \u0060multi_extract_text\u0060, \u0060multi_extract_number\u0060 and \u0060multi_extract_date\u0060 answer with several values.",
+        "description": "A typed question. \u0060noul\u0060, \u0060choice\u0060, \u0060score\u0060 and \u0060box\u0060 are the original Decisions questions, and \u0060predicate\u0060 is another name for \u0060noul\u0060. \u0060multi_choice\u0060 selects every option in \u0060criteria\u0060 that applies, possibly none. The value types (\u0060extract_text\u0060, \u0060extract_number\u0060, \u0060extract_date\u0060, \u0060extract_time\u0060, \u0060extract_datetime\u0060, \u0060extract_duration\u0060, \u0060extract_estimate\u0060, \u0060extract_forecast\u0060) take their settings in \u0060criteria\u0060. \u0060multi_extract_text\u0060, \u0060multi_extract_number\u0060 and \u0060multi_extract_date\u0060 answer with several values.",
         "x-client-original-discriminator": {
           "propertyName": "type",
           "mapping": {
@@ -82982,6 +84440,7 @@
             "extract_number": "#/components/schemas/DecisionsV1ExtractNumberQuestion",
             "extract_text": "#/components/schemas/DecisionsV1ExtractTextQuestion",
             "extract_time": "#/components/schemas/DecisionsV1ExtractTimeQuestion",
+            "multi_choice": "#/components/schemas/DecisionsMultiChoiceQuestion",
             "multi_extract_date": "#/components/schemas/DecisionsV1MultiExtractDateQuestion",
             "multi_extract_number": "#/components/schemas/DecisionsV1MultiExtractNumberQuestion",
             "multi_extract_text": "#/components/schemas/DecisionsV1MultiExtractTextQuestion",
@@ -82998,6 +84457,7 @@
             "choice": "#/components/schemas/DecisionsChoiceQuestion",
             "score": "#/components/schemas/DecisionsScoreQuestion",
             "box": "#/components/schemas/DecisionsBoxQuestion",
+            "multi_choice": "#/components/schemas/DecisionsMultiChoiceQuestion",
             "extract_text": "#/components/schemas/DecisionsV1ExtractTextQuestion",
             "extract_number": "#/components/schemas/DecisionsV1ExtractNumberQuestion",
             "extract_date": "#/components/schemas/DecisionsV1ExtractDateQuestion",
@@ -83040,6 +84500,9 @@
           },
           {
             "$ref": "#/components/schemas/DecisionsBoxAnswer"
+          },
+          {
+            "$ref": "#/components/schemas/DecisionsMultiChoiceAnswer"
           },
           {
             "$ref": "#/components/schemas/DecisionsRefusalAnswer"
@@ -83092,6 +84555,7 @@
             "extract_number": "#/components/schemas/DecisionsV1ExtractNumberAnswer",
             "extract_text": "#/components/schemas/DecisionsV1ExtractTextAnswer",
             "extract_time": "#/components/schemas/DecisionsV1ExtractTimeAnswer",
+            "multi_choice": "#/components/schemas/DecisionsMultiChoiceAnswer",
             "multi_extract_date": "#/components/schemas/DecisionsV1MultiExtractDateAnswer",
             "multi_extract_number": "#/components/schemas/DecisionsV1MultiExtractNumberAnswer",
             "multi_extract_text": "#/components/schemas/DecisionsV1MultiExtractTextAnswer",
@@ -83107,6 +84571,7 @@
             "choice": "#/components/schemas/DecisionsChoiceAnswer",
             "score": "#/components/schemas/DecisionsScoreAnswer",
             "box": "#/components/schemas/DecisionsBoxAnswer",
+            "multi_choice": "#/components/schemas/DecisionsMultiChoiceAnswer",
             "refusal": "#/components/schemas/DecisionsRefusalAnswer",
             "extract_text": "#/components/schemas/DecisionsV1ExtractTextAnswer",
             "extract_number": "#/components/schemas/DecisionsV1ExtractNumberAnswer",
@@ -84474,6 +85939,14 @@
             "type": "string",
             "description": "Name of the workspace",
             "example": "Production"
+          },
+          "shadow_api_key_hash": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Enterprise private beta. The API key (\u0060hash\u0060 from \u0060/api/v1/keys\u0060) the workspace\u0027s shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. \u0060null\u0060 when unset or deleted.",
+            "example": null
           },
           "slug": {
             "type": "string",
@@ -86733,6 +88206,92 @@
         ],
         "description": "Several dimensions are enriched in responses (returned as human-readable labels), but filters must use the underlying ID: \u0060api_key_id\u0060 \u2014 numeric ID (from generation metadata) or key hash (64-char hex from GET /api/v1/keys, resolved server-side); \u0060user\u0060 \u2014 Clerk user ID (e.g. \u0022user_abc123\u0022), not the display name; \u0060workspace\u0060 \u2014 workspace UUID, not the workspace name (filtering or grouping by the account default workspace also covers activity recorded before workspace resolution existed, which is attributed to that default workspace); \u0060app\u0060 \u2014 numeric app ID, not the app title; \u0060model\u0060 \u2014 permaslug (e.g. \u0022openai/gpt-4o\u0022), not the display name; \u0060endpoint\u0060 \u2014 endpoint UUID, returned as is (the same \u0060endpoint_id\u0060 /activity reports). Other dimensions (provider, origin, country, etc.) are not enriched and accept the value as returned."
       },
+      "ShadowRuleResponseData": {
+        "required": [
+          "id",
+          "workspace_id",
+          "source_model",
+          "target_model",
+          "target_endpoint_id",
+          "target_byok_key_id",
+          "sample_percent",
+          "enabled",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object",
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "description": "ISO 8601 timestamp of when the rule was created.",
+            "example": "2026-10-21T10:30:00.000Z"
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether the rule copies traffic. A paused rule keeps its settings.",
+            "example": true
+          },
+          "id": {
+            "type": "string",
+            "description": "Stable identifier of the shadow rule.",
+            "format": "uuid",
+            "example": "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b"
+          },
+          "sample_percent": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The sampling percentage for matching traffic. Requests are bucketed by resolved session ID, then by conversation ID when available, otherwise sampled individually. \u0060null\u0060 and \u0060100\u0060 copy every matching request.",
+            "example": 10
+          },
+          "source_model": {
+            "type": "string",
+            "description": "The model whose requests are copied: a request matches when the first model the router resolves for it is this one. A model variant permaslug: the \u0060canonical_slug\u0060 of a model in \u0060GET /api/v1/models\u0060, followed by the variant suffix of its \u0060id\u0060 for a variant such as \u0060:free\u0060. Stored and returned exactly as sent; slugs and aliases are rejected, not resolved. Fixed at creation.",
+            "example": "anthropic/claude-opus-5.5-20260921"
+          },
+          "target_byok_key_id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The BYOK credential (\u0060id\u0060 from \u0060/api/v1/byok\u0060) every copy is pinned to, with no fallback. Exactly one of this and \u0060target_endpoint_id\u0060 is set.",
+            "format": "uuid",
+            "example": null
+          },
+          "target_endpoint_id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The endpoint every copy is pinned to, with no fallback: a private endpoint granted to your organization or a public endpoint, as listed by \u0060GET /api/v1/routing/shadow-rules/targets\u0060. Exactly one of this and \u0060target_byok_key_id\u0060 is set.",
+            "format": "uuid",
+            "example": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890"
+          },
+          "target_model": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The model each copy runs. \u0060null\u0060 runs the copy on \u0060source_model\u0060. A model variant permaslug: the \u0060canonical_slug\u0060 of a model in \u0060GET /api/v1/models\u0060, followed by the variant suffix of its \u0060id\u0060 for a variant such as \u0060:free\u0060. Stored and returned exactly as sent; slugs and aliases are rejected, not resolved.",
+            "example": null
+          },
+          "updated_at": {
+            "type": "string",
+            "description": "ISO 8601 timestamp of when the rule was last edited, paused or resumed.",
+            "example": "2026-10-21T10:30:00.000Z"
+          },
+          "workspace_id": {
+            "type": "string",
+            "description": "The workspace whose traffic the rule copies. Fixed at creation: a rule cannot move between workspaces.",
+            "format": "uuid",
+            "example": "550e8400-e29b-41d4-a716-446655440000"
+          }
+        },
+        "description": "The shadow rule."
+      },
       "ShellCallOutputContentOutcome": {
         "discriminator": {
           "propertyName": "type",
@@ -88311,6 +89870,14 @@
             "type": "string",
             "description": "Name of the workspace",
             "example": "Production"
+          },
+          "shadow_api_key_hash": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Enterprise private beta. The API key (\u0060hash\u0060 from \u0060/api/v1/keys\u0060) the workspace\u0027s shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. \u0060null\u0060 when unset or deleted.",
+            "example": null
           },
           "slug": {
             "type": "string",
@@ -92744,6 +94311,13 @@
             "type": "string",
             "description": "Base64-encoded image bytes. Present unless the request asked for \u0060response_format: \u0022url\u0022\u0060 and \u0060url\u0060 was issued."
           },
+          "image_edit_details": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImageEditDetail"
+            },
+            "description": "Encrypted provider state for continuing an edit of this image, such as OpenAI gpt-image \u0060encrypted_edit_state\u0060 or the Gemini image \u0060thoughtSignature\u0060. Pass the entries back unchanged as \u0060image_edit_details\u0060, together with this image in \u0060input_references\u0060, on a follow-up image-to-image request to the same provider. Present only when the provider returned it."
+          },
           "layer": {
             "description": "Layer metadata, present when the request asked the provider to split the image into layers (Seedream: \u0060provider.options.seed.layer_decomposition: true\u0060 with the required \u0060layer_decomposition_options.max_images\u0060, 2 to 16). Decomposition requires \u0060n\u0060 to be 1 or omitted; the response returns up to \u0060max_images\u0060 images (the base image plus its layers).",
             "$ref": "#/components/schemas/ImageGenerationLayer"
@@ -92888,6 +94462,30 @@
             "$ref": "#/components/schemas/InputAudioInputAudioFormat"
           }
         }
+      },
+      "ListShadowRuleTargetsResponseData": {
+        "required": [
+          "endpoints",
+          "byok_keys"
+        ],
+        "type": "object",
+        "properties": {
+          "byok_keys": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ShadowRuleByokKeyTarget"
+            },
+            "description": "BYOK credentials usable in the workspace whose allowed lists admit the workspace shadow key."
+          },
+          "endpoints": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ShadowRuleEndpointTarget"
+            },
+            "description": "Private endpoints granted to your organization, public endpoints serving \u0060model\u0060 when given, and public endpoints the workspace rules already pin."
+          }
+        },
+        "description": "The targets the workspace rules may pin."
       },
       "ListToolsResponseLinks": {
         "required": [
@@ -100562,6 +102160,21 @@
         "type": "object",
         "additionalProperties": {
           "$ref": "#/components/schemas/DecisionsChoiceQuestionCriteriaAdditionalProperties"
+        }
+      },
+      "DecisionsMultiChoiceAnswerProbabilitiesProperty": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "number",
+          "format": "double"
+        },
+        "description": "The probability that each option applies, judged on its own; they need not sum to 1."
+      },
+      "DecisionsMultiChoiceQuestionCriteriaProperty": {
+        "minProperties": 1,
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/DecisionsMultiChoiceQuestionCriteriaAdditionalProperties"
         }
       },
       "DecisionsRequestAssetsProperty": {
@@ -109603,6 +111216,22 @@
           ]
         }
       },
+      "MultiChoiceType": {
+        "enum": [
+          "multi_choice"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "MultiChoiceType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "multi_choice",
+              "name": "MultiChoice"
+            }
+          ]
+        }
+      },
       "NoulType": {
         "enum": [
           "noul"
@@ -111203,6 +112832,43 @@
             "type": "null"
           }
         ]
+      },
+      "ImageEditDetailFormat": {
+        "enum": [
+          "openai-images-v1",
+          "google-gemini-v1"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ImageEditDetailFormat",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "openai-images-v1",
+              "name": "OpenaiImagesV1"
+            },
+            {
+              "value": "google-gemini-v1",
+              "name": "GoogleGeminiV1"
+            }
+          ]
+        }
+      },
+      "ImageEditEncryptedType": {
+        "enum": [
+          "image_edit.encrypted"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ImageEditEncryptedType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "image_edit.encrypted",
+              "name": "ImageEditEncrypted"
+            }
+          ]
+        }
       },
       "ImageEndpointInputImageRole": {
         "enum": [
@@ -115732,6 +117398,286 @@
             }
           ]
         }
+      },
+      "ShadowRuleEndpointTargetIneligibilityReasonsItem": {
+        "enum": [
+          "provider-not-allowed-by-guardrail",
+          "provider-not-allowed-by-account",
+          "provider-ignored-by-account",
+          "provider-ignored-by-guardrail",
+          "model-ignored-by-guardrail",
+          "model-author-not-allowed-by-account",
+          "model-author-blocked-by-account",
+          "provisional-provider-not-allowed-by-account",
+          "provisional-provider-not-allowed-by-guardrail",
+          "data-region-not-allowed-by-guardrail",
+          "zdr-violation-by-account",
+          "zdr-violation-by-guardrail",
+          "verified-zdr-violation-by-account",
+          "verified-zdr-violation-by-guardrail",
+          "free-model-training-violation-by-account",
+          "free-model-training-violation-by-guardrail",
+          "paid-model-training-violation-by-account",
+          "paid-model-training-violation-by-guardrail",
+          "free-model-publication-violation-by-account",
+          "free-model-publication-violation-by-guardrail",
+          "provider-requires-workspace-key",
+          "byok-only-requires-own-key",
+          "private-endpoint-requires-own-key",
+          "service-tier-disabled-by-workspace",
+          "model-not-served-by-required-preset",
+          "approval-required-by-openrouter"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ShadowRuleEndpointTargetIneligibilityReasonsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "provider-not-allowed-by-guardrail",
+              "name": "ProviderNotAllowedByGuardrail"
+            },
+            {
+              "value": "provider-not-allowed-by-account",
+              "name": "ProviderNotAllowedByAccount"
+            },
+            {
+              "value": "provider-ignored-by-account",
+              "name": "ProviderIgnoredByAccount"
+            },
+            {
+              "value": "provider-ignored-by-guardrail",
+              "name": "ProviderIgnoredByGuardrail"
+            },
+            {
+              "value": "model-ignored-by-guardrail",
+              "name": "ModelIgnoredByGuardrail"
+            },
+            {
+              "value": "model-author-not-allowed-by-account",
+              "name": "ModelAuthorNotAllowedByAccount"
+            },
+            {
+              "value": "model-author-blocked-by-account",
+              "name": "ModelAuthorBlockedByAccount"
+            },
+            {
+              "value": "provisional-provider-not-allowed-by-account",
+              "name": "ProvisionalProviderNotAllowedByAccount"
+            },
+            {
+              "value": "provisional-provider-not-allowed-by-guardrail",
+              "name": "ProvisionalProviderNotAllowedByGuardrail"
+            },
+            {
+              "value": "data-region-not-allowed-by-guardrail",
+              "name": "DataRegionNotAllowedByGuardrail"
+            },
+            {
+              "value": "zdr-violation-by-account",
+              "name": "ZdrViolationByAccount"
+            },
+            {
+              "value": "zdr-violation-by-guardrail",
+              "name": "ZdrViolationByGuardrail"
+            },
+            {
+              "value": "verified-zdr-violation-by-account",
+              "name": "VerifiedZdrViolationByAccount"
+            },
+            {
+              "value": "verified-zdr-violation-by-guardrail",
+              "name": "VerifiedZdrViolationByGuardrail"
+            },
+            {
+              "value": "free-model-training-violation-by-account",
+              "name": "FreeModelTrainingViolationByAccount"
+            },
+            {
+              "value": "free-model-training-violation-by-guardrail",
+              "name": "FreeModelTrainingViolationByGuardrail"
+            },
+            {
+              "value": "paid-model-training-violation-by-account",
+              "name": "PaidModelTrainingViolationByAccount"
+            },
+            {
+              "value": "paid-model-training-violation-by-guardrail",
+              "name": "PaidModelTrainingViolationByGuardrail"
+            },
+            {
+              "value": "free-model-publication-violation-by-account",
+              "name": "FreeModelPublicationViolationByAccount"
+            },
+            {
+              "value": "free-model-publication-violation-by-guardrail",
+              "name": "FreeModelPublicationViolationByGuardrail"
+            },
+            {
+              "value": "provider-requires-workspace-key",
+              "name": "ProviderRequiresWorkspaceKey"
+            },
+            {
+              "value": "byok-only-requires-own-key",
+              "name": "ByokOnlyRequiresOwnKey"
+            },
+            {
+              "value": "private-endpoint-requires-own-key",
+              "name": "PrivateEndpointRequiresOwnKey"
+            },
+            {
+              "value": "service-tier-disabled-by-workspace",
+              "name": "ServiceTierDisabledByWorkspace"
+            },
+            {
+              "value": "model-not-served-by-required-preset",
+              "name": "ModelNotServedByRequiredPreset"
+            },
+            {
+              "value": "approval-required-by-openrouter",
+              "name": "ApprovalRequiredByOpenrouter"
+            }
+          ]
+        }
+      },
+      "ShadowRuleEndpointTargetQuantization": {
+        "description": "The endpoint quantization, \u0060null\u0060 when unknown.",
+        "example": null,
+        "anyOf": [
+          {
+            "enum": [
+              "int4",
+              "int8",
+              "fp4",
+              "mxfp4",
+              "nvfp4",
+              "fp6",
+              "fp8",
+              "mxfp8",
+              "fp16",
+              "bf16",
+              "fp32",
+              "unknown"
+            ],
+            "type": "string",
+            "description": "The endpoint quantization, \u0060null\u0060 when unknown.",
+            "example": null,
+            "x-ms-enum": {
+              "name": "ShadowRuleEndpointTargetQuantization",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "int4",
+                  "name": "Int4"
+                },
+                {
+                  "value": "int8",
+                  "name": "Int8"
+                },
+                {
+                  "value": "fp4",
+                  "name": "Fp4"
+                },
+                {
+                  "value": "mxfp4",
+                  "name": "Mxfp4"
+                },
+                {
+                  "value": "nvfp4",
+                  "name": "Nvfp4"
+                },
+                {
+                  "value": "fp6",
+                  "name": "Fp6"
+                },
+                {
+                  "value": "fp8",
+                  "name": "Fp8"
+                },
+                {
+                  "value": "mxfp8",
+                  "name": "Mxfp8"
+                },
+                {
+                  "value": "fp16",
+                  "name": "Fp16"
+                },
+                {
+                  "value": "bf16",
+                  "name": "Bf16"
+                },
+                {
+                  "value": "fp32",
+                  "name": "Fp32"
+                },
+                {
+                  "value": "unknown",
+                  "name": "Unknown"
+                }
+              ]
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "ShadowRuleEndpointTargetServiceTier": {
+        "description": "The service tier the endpoint sells under, \u0060null\u0060 for the default tier.",
+        "example": null,
+        "anyOf": [
+          {
+            "enum": [
+              "flex",
+              "priority",
+              "ultrafast",
+              "fast",
+              "turbo",
+              "highspeed",
+              "prime"
+            ],
+            "type": "string",
+            "description": "The service tier the endpoint sells under, \u0060null\u0060 for the default tier.",
+            "example": null,
+            "x-ms-enum": {
+              "name": "ShadowRuleEndpointTargetServiceTier",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "flex",
+                  "name": "Flex"
+                },
+                {
+                  "value": "priority",
+                  "name": "Priority"
+                },
+                {
+                  "value": "ultrafast",
+                  "name": "Ultrafast"
+                },
+                {
+                  "value": "fast",
+                  "name": "Fast"
+                },
+                {
+                  "value": "turbo",
+                  "name": "Turbo"
+                },
+                {
+                  "value": "highspeed",
+                  "name": "Highspeed"
+                },
+                {
+                  "value": "prime",
+                  "name": "Prime"
+                }
+              ]
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
       },
       "ShellType": {
         "enum": [
@@ -120702,6 +122648,7 @@
           "user_id",
           "api_key_name",
           "finish_reason",
+          "zdr_enforced",
           "input",
           "output",
           "total_cost",
@@ -120737,6 +122684,10 @@
             {
               "value": "finish_reason",
               "name": "FinishReason"
+            },
+            {
+              "value": "zdr_enforced",
+              "name": "ZdrEnforced"
             },
             {
               "value": "input",
@@ -127593,6 +129544,14 @@
         "additionalProperties": {}
       },
       "DecisionsChoiceQuestionInstructionsAnyOf2": {
+        "type": "object",
+        "additionalProperties": {}
+      },
+      "DecisionsMultiChoiceQuestionCriteriaAdditionalPropertiesAnyOf2": {
+        "type": "object",
+        "additionalProperties": {}
+      },
+      "DecisionsMultiChoiceQuestionInstructionsAnyOf2": {
         "type": "object",
         "additionalProperties": {}
       },
@@ -134588,6 +136547,32 @@
           }
         ]
       },
+      "DecisionsRequestQuestionsAdditionalPropertiesDecisionsMultiChoiceQuestion": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/DecisionsRequestQuestionsAdditionalProperties"
+          },
+          {
+            "required": [
+              "type",
+              "criteria"
+            ],
+            "type": "object",
+            "properties": {
+              "criteria": {
+                "$ref": "#/components/schemas/DecisionsMultiChoiceQuestionCriteriaProperty"
+              },
+              "instructions": {
+                "$ref": "#/components/schemas/DecisionsMultiChoiceQuestionInstructions"
+              },
+              "type": {
+                "$ref": "#/components/schemas/MultiChoiceType"
+              }
+            },
+            "description": "Selects every option in \u0060criteria\u0060 that applies, possibly none, in one pass. Answered only by endpoints that serve it natively; every other endpoint rejects it with \u0060400\u0060 before anything is sent upstream."
+          }
+        ]
+      },
       "DecisionsResponseAnswersAdditionalPropertiesDecisionsNoulAnswer": {
         "allOf": [
           {
@@ -134719,6 +136704,40 @@
               },
               "type": {
                 "$ref": "#/components/schemas/BoxType"
+              }
+            }
+          }
+        ]
+      },
+      "DecisionsResponseAnswersAdditionalPropertiesDecisionsMultiChoiceAnswer": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/DecisionsResponseAnswersAdditionalProperties"
+          },
+          {
+            "required": [
+              "type",
+              "choices"
+            ],
+            "type": "object",
+            "properties": {
+              "choices": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Every selected option key; empty when no option applies."
+              },
+              "confidence": {
+                "type": "number",
+                "description": "The probability that \u0060choices\u0060 is exactly the right set.",
+                "format": "double"
+              },
+              "probabilities": {
+                "$ref": "#/components/schemas/DecisionsMultiChoiceAnswerProbabilitiesProperty"
+              },
+              "type": {
+                "$ref": "#/components/schemas/MultiChoiceType"
               }
             }
           }
@@ -141949,6 +143968,10 @@
       "name": "STT",
       "description": "Speech-to-text endpoints",
       "x-displayName": "Transcriptions"
+    },
+    {
+      "name": "Shadow Routing",
+      "description": "Copy sampled workspace traffic to a pinned endpoint or BYOK key. Enterprise private beta. Requires an organization management key with shadow rule, private endpoint and BYOK access."
     },
     {
       "name": "SystemOne",
@@ -155235,6 +157258,21 @@
       "type": "object",
       "additionalProperties": {
         "$ref": "#/components/schemas/DecisionsChoiceQuestionCriteriaAdditionalProperties"
+      }
+    },
+    "DecisionsMultiChoiceAnswerProbabilities": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "format": "double"
+      },
+      "description": "The probability that each option applies, judged on its own; they need not sum to 1."
+    },
+    "DecisionsMultiChoiceQuestionCriteria": {
+      "minProperties": 1,
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/components/schemas/DecisionsMultiChoiceQuestionCriteriaAdditionalProperties"
       }
     },
     "DecisionsRequestAssets": {

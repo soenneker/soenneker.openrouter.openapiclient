@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.OpenRouter.OpenApiClient.Routing.ProviderConfigs;
+using Soenneker.OpenRouter.OpenApiClient.Routing.ShadowRules;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -19,6 +20,11 @@ namespace Soenneker.OpenRouter.OpenApiClient.Routing
         public global::Soenneker.OpenRouter.OpenApiClient.Routing.ProviderConfigs.ProviderConfigsRequestBuilder ProviderConfigs
         {
             get => new global::Soenneker.OpenRouter.OpenApiClient.Routing.ProviderConfigs.ProviderConfigsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The shadowRules property</summary>
+        public global::Soenneker.OpenRouter.OpenApiClient.Routing.ShadowRules.ShadowRulesRequestBuilder ShadowRules
+        {
+            get => new global::Soenneker.OpenRouter.OpenApiClient.Routing.ShadowRules.ShadowRulesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.OpenRouter.OpenApiClient.Routing.RoutingRequestBuilder"/> and sets the default values.

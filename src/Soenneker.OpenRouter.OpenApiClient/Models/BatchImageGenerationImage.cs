@@ -18,6 +18,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("image_edit_details") is null) { _explicitNullValueImageEditDetails = default!; _explicitNullProperties?.Remove("image_edit_details"); }
+            else if (parseNode.GetChildNode("image_edit_details") is { } nullNodeImageEditDetails && nullNodeImageEditDetails.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ImageEditDetails = null;
             if (parseNode.GetChildNode("layer") is null) { _explicitNullValueLayer = default!; _explicitNullProperties?.Remove("layer"); }
             else if (parseNode.GetChildNode("layer") is { } nullNodeLayer && nullNodeLayer.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Layer = null;
             if (parseNode.GetChildNode("media_type") is null) { _explicitNullValueMediaType = default!; _explicitNullProperties?.Remove("media_type"); }
@@ -28,6 +30,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Encrypted provider state for continuing an edit of this image, such as OpenAI gpt-image `encrypted_edit_state` or the Gemini image `thoughtSignature`. Pass the entries back unchanged as `image_edit_details`, together with this image in `input_references`, on a follow-up image-to-image request to the same provider. Present only when the provider returned it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageEditDetail>? ImageEditDetails { get => _explicitNullValueImageEditDetails; set { _explicitNullValueImageEditDetails = value; AdditionalData?.Remove("image_edit_details"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("image_edit_details"); else _explicitNullProperties?.Remove("image_edit_details"); } }
+        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageEditDetail>? _explicitNullValueImageEditDetails = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageEditDetail> ImageEditDetails { get => _explicitNullValueImageEditDetails; set { _explicitNullValueImageEditDetails = value; AdditionalData?.Remove("image_edit_details"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("image_edit_details"); else _explicitNullProperties?.Remove("image_edit_details"); } }
+        private List<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageEditDetail> _explicitNullValueImageEditDetails = default!;
+#endif
         /// <summary>Layer metadata, present when the request asked the provider to split the image into layers (Seedream: `provider.options.seed.layer_decomposition: true` with the required `layer_decomposition_options.max_images`, 2 to 16). Decomposition requires `n` to be 1 or omitted; the response returns up to `max_images` images (the base image plus its layers).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -81,8 +93,9 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
+                { "image_edit_details", n => { ImageEditDetails = n.GetCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageEditDetail>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageEditDetail.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "layer", n => { Layer = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationLayer>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationLayer.CreateFromDiscriminatorValue); } },
                 { "media_type", n => { MediaType = n.GetStringValue(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
@@ -95,6 +108,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageEditDetail>("image_edit_details", ImageEditDetails);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationLayer>("layer", Layer);
             writer.WriteStringValue("media_type", MediaType);
             writer.WriteStringValue("url", Url);

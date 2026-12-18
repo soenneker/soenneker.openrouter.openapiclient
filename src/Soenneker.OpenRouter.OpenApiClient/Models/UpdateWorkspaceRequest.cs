@@ -41,6 +41,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("is_observability_io_logging_enabled") is { } nullNodeIsObservabilityIoLoggingEnabled && nullNodeIsObservabilityIoLoggingEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsObservabilityIoLoggingEnabled = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
+            if (parseNode.GetChildNode("shadow_api_key_hash") is null) { _explicitNullValueShadowApiKeyHash = default!; _explicitNullProperties?.Remove("shadow_api_key_hash"); }
+            else if (parseNode.GetChildNode("shadow_api_key_hash") is { } nullNodeShadowApiKeyHash && nullNodeShadowApiKeyHash.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ShadowApiKeyHash = null;
             if (parseNode.GetChildNode("slug") is null) { _explicitNullValueSlug = default!; _explicitNullProperties?.Remove("slug"); }
             else if (parseNode.GetChildNode("slug") is { } nullNodeSlug && nullNodeSlug.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Slug = null;
         }
@@ -139,6 +141,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
 #endif
+        /// <summary>Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace&apos;s shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted. Omit to keep it; `null` clears it. Changing it needs a management key granted `shadow_rules:write`. Setting one is refused in a workspace whose mode removes shadow traffic, such as HIPAA.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ShadowApiKeyHash { get => _explicitNullValueShadowApiKeyHash; set { _explicitNullValueShadowApiKeyHash = value; AdditionalData?.Remove("shadow_api_key_hash"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("shadow_api_key_hash"); else _explicitNullProperties?.Remove("shadow_api_key_hash"); } }
+        private string? _explicitNullValueShadowApiKeyHash = default!;
+#nullable restore
+#else
+        public string ShadowApiKeyHash { get => _explicitNullValueShadowApiKeyHash; set { _explicitNullValueShadowApiKeyHash = value; AdditionalData?.Remove("shadow_api_key_hash"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("shadow_api_key_hash"); else _explicitNullProperties?.Remove("shadow_api_key_hash"); } }
+        private string _explicitNullValueShadowApiKeyHash = default!;
+#endif
         /// <summary>New URL-friendly slug (lowercase alphanumeric segments separated by single hyphens, no leading/trailing hyphens)</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -172,7 +184,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(13)
+            return new Dictionary<string, Action<IParseNode>>(14)
             {
                 { "api_key_tag_policy", n => { ApiKeyTagPolicy = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.UpdateWorkspaceRequestApiKeyTagPolicy>(global::Soenneker.OpenRouter.OpenApiClient.Models.UpdateWorkspaceRequestApiKeyTagPolicy.CreateFromDiscriminatorValue); } },
                 { "default_image_model", n => { DefaultImageModel = n.GetStringValue(); } },
@@ -186,6 +198,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 { "is_observability_broadcast_enabled", n => { IsObservabilityBroadcastEnabled = n.GetBoolValue(); } },
                 { "is_observability_io_logging_enabled", n => { IsObservabilityIoLoggingEnabled = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "shadow_api_key_hash", n => { ShadowApiKeyHash = n.GetStringValue(); } },
                 { "slug", n => { Slug = n.GetStringValue(); } },
             };
         }
@@ -208,6 +221,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteBoolValue("is_observability_broadcast_enabled", IsObservabilityBroadcastEnabled);
             writer.WriteBoolValue("is_observability_io_logging_enabled", IsObservabilityIoLoggingEnabled);
             writer.WriteStringValue("name", Name);
+            writer.WriteStringValue("shadow_api_key_hash", ShadowApiKeyHash);
             writer.WriteStringValue("slug", Slug);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
