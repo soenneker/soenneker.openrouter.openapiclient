@@ -55133,6 +55133,121 @@
         }
       },
       "InputAudio": {
+        "if": {
+          "required": [
+            "input_audio"
+          ]
+        },
+        "then": {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "audio_url"
+                ]
+              },
+              {
+                "required": [
+                  "format"
+                ]
+              }
+            ]
+          }
+        },
+        "else": {
+          "required": [
+            "audio_url"
+          ],
+          "anyOf": [
+            {
+              "properties": {
+                "audio_url": {
+                  "pattern": "^data:(?:audio/wav|audio/x-wav|audio/wave);base64,"
+                },
+                "format": {
+                  "properties": {
+                    "type": {
+                      "const": "audio/wav"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "audio_url": {
+                  "pattern": "^data:(?:audio/mpeg|audio/mp3);base64,"
+                },
+                "format": {
+                  "properties": {
+                    "type": {
+                      "const": "audio/mpeg"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "audio_url": {
+                  "pattern": "^data:(?:audio/mp4|audio/m4a);base64,"
+                },
+                "format": {
+                  "properties": {
+                    "type": {
+                      "const": "audio/mp4"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "audio_url": {
+                  "pattern": "^data:(?:audio/webm);base64,"
+                },
+                "format": {
+                  "properties": {
+                    "type": {
+                      "const": "audio/webm"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "audio_url": {
+                  "pattern": "^data:(?:audio/ogg);base64,"
+                },
+                "format": {
+                  "properties": {
+                    "type": {
+                      "const": "audio/ogg"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "required": [
+                "format"
+              ],
+              "properties": {
+                "audio_url": {
+                  "pattern": "^data:(?:audio/pcm);base64,"
+                },
+                "format": {
+                  "properties": {
+                    "type": {
+                      "const": "audio/pcm"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
         "required": [
           "type"
         ],
@@ -55140,7 +55255,11 @@
         "properties": {
           "audio_url": {
             "type": "string",
-            "description": "Base64 audio as a \u0060data:audio/wav\u0060 or \u0060data:audio/mpeg\u0060 data URL"
+            "description": "Base64 audio data URL for WAV, MP3, MP4/M4A, WebM, Ogg, or raw PCM."
+          },
+          "format": {
+            "description": "Raw PCM requires the source sample rate in Hz. Encoded containers carry their own sample rate.",
+            "$ref": "#/components/schemas/ResponsesInputAudioFormat"
           },
           "input_audio": {
             "$ref": "#/components/schemas/InputAudioInputAudio"
@@ -71480,6 +71599,47 @@
         "example": {
           "code": "rate_limit_exceeded",
           "message": "Rate limit exceeded. Please try again later."
+        }
+      },
+      "ResponsesInputAudioFormat": {
+        "if": {
+          "properties": {
+            "type": {
+              "const": "audio/pcm"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "sample_rate"
+          ]
+        },
+        "else": {
+          "not": {
+            "required": [
+              "sample_rate"
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "sample_rate": {
+            "maximum": 48000,
+            "minimum": 8000,
+            "type": "integer",
+            "description": "Sample rate in Hz. Required only for raw PCM."
+          },
+          "type": {
+            "$ref": "#/components/schemas/ResponsesInputAudioFormatType"
+          }
+        },
+        "description": "Raw PCM requires the source sample rate in Hz. Encoded containers carry their own sample rate.",
+        "example": {
+          "sample_rate": 16000,
+          "type": "audio/pcm"
         }
       },
       "ResponsesInputTransformation": {
@@ -91838,6 +91998,12 @@
           },
           {
             "$ref": "#/components/schemas/InputFile"
+          },
+          {
+            "$ref": "#/components/schemas/InputAudio"
+          },
+          {
+            "$ref": "#/components/schemas/InputVideo"
           }
         ],
         "discriminator": {
@@ -91845,7 +92011,9 @@
           "mapping": {
             "input_text": "#/components/schemas/InputText",
             "input_image": "#/components/schemas/CustomToolCallOutputItemAllOf2OutputAnyOf2ItemOneOf2",
-            "input_file": "#/components/schemas/InputFile"
+            "input_file": "#/components/schemas/InputFile",
+            "input_audio": "#/components/schemas/InputAudio",
+            "input_video": "#/components/schemas/InputVideo"
           }
         }
       },
@@ -91879,6 +92047,12 @@
           },
           {
             "$ref": "#/components/schemas/InputFile"
+          },
+          {
+            "$ref": "#/components/schemas/InputAudio"
+          },
+          {
+            "$ref": "#/components/schemas/InputVideo"
           }
         ],
         "discriminator": {
@@ -91886,7 +92060,9 @@
           "mapping": {
             "input_text": "#/components/schemas/InputText",
             "input_image": "#/components/schemas/FunctionCallOutputItemAllOf2OutputAnyOf2ItemOneOf2",
-            "input_file": "#/components/schemas/InputFile"
+            "input_file": "#/components/schemas/InputFile",
+            "input_audio": "#/components/schemas/InputAudio",
+            "input_video": "#/components/schemas/InputVideo"
           }
         }
       },
@@ -94449,6 +94625,26 @@
         "description": "Usage for server-side tool execution (e.g., web search)"
       },
       "InputAudioInputAudio": {
+        "if": {
+          "properties": {
+            "format": {
+              "const": "pcm"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "sample_rate"
+          ],
+          "properties": {
+            "sample_rate": {
+              "maximum": 48000,
+              "minimum": 8000,
+              "type": "integer",
+              "description": "Sample rate in Hz. Required only for raw PCM."
+            }
+          }
+        },
         "required": [
           "data",
           "format"
@@ -94460,8 +94656,12 @@
           },
           "format": {
             "$ref": "#/components/schemas/InputAudioInputAudioFormat"
+          },
+          "sample_rate": {
+            "description": "Sample rate in Hz. Required only for raw PCM."
           }
-        }
+        },
+        "description": "Base64 audio with its container format or raw PCM sample rate."
       },
       "ListShadowRuleTargetsResponseData": {
         "required": [
@@ -117006,6 +117206,47 @@
           ]
         }
       },
+      "ResponsesInputAudioFormatType": {
+        "enum": [
+          "audio/wav",
+          "audio/mpeg",
+          "audio/mp4",
+          "audio/webm",
+          "audio/ogg",
+          "audio/pcm"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ResponsesInputAudioFormatType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "audio/wav",
+              "name": "AudioWav"
+            },
+            {
+              "value": "audio/mpeg",
+              "name": "AudioMpeg"
+            },
+            {
+              "value": "audio/mp4",
+              "name": "AudioMp4"
+            },
+            {
+              "value": "audio/webm",
+              "name": "AudioWebm"
+            },
+            {
+              "value": "audio/ogg",
+              "name": "AudioOgg"
+            },
+            {
+              "value": "audio/pcm",
+              "name": "AudioPcm"
+            }
+          ]
+        }
+      },
       "ResponsesRequestServiceTier": {
         "description": "The service tier to use for processing this request. \u0060fast\u0060 is accepted as an alias for \u0060priority\u0060. \u0060ultrafast\u0060 prefers ultrafast endpoints and falls back to \u0060priority\u0060, then default endpoints.",
         "anyOf": [
@@ -122510,7 +122751,12 @@
       "InputAudioInputAudioFormat": {
         "enum": [
           "mp3",
-          "wav"
+          "wav",
+          "m4a",
+          "mp4",
+          "webm",
+          "ogg",
+          "pcm"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -122524,6 +122770,26 @@
             {
               "value": "wav",
               "name": "Wav"
+            },
+            {
+              "value": "m4a",
+              "name": "M4A"
+            },
+            {
+              "value": "mp4",
+              "name": "Mp4"
+            },
+            {
+              "value": "webm",
+              "name": "Webm"
+            },
+            {
+              "value": "ogg",
+              "name": "Ogg"
+            },
+            {
+              "value": "pcm",
+              "name": "Pcm"
             }
           ]
         }
