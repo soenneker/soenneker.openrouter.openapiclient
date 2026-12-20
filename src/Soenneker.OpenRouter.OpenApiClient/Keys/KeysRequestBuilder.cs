@@ -82,7 +82,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Keys
             return await RequestAdapter.SendAsync<global::Soenneker.OpenRouter.OpenApiClient.Models.List200Response>(requestInfo, global::Soenneker.OpenRouter.OpenApiClient.Models.List200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new API key for the authenticated user. The plaintext `key` is returned only in this response. Treat it as a write-only, sensitive value; it cannot be retrieved later. Authenticate with a [management key](/docs/guides/overview/auth/management-api-keys). The optional `external` object associates the key with a partner-defined user and lookup key.
+        /// Create a new API key in the workspace given by `workspace_id`. For an organization, omit `creator_user_id` or set it to null to create a workspace-owned key that no individual member owns, or set it to a member&apos;s user ID to create a key owned by that member. The plaintext `key` is returned only in this response. Treat it as a write-only, sensitive value; it cannot be retrieved later. Authenticate with a [management key](/docs/guides/overview/auth/management-api-keys). The optional `external` object associates the key with a partner-defined user and lookup key.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenRouter.OpenApiClient.Models.CreateKeys201Response"/></returns>
         /// <param name="body">The request body</param>
@@ -136,7 +136,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Keys
             return requestInfo;
         }
         /// <summary>
-        /// Create a new API key for the authenticated user. The plaintext `key` is returned only in this response. Treat it as a write-only, sensitive value; it cannot be retrieved later. Authenticate with a [management key](/docs/guides/overview/auth/management-api-keys). The optional `external` object associates the key with a partner-defined user and lookup key.
+        /// Create a new API key in the workspace given by `workspace_id`. For an organization, omit `creator_user_id` or set it to null to create a workspace-owned key that no individual member owns, or set it to a member&apos;s user ID to create a key owned by that member. The plaintext `key` is returned only in this response. Treat it as a write-only, sensitive value; it cannot be retrieved later. Authenticate with a [management key](/docs/guides/overview/auth/management-api-keys). The optional `external` object associates the key with a partner-defined user and lookup key.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

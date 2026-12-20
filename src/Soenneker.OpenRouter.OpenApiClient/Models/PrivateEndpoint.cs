@@ -122,7 +122,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public string ModelSlug { get => _explicitNullValueModelSlug; set { _explicitNullValueModelSlug = value; AdditionalData?.Remove("model_slug"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("model_slug"); else _explicitNullProperties?.Remove("model_slug"); } }
         private string _explicitNullValueModelSlug = default!;
 #endif
-        /// <summary>Negotiated per-token rates reported for requests routed to this endpoint.</summary>
+        /// <summary>Negotiated per-token rates reported for requests routed to this endpoint. If you create an endpoint without `pricing`, `prompt` and `completion` default to 0, and Activity, Logs, and Broadcast exports report $0 cost for its requests.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.OpenRouter.OpenApiClient.Models.PrivateEndpointPricing? Pricing { get => _explicitNullValuePricing; set { _explicitNullValuePricing = value; AdditionalData?.Remove("pricing"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pricing"); else _explicitNullProperties?.Remove("pricing"); } }

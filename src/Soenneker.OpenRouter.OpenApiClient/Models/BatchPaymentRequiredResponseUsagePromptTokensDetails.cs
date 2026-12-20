@@ -24,6 +24,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("cached_tokens") is { } nullNodeCachedTokens && nullNodeCachedTokens.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CachedTokens = null;
             if (parseNode.GetChildNode("cache_write_tokens") is null) { _explicitNullValueCacheWriteTokens = default!; _explicitNullProperties?.Remove("cache_write_tokens"); }
             else if (parseNode.GetChildNode("cache_write_tokens") is { } nullNodeCacheWriteTokens && nullNodeCacheWriteTokens.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CacheWriteTokens = null;
+            if (parseNode.GetChildNode("cache_write_tokens_details") is null) { _explicitNullValueCacheWriteTokensDetails = default!; _explicitNullProperties?.Remove("cache_write_tokens_details"); }
+            else if (parseNode.GetChildNode("cache_write_tokens_details") is { } nullNodeCacheWriteTokensDetails && nullNodeCacheWriteTokensDetails.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CacheWriteTokensDetails = null;
             if (parseNode.GetChildNode("file_tokens") is null) { _explicitNullValueFileTokens = default!; _explicitNullProperties?.Remove("file_tokens"); }
             else if (parseNode.GetChildNode("file_tokens") is { } nullNodeFileTokens && nullNodeFileTokens.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FileTokens = null;
             if (parseNode.GetChildNode("video_tokens") is null) { _explicitNullValueVideoTokens = default!; _explicitNullProperties?.Remove("video_tokens"); }
@@ -41,6 +43,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <summary>Tokens written to cache. Only returned for models with explicit caching and cache write pricing.</summary>
         public int? CacheWriteTokens { get => _explicitNullValueCacheWriteTokens; set { _explicitNullValueCacheWriteTokens = value; AdditionalData?.Remove("cache_write_tokens"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cache_write_tokens"); else _explicitNullProperties?.Remove("cache_write_tokens"); } }
         private int? _explicitNullValueCacheWriteTokens = default!;
+        /// <summary>Breakdown of cache_write_tokens by cache TTL. Only returned when the provider bills cache writes by TTL.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.BatchPaymentRequiredResponseUsagePromptTokensDetailsCacheWriteTokensDetails? CacheWriteTokensDetails { get => _explicitNullValueCacheWriteTokensDetails; set { _explicitNullValueCacheWriteTokensDetails = value; AdditionalData?.Remove("cache_write_tokens_details"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cache_write_tokens_details"); else _explicitNullProperties?.Remove("cache_write_tokens_details"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.BatchPaymentRequiredResponseUsagePromptTokensDetailsCacheWriteTokensDetails? _explicitNullValueCacheWriteTokensDetails = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.BatchPaymentRequiredResponseUsagePromptTokensDetailsCacheWriteTokensDetails CacheWriteTokensDetails { get => _explicitNullValueCacheWriteTokensDetails; set { _explicitNullValueCacheWriteTokensDetails = value; AdditionalData?.Remove("cache_write_tokens_details"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cache_write_tokens_details"); else _explicitNullProperties?.Remove("cache_write_tokens_details"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.BatchPaymentRequiredResponseUsagePromptTokensDetailsCacheWriteTokensDetails _explicitNullValueCacheWriteTokensDetails = default!;
+#endif
         /// <summary>Tokens used for input files/documents.</summary>
         public int? FileTokens { get => _explicitNullValueFileTokens; set { _explicitNullValueFileTokens = value; AdditionalData?.Remove("file_tokens"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("file_tokens"); else _explicitNullProperties?.Remove("file_tokens"); } }
         private int? _explicitNullValueFileTokens = default!;
@@ -72,10 +84,11 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "audio_tokens", n => { AudioTokens = n.GetIntValue(); } },
                 { "cache_write_tokens", n => { CacheWriteTokens = n.GetIntValue(); } },
+                { "cache_write_tokens_details", n => { CacheWriteTokensDetails = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.BatchPaymentRequiredResponseUsagePromptTokensDetailsCacheWriteTokensDetails>(global::Soenneker.OpenRouter.OpenApiClient.Models.BatchPaymentRequiredResponseUsagePromptTokensDetailsCacheWriteTokensDetails.CreateFromDiscriminatorValue); } },
                 { "cached_tokens", n => { CachedTokens = n.GetIntValue(); } },
                 { "file_tokens", n => { FileTokens = n.GetIntValue(); } },
                 { "video_tokens", n => { VideoTokens = n.GetIntValue(); } },
@@ -91,6 +104,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteIntValue("audio_tokens", AudioTokens);
             writer.WriteIntValue("cached_tokens", CachedTokens);
             writer.WriteIntValue("cache_write_tokens", CacheWriteTokens);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.BatchPaymentRequiredResponseUsagePromptTokensDetailsCacheWriteTokensDetails>("cache_write_tokens_details", CacheWriteTokensDetails);
             writer.WriteIntValue("file_tokens", FileTokens);
             writer.WriteIntValue("video_tokens", VideoTokens);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
