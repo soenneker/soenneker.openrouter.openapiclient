@@ -91,7 +91,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public List<string> Order { get => _explicitNullValueOrder; set { _explicitNullValueOrder = value; AdditionalData?.Remove("order"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("order"); else _explicitNullProperties?.Remove("order"); } }
         private List<string> _explicitNullValueOrder = default!;
 #endif
-        /// <summary>The sorting strategy to use for this request, if &quot;order&quot; is not specified. When set, no load balancing is performed.</summary>
+        /// <summary>The sorting strategy to use for this request, if &quot;order&quot; is not specified. With partition &quot;none&quot;, no load balancing is performed; otherwise &quot;price&quot;, &quot;latency&quot; and &quot;throughput&quot; keep load balancing but prioritize the endpoints that do best on that attribute.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGenerationProviderPreferencesSort? Sort { get => _explicitNullValueSort; set { _explicitNullValueSort = value; AdditionalData?.Remove("sort"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sort"); else _explicitNullProperties?.Remove("sort"); } }

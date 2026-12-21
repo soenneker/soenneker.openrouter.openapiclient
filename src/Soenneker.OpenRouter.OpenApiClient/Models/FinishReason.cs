@@ -28,5 +28,9 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         #pragma warning disable CS1591
         FunctionCall,
         #pragma warning restore CS1591
+        [EnumMember(Value = "error")]
+        #pragma warning disable CS1591
+        Error,
+        #pragma warning restore CS1591
     }
 }

@@ -24,6 +24,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("aion-labs") is { } nullNodeAionLabs && nullNodeAionLabs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AionLabs = null;
             if (parseNode.GetChildNode("akashml") is null) { _explicitNullValueAkashml = default!; _explicitNullProperties?.Remove("akashml"); }
             else if (parseNode.GetChildNode("akashml") is { } nullNodeAkashml && nullNodeAkashml.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Akashml = null;
+            if (parseNode.GetChildNode("alchemy") is null) { _explicitNullValueAlchemy = default!; _explicitNullProperties?.Remove("alchemy"); }
+            else if (parseNode.GetChildNode("alchemy") is { } nullNodeAlchemy && nullNodeAlchemy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Alchemy = null;
             if (parseNode.GetChildNode("alibaba") is null) { _explicitNullValueAlibaba = default!; _explicitNullProperties?.Remove("alibaba"); }
             else if (parseNode.GetChildNode("alibaba") is { } nullNodeAlibaba && nullNodeAlibaba.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Alibaba = null;
             if (parseNode.GetChildNode("amazon-bedrock") is null) { _explicitNullValueAmazonBedrock = default!; _explicitNullProperties?.Remove("amazon-bedrock"); }
@@ -387,6 +389,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 #else
         public global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAkashmlProperty Akashml { get => _explicitNullValueAkashml; set { _explicitNullValueAkashml = value; AdditionalData?.Remove("akashml"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("akashml"); else _explicitNullProperties?.Remove("akashml"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAkashmlProperty _explicitNullValueAkashml = default!;
+#endif
+        /// <summary>The alchemy property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAlchemyProperty? Alchemy { get => _explicitNullValueAlchemy; set { _explicitNullValueAlchemy = value; AdditionalData?.Remove("alchemy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("alchemy"); else _explicitNullProperties?.Remove("alchemy"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAlchemyProperty? _explicitNullValueAlchemy = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAlchemyProperty Alchemy { get => _explicitNullValueAlchemy; set { _explicitNullValueAlchemy = value; AdditionalData?.Remove("alchemy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("alchemy"); else _explicitNullProperties?.Remove("alchemy"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAlchemyProperty _explicitNullValueAlchemy = default!;
 #endif
         /// <summary>The alibaba property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -2061,11 +2073,12 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(168)
+            return new Dictionary<string, Action<IParseNode>>(169)
             {
                 { "ai21", n => { Ai21 = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAi21Property>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAi21Property.CreateFromDiscriminatorValue); } },
                 { "aion-labs", n => { AionLabs = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAionLabsProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAionLabsProperty.CreateFromDiscriminatorValue); } },
                 { "akashml", n => { Akashml = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAkashmlProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAkashmlProperty.CreateFromDiscriminatorValue); } },
+                { "alchemy", n => { Alchemy = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAlchemyProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAlchemyProperty.CreateFromDiscriminatorValue); } },
                 { "alibaba", n => { Alibaba = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAlibabaProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAlibabaProperty.CreateFromDiscriminatorValue); } },
                 { "amazon-bedrock", n => { AmazonBedrock = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAmazonBedrockProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAmazonBedrockProperty.CreateFromDiscriminatorValue); } },
                 { "amazon-bedrock/claude-on-aws", n => { AmazonBedrockClaudeOnAws = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAmazonBedrockClaudeOnAwsProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAmazonBedrockClaudeOnAwsProperty.CreateFromDiscriminatorValue); } },
@@ -2243,6 +2256,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAi21Property>("ai21", Ai21);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAionLabsProperty>("aion-labs", AionLabs);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAkashmlProperty>("akashml", Akashml);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAlchemyProperty>("alchemy", Alchemy);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAlibabaProperty>("alibaba", Alibaba);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAmazonBedrockProperty>("amazon-bedrock", AmazonBedrock);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ProviderOptionsAmazonBedrockClaudeOnAwsProperty>("amazon-bedrock/claude-on-aws", AmazonBedrockClaudeOnAws);

@@ -28,6 +28,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         #pragma warning disable CS1591
         AionLabs,
         #pragma warning restore CS1591
+        [EnumMember(Value = "Alchemy")]
+        #pragma warning disable CS1591
+        Alchemy,
+        #pragma warning restore CS1591
         [EnumMember(Value = "Alibaba")]
         #pragma warning disable CS1591
         Alibaba,

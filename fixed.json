@@ -1997,8 +1997,21 @@
           "TTS"
         ],
         "summary": "Create a speech generation job",
-        "description": "Submits an asynchronous speech generation job and returns \u0060202\u0060 with a job (\u0060SpeechGenerationJobResponse\u0060) as soon as it is accepted. Poll \u0060GET /audio/speech/jobs/{jobId}\u0060 (the returned \u0060polling_url\u0060) until \u0060status\u0060 is \u0060completed\u0060 or \u0060failed\u0060. The body is the \u0060POST /audio/speech\u0060 body. The audio is always delivered as a signed download URL (\u0060output_delivery\u0060 is treated as \u0060url\u0060), so the request is rejected with a 400 when a URL cannot be issued for the caller: zero data retention (\u0060provider.zdr\u0060, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), or no workspace to store the audio in. \u0060stream_format: \u0022sse\u0022\u0060, \u0060timestamp_granularities\u0060 and \u0060separate_tracks\u0060 are also rejected, since a job returns one audio URL only. A job fails if the audio cannot be stored. A job that is still running after 15 minutes is cancelled and fails; results stay readable for 24 hours.",
+        "description": "Submits an asynchronous speech generation job and returns \u0060202\u0060 with a job (\u0060SpeechGenerationJobResponse\u0060) as soon as it is accepted. Poll \u0060GET /audio/speech/jobs/{jobId}\u0060 (the returned \u0060polling_url\u0060) until \u0060status\u0060 is \u0060completed\u0060 or \u0060failed\u0060. The body is the \u0060POST /audio/speech\u0060 body. The audio is always delivered as a signed download URL (\u0060output_delivery\u0060 is treated as \u0060url\u0060), so the request is rejected with a 400 when a URL cannot be issued for the caller: zero data retention (\u0060provider.zdr\u0060, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), or no workspace to store the audio in. \u0060stream_format: \u0022sse\u0022\u0060, \u0060timestamp_granularities\u0060 and \u0060separate_tracks\u0060 are also rejected, since a job returns one audio URL only. A job fails if the audio cannot be stored. A job that is still running after 15 minutes is cancelled and fails; results stay readable for 24 hours. An identical retry within 24 hours of acceptance returns the original 202 receipt, not current job status. An in-progress submission returns 409 for up to 15 minutes; an unresolved outcome then returns 503 for the rest of the claim window (24 hours from the pending deadline). Reusing a key with a different valid request returns 422.",
         "operationId": "CreateAudioSpeechJobs",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Optional retry key scoped to the authenticated organization, workspace, data region, API key and creator. A rotated API key starts a new scope.",
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            "x-speakeasy-ignore": true
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -2112,6 +2125,54 @@
               }
             }
           },
+          "409": {
+            "description": "Conflict - Resource conflict or concurrent modification",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 409,
+                    "message": "Resource conflict. Please try again later."
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload Too Large - Request payload exceeds size limits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PayloadTooLargeResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 413,
+                    "message": "Request payload too large"
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity - Semantic validation failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnprocessableEntityResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 422,
+                    "message": "Invalid argument"
+                  }
+                }
+              }
+            }
+          },
           "429": {
             "description": "Too Many Requests - Rate limit exceeded",
             "content": {
@@ -2139,6 +2200,22 @@
                   "error": {
                     "code": 500,
                     "message": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable - Service temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 503,
+                    "message": "Service temporarily unavailable"
                   }
                 }
               }
@@ -18210,8 +18287,21 @@
           "Images"
         ],
         "summary": "Create an image generation job",
-        "description": "Submits an asynchronous image generation job and returns \u0060202\u0060 with a job (\u0060ImageGenerationJobResponse\u0060) as soon as it is accepted. Poll \u0060GET /images/jobs/{jobId}\u0060 (the returned \u0060polling_url\u0060) until \u0060status\u0060 is \u0060completed\u0060 or \u0060failed\u0060. Outputs are always delivered as signed download URLs (\u0060response_format\u0060 is treated as \u0060url\u0060), so the request is rejected with a 400 when URLs cannot be issued for the caller: \u0060stream: true\u0060, zero data retention (\u0060provider.zdr\u0060, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), stored URLs not being available for the account, or layer decomposition, whose layer metadata a job does not return. A job fails if the outputs cannot be stored. At 15 minutes, cancellation is initiated and callers should keep polling until \u0060status\u0060 is \u0060completed\u0060 or \u0060failed\u0060 (a run that already delivered while settling can still complete). Completed results stay readable until the earlier of 24 hours or \u0060expires_at\u0060 (signed URL expiry); failed jobs stay readable for 24 hours.",
+        "description": "Submits an asynchronous image generation job and returns \u0060202\u0060 with a job (\u0060ImageGenerationJobResponse\u0060) as soon as it is accepted. Poll \u0060GET /images/jobs/{jobId}\u0060 (the returned \u0060polling_url\u0060) until \u0060status\u0060 is \u0060completed\u0060 or \u0060failed\u0060. Outputs are always delivered as signed download URLs (\u0060response_format\u0060 is treated as \u0060url\u0060), so the request is rejected with a 400 when URLs cannot be issued for the caller: \u0060stream: true\u0060, zero data retention (\u0060provider.zdr\u0060, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), stored URLs not being available for the account, or layer decomposition, whose layer metadata a job does not return. A job fails if the outputs cannot be stored. At 15 minutes, cancellation is initiated and callers should keep polling until \u0060status\u0060 is \u0060completed\u0060 or \u0060failed\u0060 (a run that already delivered while settling can still complete). Completed results stay readable until the earlier of 24 hours or \u0060expires_at\u0060 (signed URL expiry); failed jobs stay readable for 24 hours. An identical retry within 24 hours of acceptance returns the original 202 receipt, not current job status. An in-progress submission returns 409 for up to 15 minutes; an unresolved outcome then returns 503 for the rest of the claim window (24 hours from the pending deadline). Reusing a key with a different valid request returns 422.",
         "operationId": "CreateImagesJobs",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Optional retry key scoped to the authenticated organization, workspace, data region, API key and creator. A rotated API key starts a new scope.",
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            "x-speakeasy-ignore": true
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -18323,6 +18413,22 @@
               }
             }
           },
+          "409": {
+            "description": "Conflict - Resource conflict or concurrent modification",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 409,
+                    "message": "Resource conflict. Please try again later."
+                  }
+                }
+              }
+            }
+          },
           "413": {
             "description": "Payload Too Large - Request payload exceeds size limits",
             "content": {
@@ -18334,6 +18440,22 @@
                   "error": {
                     "code": 413,
                     "message": "Request payload too large"
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity - Semantic validation failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnprocessableEntityResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 422,
+                    "message": "Invalid argument"
                   }
                 }
               }
@@ -18382,6 +18504,22 @@
                   "error": {
                     "code": 502,
                     "message": "Provider returned error"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable - Service temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 503,
+                    "message": "Service temporarily unavailable"
                   }
                 }
               }
@@ -34164,8 +34302,21 @@
           "Video Generation"
         ],
         "summary": "Submit a video generation request",
-        "description": "Submits a video generation request and returns a polling URL to check status",
+        "description": "Submits a video generation request and returns a polling URL. An identical retry within 24 hours of acceptance returns the original 202 receipt, not current job status. An in-progress submission returns 409 for up to 15 minutes; an unresolved outcome then returns 503 for the rest of the claim window (24 hours from the pending deadline). Reusing a key with a different valid request returns 422.",
         "operationId": "CreateVideos",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Optional retry key scoped to the authenticated organization, workspace, data region, API key and creator. A rotated API key starts a new scope.",
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            "x-speakeasy-ignore": true
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -34280,6 +34431,22 @@
               }
             }
           },
+          "409": {
+            "description": "Conflict - Resource conflict or concurrent modification",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 409,
+                    "message": "Resource conflict. Please try again later."
+                  }
+                }
+              }
+            }
+          },
           "413": {
             "description": "Payload Too Large - Request payload exceeds size limits",
             "content": {
@@ -34291,6 +34458,22 @@
                   "error": {
                     "code": 413,
                     "message": "Request payload too large"
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity - Semantic validation failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnprocessableEntityResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 422,
+                    "message": "Invalid argument"
                   }
                 }
               }
@@ -38223,6 +38406,9 @@
               "string"
             ]
           },
+          "signature": {
+            "type": "string"
+          },
           "type": {
             "$ref": "#/components/schemas/CompactionType"
           }
@@ -38826,6 +39012,26 @@
           "input_tokens": 100,
           "output_tokens": 50,
           "type": "message"
+        }
+      },
+      "AnthropicOnDemandCompaction": {
+        "required": [
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "instructions": {
+            "maxLength": 16384,
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/SummarizeType"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Return a signed summary of the conversation for replay in a later request.",
+        "example": {
+          "type": "summarize"
         }
       },
       "AnthropicOutputEffort": {
@@ -39557,7 +39763,8 @@
             "enum": [
               "summarized",
               "omitted",
-              "updates"
+              "updates",
+              "titles"
             ],
             "type": "string",
             "example": "summarized",
@@ -39576,6 +39783,10 @@
                 {
                   "value": "updates",
                   "name": "Updates"
+                },
+                {
+                  "value": "titles",
+                  "name": "Titles"
                 }
               ]
             }
@@ -42758,6 +42969,7 @@
           "ai21",
           "aion-labs",
           "akashml",
+          "alchemy",
           "alibaba",
           "amazon-bedrock",
           "amazon-bedrock/claude-on-aws",
@@ -42914,6 +43126,10 @@
             {
               "value": "akashml",
               "name": "Akashml"
+            },
+            {
+              "value": "alchemy",
+              "name": "Alchemy"
             },
             {
               "value": "alibaba",
@@ -47299,7 +47515,7 @@
             "example": false
           },
           "limit_usd": {
-            "exclusiveMaximum": 1000000,
+            "exclusiveMaximum": 100000000,
             "minimum": 1E-06,
             "type": [
               "null",
@@ -51616,7 +51832,8 @@
           "length",
           "tool_calls",
           "content_filter",
-          "function_call"
+          "function_call",
+          "error"
         ],
         "type": "string",
         "example": "stop",
@@ -51643,6 +51860,10 @@
             {
               "value": "function_call",
               "name": "FunctionCall"
+            },
+            {
+              "value": "error",
+              "name": "Error"
             }
           ]
         }
@@ -53138,7 +53359,7 @@
             "type": "boolean"
           },
           "limit_usd": {
-            "exclusiveMaximum": 1000000,
+            "exclusiveMaximum": 100000000,
             "minimum": 1E-06,
             "type": [
               "null",
@@ -57785,6 +58006,10 @@
           "cache_control": {
             "description": "Enable automatic prompt caching. When set at the top level, the system automatically applies cache breakpoints to the last cacheable block in the request. When set on an individual content block, it marks an explicit cache breakpoint; block-level markers also work on OpenAI models that support explicit prompt caching \u2014 OpenRouter converts them to the provider\u0027s native format.",
             "$ref": "#/components/schemas/AnthropicCacheControlDirective"
+          },
+          "compaction": {
+            "description": "Return a signed summary of the conversation for replay in a later request.",
+            "$ref": "#/components/schemas/AnthropicOnDemandCompaction"
           },
           "context_management": {
             "$ref": "#/components/schemas/MessagesRequestContextManagement"
@@ -63819,7 +64044,8 @@
               "tool_use",
               "pause_turn",
               "refusal",
-              "compaction"
+              "compaction",
+              "schema_enforcement_failed"
             ],
             "type": "string",
             "example": "end_turn",
@@ -63858,6 +64084,10 @@
                 {
                   "value": "compaction",
                   "name": "Compaction"
+                },
+                {
+                  "value": "schema_enforcement_failed",
+                  "name": "SchemaEnforcementFailed"
                 }
               ]
             }
@@ -68551,6 +68781,7 @@
           "AkashML",
           "AI21",
           "AionLabs",
+          "Alchemy",
           "Alibaba",
           "Ambient",
           "Ant Digital",
@@ -68833,6 +69064,9 @@
           },
           "akashml": {
             "$ref": "#/components/schemas/ProviderOptionsAkashmlProperty"
+          },
+          "alchemy": {
+            "$ref": "#/components/schemas/ProviderOptionsAlchemyProperty"
           },
           "alibaba": {
             "$ref": "#/components/schemas/ProviderOptionsAlibabaProperty"
@@ -77986,7 +78220,7 @@
             "example": true
           },
           "limit_usd": {
-            "exclusiveMaximum": 1000000,
+            "exclusiveMaximum": 100000000,
             "minimum": 1E-06,
             "type": [
               "null",
@@ -78833,10 +79067,10 @@
             "example": true
           },
           "limit_usd": {
-            "exclusiveMaximum": 1000000,
+            "exclusiveMaximum": 100000000,
             "minimum": 1E-06,
             "type": "number",
-            "description": "Spending limit in USD. Must be at least 0.000001 and less than 1000000.",
+            "description": "Spending limit in USD. Must be at least 0.000001 and less than 100000000.",
             "format": "double",
             "example": 100
           }
@@ -86232,6 +86466,9 @@
             "format": "double"
           },
           {
+            "type": "boolean"
+          },
+          {
             "type": "array",
             "items": {}
           }
@@ -86374,6 +86611,9 @@
           },
           "akashml": {
             "$ref": "#/components/schemas/ImageGenerationProviderPreferencesOptionsAkashml"
+          },
+          "alchemy": {
+            "$ref": "#/components/schemas/ImageGenerationProviderPreferencesOptionsAlchemy"
           },
           "alibaba": {
             "$ref": "#/components/schemas/ImageGenerationProviderPreferencesOptionsAlibaba"
@@ -86887,7 +87127,7 @@
             "type": "null"
           }
         ],
-        "description": "The sorting strategy to use for this request, if \u0022order\u0022 is not specified. When set, no load balancing is performed.",
+        "description": "The sorting strategy to use for this request, if \u0022order\u0022 is not specified. With partition \u0022none\u0022, no load balancing is performed; otherwise \u0022price\u0022, \u0022latency\u0022 and \u0022throughput\u0022 keep load balancing but prioritize the endpoints that do best on that attribute.",
         "example": "price"
       },
       "ImageGenerationRequestMarkup": {
@@ -90274,6 +90514,9 @@
           },
           "akashml": {
             "$ref": "#/components/schemas/VideoGenerationRequestProviderOptionsAkashml"
+          },
+          "alchemy": {
+            "$ref": "#/components/schemas/VideoGenerationRequestProviderOptionsAlchemy"
           },
           "alibaba": {
             "$ref": "#/components/schemas/VideoGenerationRequestProviderOptionsAlibaba"
@@ -102932,6 +103175,10 @@
         "type": "object",
         "additionalProperties": {}
       },
+      "ProviderOptionsAlchemyProperty": {
+        "type": "object",
+        "additionalProperties": {}
+      },
       "ProviderOptionsAlibabaProperty": {
         "type": "object",
         "additionalProperties": {}
@@ -103901,6 +104148,10 @@
         "type": "object",
         "additionalProperties": {}
       },
+      "ImageGenerationProviderPreferencesOptionsAlchemy": {
+        "type": "object",
+        "additionalProperties": {}
+      },
       "ImageGenerationProviderPreferencesOptionsAlibaba": {
         "type": "object",
         "additionalProperties": {}
@@ -104714,6 +104965,10 @@
         "additionalProperties": {}
       },
       "VideoGenerationRequestProviderOptionsAkashml": {
+        "type": "object",
+        "additionalProperties": {}
+      },
+      "VideoGenerationRequestProviderOptionsAlchemy": {
         "type": "object",
         "additionalProperties": {}
       },
@@ -108573,6 +108828,22 @@
             {
               "value": "message",
               "name": "Message"
+            }
+          ]
+        }
+      },
+      "SummarizeType": {
+        "enum": [
+          "summarize"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "SummarizeType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "summarize",
+              "name": "Summarize"
             }
           ]
         }
@@ -115277,7 +115548,8 @@
           "misalignment_policy_violation",
           "data_residency_mismatch",
           "flex_unavailable",
-          "permission_denied"
+          "permission_denied",
+          "schema_enforcement_failed"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -115379,6 +115651,10 @@
             {
               "value": "permission_denied",
               "name": "PermissionDenied"
+            },
+            {
+              "value": "schema_enforcement_failed",
+              "name": "SchemaEnforcementFailed"
             }
           ]
         }
@@ -116706,6 +116982,7 @@
           "AkashML",
           "AI21",
           "AionLabs",
+          "Alchemy",
           "Alibaba",
           "Ambient",
           "Ant Digital",
@@ -117342,7 +117619,8 @@
           "misalignment_policy_violation",
           "data_residency_mismatch",
           "flex_unavailable",
-          "permission_denied"
+          "permission_denied",
+          "schema_enforcement_failed"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -117444,6 +117722,10 @@
             {
               "value": "permission_denied",
               "name": "PermissionDenied"
+            },
+            {
+              "value": "schema_enforcement_failed",
+              "name": "SchemaEnforcementFailed"
             }
           ]
         }
@@ -128237,6 +128519,7 @@
           "ai21",
           "aion-labs",
           "akashml",
+          "alchemy",
           "alibaba",
           "amazon-bedrock",
           "amazon-bedrock/claude-on-aws",
@@ -128393,6 +128676,10 @@
             {
               "value": "akashml",
               "name": "Akashml"
+            },
+            {
+              "value": "alchemy",
+              "name": "Alchemy"
             },
             {
               "value": "alibaba",
@@ -143729,6 +144016,9 @@
                   "string"
                 ]
               },
+              "signature": {
+                "type": "string"
+              },
               "type": {
                 "$ref": "#/components/schemas/CompactionType"
               }
@@ -154436,6 +154726,9 @@
           "format": "double"
         },
         {
+          "type": "boolean"
+        },
+        {
           "type": "array",
           "items": {}
         }
@@ -155615,7 +155908,7 @@
           "type": "null"
         }
       ],
-      "description": "The sorting strategy to use for this request, if \u0022order\u0022 is not specified. When set, no load balancing is performed.",
+      "description": "The sorting strategy to use for this request, if \u0022order\u0022 is not specified. With partition \u0022none\u0022, no load balancing is performed; otherwise \u0022price\u0022, \u0022latency\u0022 and \u0022throughput\u0022 keep load balancing but prioritize the endpoints that do best on that attribute.",
       "example": "price"
     },
     "ProviderRoutingConfigAllOf2": {
@@ -156545,6 +156838,12 @@
       ],
       "type": "object",
       "properties": {
+        "estimated_tokens": {
+          "type": [
+            "null",
+            "integer"
+          ]
+        },
         "thinking": {
           "type": "string"
         },
@@ -156625,6 +156924,9 @@
             "null",
             "string"
           ]
+        },
+        "signature": {
+          "type": "string"
         },
         "type": {
           "$ref": "#/components/schemas/CompactionType"
@@ -157471,6 +157773,9 @@
             "string"
           ]
         },
+        "signature": {
+          "type": "string"
+        },
         "type": {
           "$ref": "#/components/schemas/CompactionType"
         }
@@ -158290,6 +158595,10 @@
       "additionalProperties": {}
     },
     "ProviderOptionsAkashml": {
+      "type": "object",
+      "additionalProperties": {}
+    },
+    "ProviderOptionsAlchemy": {
       "type": "object",
       "additionalProperties": {}
     },
@@ -162953,6 +163262,7 @@
         "AkashML",
         "AI21",
         "AionLabs",
+        "Alchemy",
         "Alibaba",
         "Ambient",
         "Ant Digital",
@@ -170950,6 +171260,12 @@
           ],
           "type": "object",
           "properties": {
+            "estimated_tokens": {
+              "type": [
+                "null",
+                "integer"
+              ]
+            },
             "thinking": {
               "type": "string"
             },

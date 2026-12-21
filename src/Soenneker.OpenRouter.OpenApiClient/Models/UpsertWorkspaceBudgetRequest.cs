@@ -28,7 +28,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <summary>Whether to include BYOK (bring-your-own-key) spend when enforcing the workspace&apos;s budgets. This is a workspace-wide setting: it applies to every budget interval (daily, weekly, monthly, and lifetime), not just the interval being upserted in this request. Omit to leave the current setting unchanged.</summary>
         public bool? IncludeByokInBudgets { get => _explicitNullValueIncludeByokInBudgets; set { _explicitNullValueIncludeByokInBudgets = value; AdditionalData?.Remove("include_byok_in_budgets"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("include_byok_in_budgets"); else _explicitNullProperties?.Remove("include_byok_in_budgets"); } }
         private bool? _explicitNullValueIncludeByokInBudgets = default!;
-        /// <summary>Spending limit in USD. Must be at least 0.000001 and less than 1000000.</summary>
+        /// <summary>Spending limit in USD. Must be at least 0.000001 and less than 100000000.</summary>
         public double? LimitUsd { get => _explicitNullValueLimitUsd; set { _explicitNullValueLimitUsd = value; AdditionalData?.Remove("limit_usd"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("limit_usd"); else _explicitNullProperties?.Remove("limit_usd"); } }
         private double? _explicitNullValueLimitUsd = default!;
         /// <summary>

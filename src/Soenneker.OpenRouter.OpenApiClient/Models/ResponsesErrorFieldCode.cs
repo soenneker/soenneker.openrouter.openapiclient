@@ -104,5 +104,9 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         #pragma warning disable CS1591
         PermissionDenied,
         #pragma warning restore CS1591
+        [EnumMember(Value = "schema_enforcement_failed")]
+        #pragma warning disable CS1591
+        SchemaEnforcementFailed,
+        #pragma warning restore CS1591
     }
 }
