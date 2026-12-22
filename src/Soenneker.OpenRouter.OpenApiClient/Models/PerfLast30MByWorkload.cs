@@ -26,6 +26,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("extractions") is { } nullNodeExtractions && nullNodeExtractions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Extractions = null;
             if (parseNode.GetChildNode("image_generation") is null) { _explicitNullValueImageGeneration = default!; _explicitNullProperties?.Remove("image_generation"); }
             else if (parseNode.GetChildNode("image_generation") is { } nullNodeImageGeneration && nullNodeImageGeneration.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ImageGeneration = null;
+            if (parseNode.GetChildNode("realtime") is null) { _explicitNullValueRealtime = default!; _explicitNullProperties?.Remove("realtime"); }
+            else if (parseNode.GetChildNode("realtime") is { } nullNodeRealtime && nullNodeRealtime.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Realtime = null;
             if (parseNode.GetChildNode("rerank") is null) { _explicitNullValueRerank = default!; _explicitNullProperties?.Remove("rerank"); }
             else if (parseNode.GetChildNode("rerank") is { } nullNodeRerank && nullNodeRerank.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Rerank = null;
             if (parseNode.GetChildNode("stt") is null) { _explicitNullValueStt = default!; _explicitNullProperties?.Remove("stt"); }
@@ -81,6 +83,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 #else
         public global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGeneration ImageGeneration { get => _explicitNullValueImageGeneration; set { _explicitNullValueImageGeneration = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("image_generation"); else _explicitNullProperties?.Remove("image_generation"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGeneration _explicitNullValueImageGeneration = default!;
+#endif
+        /// <summary>The realtime property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.Realtime? Realtime { get => _explicitNullValueRealtime; set { _explicitNullValueRealtime = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("realtime"); else _explicitNullProperties?.Remove("realtime"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.Realtime? _explicitNullValueRealtime = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.Realtime Realtime { get => _explicitNullValueRealtime; set { _explicitNullValueRealtime = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("realtime"); else _explicitNullProperties?.Remove("realtime"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.Realtime _explicitNullValueRealtime = default!;
 #endif
         /// <summary>The rerank property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -168,12 +180,13 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "decisions", n => { Decisions = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.Decisions>(global::Soenneker.OpenRouter.OpenApiClient.Models.Decisions.CreateFromDiscriminatorValue); } },
                 { "embeddings", n => { Embeddings = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.Embeddings>(global::Soenneker.OpenRouter.OpenApiClient.Models.Embeddings.CreateFromDiscriminatorValue); } },
                 { "extractions", n => { Extractions = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.Extractions>(global::Soenneker.OpenRouter.OpenApiClient.Models.Extractions.CreateFromDiscriminatorValue); } },
                 { "image_generation", n => { ImageGeneration = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGeneration>(global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGeneration.CreateFromDiscriminatorValue); } },
+                { "realtime", n => { Realtime = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.Realtime>(global::Soenneker.OpenRouter.OpenApiClient.Models.Realtime.CreateFromDiscriminatorValue); } },
                 { "rerank", n => { Rerank = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.Rerank>(global::Soenneker.OpenRouter.OpenApiClient.Models.Rerank.CreateFromDiscriminatorValue); } },
                 { "stt", n => { Stt = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.Stt>(global::Soenneker.OpenRouter.OpenApiClient.Models.Stt.CreateFromDiscriminatorValue); } },
                 { "text_generation", n => { TextGeneration = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.TextGeneration>(global::Soenneker.OpenRouter.OpenApiClient.Models.TextGeneration.CreateFromDiscriminatorValue); } },
@@ -194,6 +207,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.Embeddings>("embeddings", Embeddings);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.Extractions>("extractions", Extractions);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ImageGeneration>("image_generation", ImageGeneration);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.Realtime>("realtime", Realtime);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.Rerank>("rerank", Rerank);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.Stt>("stt", Stt);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.TextGeneration>("text_generation", TextGeneration);

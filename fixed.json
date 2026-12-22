@@ -9694,6 +9694,147 @@
         "x-speakeasy-name-override": "update"
       }
     },
+    "/feedback": {
+      "post": {
+        "tags": [
+          "Feedback"
+        ],
+        "summary": "Submit product feedback",
+        "description": "Send feedback about OpenRouter. No API key is required. You can include a personal API key to associate the report with your account. HIPAA workspaces are not supported. Do not include personal data, patient information, or secrets. If you retry the same report, reuse its \u0060submission_id\u0060.",
+        "operationId": "SubmitProductFeedback",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductFeedbackRequest"
+              },
+              "example": {
+                "details": "I expected a filter in settings.",
+                "impact": "worked_around",
+                "summary": "Missing filter",
+                "type": "friction"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Submission receipt. It does not confirm that the report passed review or was delivered.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductFeedbackReceipt"
+                },
+                "example": {
+                  "data": {
+                    "feedback_item_id": "9773cfad-42de-446b-b1b0-f3370d5e18e3",
+                    "review_required": true,
+                    "success": true
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is invalid. When an \u0060errors\u0060 array is present, it lists what to correct.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductFeedbackBadRequest"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The supplied credential is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 401,
+                    "message": "Invalid credentials"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Feedback is not available to this caller.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 403,
+                    "message": "Could not identify the authenticated account."
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload Too Large - Request payload exceeds size limits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PayloadTooLargeResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 413,
+                    "message": "Request payload too large"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Feedback is limited to 4 requests per minute and 20 requests per day per user, organization, or anonymous IP.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 429,
+                    "message": "Rate limit exceeded"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable - Service temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": 503,
+                    "message": "Service temporarily unavailable"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {},
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    },
     "/files": {
       "get": {
         "tags": [
@@ -14030,7 +14171,7 @@
           {
             "name": "policy_type",
             "in": "query",
-            "description": "Policy type the assignment is read or changed for. \u0060rate_limit\u0060 is an Enterprise private beta feature and requires an organization-scoped management key and an explicit \u0060workspace_id\u0060.",
+            "description": "Policy type the assignment is read or changed for. \u0060rate_limit\u0060 is an Enterprise private beta feature.",
             "required": true,
             "schema": {
               "$ref": "#/components/schemas/GetApiKeyPolicyAssignmentPolicyTypeParameter"
@@ -14308,7 +14449,7 @@
           {
             "name": "policy_type",
             "in": "query",
-            "description": "Policy type the assignment is read or changed for. \u0060rate_limit\u0060 is an Enterprise private beta feature and requires an organization-scoped management key and an explicit \u0060workspace_id\u0060.",
+            "description": "Policy type the assignment is read or changed for. \u0060rate_limit\u0060 is an Enterprise private beta feature.",
             "required": true,
             "schema": {
               "$ref": "#/components/schemas/GetMemberPolicyAssignmentPolicyTypeParameter"
@@ -15950,11 +16091,10 @@
           {
             "name": "workspace_id",
             "in": "query",
-            "description": "Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.",
-            "required": true,
+            "description": "Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.",
             "schema": {
               "type": "string",
-              "description": "Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.",
+              "description": "Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.",
               "format": "uuid",
               "example": "0df9e665-d932-5740-b2c7-b52af166bc11"
             }
@@ -16235,11 +16375,10 @@
           {
             "name": "workspace_id",
             "in": "query",
-            "description": "Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.",
-            "required": true,
+            "description": "Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.",
             "schema": {
               "type": "string",
-              "description": "Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.",
+              "description": "Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.",
               "format": "uuid",
               "example": "0df9e665-d932-5740-b2c7-b52af166bc11"
             }
@@ -16378,11 +16517,10 @@
           {
             "name": "workspace_id",
             "in": "query",
-            "description": "Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.",
-            "required": true,
+            "description": "Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.",
             "schema": {
               "type": "string",
-              "description": "Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.",
+              "description": "Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.",
               "format": "uuid",
               "example": "0df9e665-d932-5740-b2c7-b52af166bc11"
             }
@@ -47151,8 +47289,7 @@
         "required": [
           "name",
           "policy_type",
-          "config",
-          "workspace_id"
+          "config"
         ],
         "type": "object",
         "properties": {
@@ -47169,7 +47306,7 @@
             ]
           },
           "config": {
-            "$ref": "#/components/schemas/GuardrailCapacityPolicyConfig"
+            "$ref": "#/components/schemas/GuardrailCapacityPolicyAuthoringConfig"
           },
           "is_workspace_default": {
             "type": "boolean",
@@ -47227,7 +47364,7 @@
           },
           "workspace_id": {
             "type": "string",
-            "description": "Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.",
+            "description": "Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.",
             "format": "uuid",
             "example": "0df9e665-d932-5740-b2c7-b52af166bc11"
           }
@@ -53405,6 +53542,31 @@
           "reset_interval": "monthly"
         }
       },
+      "GuardrailCapacityAuthoringLimit": {
+        "required": [
+          "unit",
+          "limit",
+          "models"
+        ],
+        "type": "object",
+        "properties": {
+          "limit": {
+            "maximum": 1000000000,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Bucket capacity and per-minute refill rate.",
+            "example": 100000
+          },
+          "models": {
+            "description": "Either \u0060\u0022all\u0022\u0060 to cover every model or a non-empty list of exact model slugs.",
+            "$ref": "#/components/schemas/GuardrailCapacityLimitModels"
+          },
+          "unit": {
+            "$ref": "#/components/schemas/GuardrailCapacityAuthoringLimitUnit"
+          }
+        },
+        "additionalProperties": false
+      },
       "GuardrailCapacityLimit": {
         "required": [
           "unit",
@@ -53420,6 +53582,7 @@
             "example": 100000
           },
           "models": {
+            "description": "Either \u0060\u0022all\u0022\u0060 to cover every model or a non-empty list of exact model slugs.",
             "$ref": "#/components/schemas/GuardrailCapacityLimitModels"
           },
           "unit": {
@@ -53427,6 +53590,72 @@
           }
         },
         "additionalProperties": false
+      },
+      "GuardrailCapacityLimitModels": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/GuardrailCapacityLimitModelsAnyOf1"
+          },
+          {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            "description": "Exact model slugs covered by this limit (wildcards are not supported).",
+            "example": [
+              "openai/gpt-4o"
+            ]
+          }
+        ],
+        "description": "Either \u0060\u0022all\u0022\u0060 to cover every model or a non-empty list of exact model slugs.",
+        "example": "all"
+      },
+      "GuardrailCapacityPolicyAuthoringConfig": {
+        "required": [
+          "bucket_by",
+          "limits"
+        ],
+        "type": "object",
+        "properties": {
+          "bucket_by": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GuardrailCapacityPolicyAuthoringConfigBucketByItem"
+            },
+            "description": "Distinct dimensions defining each rate-limit bucket. Must include \u0060member\u0060 or \u0060api_key\u0060 and end with \u0060model\u0060.",
+            "example": [
+              "member",
+              "model"
+            ]
+          },
+          "limits": {
+            "maxItems": 200,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GuardrailCapacityAuthoringLimit"
+            },
+            "description": "One or more per-minute token or request limits (up to 200 entries and 200 listed models total)."
+          }
+        },
+        "additionalProperties": false,
+        "example": {
+          "bucket_by": [
+            "member",
+            "model"
+          ],
+          "limits": [
+            {
+              "limit": 100000,
+              "models": "all",
+              "unit": "tokens"
+            }
+          ]
+        }
       },
       "GuardrailCapacityPolicyConfig": {
         "required": [
@@ -66726,6 +66955,9 @@
           "image_generation": {
             "$ref": "#/components/schemas/ImageGeneration"
           },
+          "realtime": {
+            "$ref": "#/components/schemas/Realtime"
+          },
           "rerank": {
             "$ref": "#/components/schemas/Rerank"
           },
@@ -68678,6 +68910,136 @@
           "name": "Acme",
           "slug": "acme"
         }
+      },
+      "ProductFeedbackBadRequest": {
+        "required": [
+          "error"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "For field validation errors, this is validation_failed."
+          },
+          "detail": {
+            "type": "string"
+          },
+          "doc_url": {
+            "type": "string"
+          },
+          "error": {
+            "description": "Error data for BadRequestResponse",
+            "$ref": "#/components/schemas/BadRequestResponseErrorData"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductFeedbackBadRequestErrorsItem"
+            }
+          },
+          "example": {
+            "$ref": "#/components/schemas/ProductFeedbackRequest"
+          },
+          "retryable": {
+            "type": "boolean",
+            "default": false,
+            "x-client-original-const": false
+          },
+          "status": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        }
+      },
+      "ProductFeedbackReceipt": {
+        "required": [
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ProductFeedbackReceiptData"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ProductFeedbackRequest": {
+        "required": [
+          "type",
+          "impact",
+          "summary",
+          "details"
+        ],
+        "type": "object",
+        "properties": {
+          "actual": {
+            "pattern": "\\S",
+            "type": "string",
+            "description": "What happened instead. Up to 500 characters after trimming."
+          },
+          "details": {
+            "pattern": "\\S",
+            "type": "string",
+            "description": "Explain what happened without including secrets or personal data. Placeholders such as \u0022test\u0022 or \u0022n/a\u0022 are rejected. Up to 2180 characters after trimming."
+          },
+          "expected": {
+            "pattern": "\\S",
+            "type": "string",
+            "description": "What you expected to happen. Up to 500 characters after trimming."
+          },
+          "impact": {
+            "$ref": "#/components/schemas/ProductFeedbackRequestImpact"
+          },
+          "other_type": {
+            "pattern": "\\S",
+            "type": "string",
+            "description": "A custom category of one to three whitespace-separated words after trimming. Up to 40 characters after trimming."
+          },
+          "source": {
+            "$ref": "#/components/schemas/ProductFeedbackRequestSource"
+          },
+          "submission_id": {
+            "type": "string",
+            "description": "Idempotency UUID",
+            "format": "uuid"
+          },
+          "summary": {
+            "pattern": "\\S",
+            "type": "string",
+            "description": "Summarize your feedback. Placeholders such as \u0022test\u0022 or \u0022n/a\u0022 are rejected. Up to 300 characters after trimming."
+          },
+          "task": {
+            "pattern": "\\S",
+            "type": "string",
+            "description": "What you were trying to do. Up to 300 characters after trimming."
+          },
+          "tool": {
+            "pattern": "^\\s*[a-zA-Z0-9_./:{}-]{1,120}\\s*$",
+            "type": "string",
+            "description": "A tool name or API path, up to 120 characters after trimming."
+          },
+          "topic": {
+            "maxLength": 32,
+            "pattern": "^[a-z0-9]\u002B(?:-[a-z0-9]\u002B)*$",
+            "type": "string",
+            "description": "Use ori for Ori feedback. Other or omitted topics go to general product review."
+          },
+          "type": {
+            "$ref": "#/components/schemas/ProductFeedbackRequestType"
+          },
+          "user_consented": {
+            "type": "boolean",
+            "description": "Legacy explicit consent flag",
+            "default": true,
+            "x-client-original-const": true
+          }
+        },
+        "additionalProperties": false
       },
       "PromptCacheBreakpoint": {
         "required": [
@@ -70809,6 +71171,29 @@
             "end_date": "2026-05-11",
             "start_date": "2026-04-12",
             "version": "v1"
+          }
+        }
+      },
+      "Realtime": {
+        "required": [
+          "latency",
+          "throughput",
+          "request_count"
+        ],
+        "type": "object",
+        "properties": {
+          "latency": {
+            "$ref": "#/components/schemas/RealtimeLatency"
+          },
+          "request_count": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "Total requests admitted for this workload in the window."
+          },
+          "throughput": {
+            "$ref": "#/components/schemas/RealtimeThroughput"
           }
         }
       },
@@ -77890,8 +78275,7 @@
       "UpdateCapacityGuardrailPolicyRequest": {
         "required": [
           "name",
-          "config",
-          "workspace_id"
+          "config"
         ],
         "type": "object",
         "properties": {
@@ -77908,7 +78292,7 @@
             ]
           },
           "config": {
-            "$ref": "#/components/schemas/GuardrailCapacityPolicyConfig"
+            "$ref": "#/components/schemas/GuardrailCapacityPolicyAuthoringConfig"
           },
           "is_workspace_default": {
             "type": "boolean",
@@ -77959,7 +78343,7 @@
           },
           "workspace_id": {
             "type": "string",
-            "description": "Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.",
+            "description": "Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.",
             "format": "uuid",
             "example": "0df9e665-d932-5740-b2c7-b52af166bc11"
           }
@@ -79784,7 +80168,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Absolute URLs on the job\u2019s OpenRouter regional host, one per output. Use the selected URL as returned with your API key in the \u0060Authorization\u0060 header. It works while the output is available."
+            "description": "Absolute URLs on the job\u2019s OpenRouter regional host, one per output. Use the selected URL as returned with your API key in the \u0060Authorization\u0060 header. It works while the output is available. Absent when your key or account may see the job\u2019s status but not download its output."
           },
           "urls": {
             "type": "array",
@@ -84058,7 +84442,7 @@
             "example": 85.3
           }
         },
-        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.",
+        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.",
         "example": {
           "p50": 25.5,
           "p75": 35.2,
@@ -85153,7 +85537,7 @@
             "example": 85.3
           }
         },
-        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.",
+        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.",
         "example": {
           "p50": 25.5,
           "p75": 35.2,
@@ -85267,7 +85651,7 @@
             "example": 85.3
           }
         },
-        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.",
+        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.",
         "example": {
           "p50": 25.5,
           "p75": 35.2,
@@ -86434,28 +86818,6 @@
         },
         "description": "The workspace"
       },
-      "GuardrailCapacityLimitModels": {
-        "anyOf": [
-          {
-            "$ref": "#/components/schemas/GuardrailCapacityLimitModelsAnyOf1"
-          },
-          {
-            "minItems": 1,
-            "type": "array",
-            "items": {
-              "maxLength": 255,
-              "minLength": 1,
-              "type": "string"
-            },
-            "description": "Exact model slugs covered by this limit (wildcards are not supported).",
-            "example": [
-              "openai/gpt-4o"
-            ]
-          }
-        ],
-        "description": "Either \u0060\u0022all\u0022\u0060 to cover every model or a non-empty list of exact model slugs.",
-        "example": "all"
-      },
       "ImageConfigAdditionalProperties": {
         "anyOf": [
           {
@@ -86533,7 +86895,7 @@
             "example": 85.3
           }
         },
-        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.",
+        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.",
         "example": {
           "p50": 25.5,
           "p75": 35.2,
@@ -88441,6 +88803,90 @@
           "p99": 85.3
         }
       },
+      "RealtimeLatency": {
+        "required": [
+          "p50",
+          "p75",
+          "p90",
+          "p99"
+        ],
+        "type": "object",
+        "properties": {
+          "p50": {
+            "type": "number",
+            "description": "Median (50th percentile)",
+            "format": "double",
+            "example": 25.5
+          },
+          "p75": {
+            "type": "number",
+            "description": "75th percentile",
+            "format": "double",
+            "example": 35.2
+          },
+          "p90": {
+            "type": "number",
+            "description": "90th percentile",
+            "format": "double",
+            "example": 48.7
+          },
+          "p99": {
+            "type": "number",
+            "description": "99th percentile",
+            "format": "double",
+            "example": 85.3
+          }
+        },
+        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.",
+        "example": {
+          "p50": 25.5,
+          "p75": 35.2,
+          "p90": 48.7,
+          "p99": 85.3
+        }
+      },
+      "RealtimeThroughput": {
+        "required": [
+          "p50",
+          "p75",
+          "p90",
+          "p99"
+        ],
+        "type": "object",
+        "properties": {
+          "p50": {
+            "type": "number",
+            "description": "Median (50th percentile)",
+            "format": "double",
+            "example": 25.5
+          },
+          "p75": {
+            "type": "number",
+            "description": "75th percentile",
+            "format": "double",
+            "example": 35.2
+          },
+          "p90": {
+            "type": "number",
+            "description": "90th percentile",
+            "format": "double",
+            "example": 48.7
+          },
+          "p99": {
+            "type": "number",
+            "description": "99th percentile",
+            "format": "double",
+            "example": 85.3
+          }
+        },
+        "description": "Throughput percentiles in tokens per second; pN is the speed that N% of requests reached or exceeded, so p90 is lower than p50. Only meaningful for text generation; null for workloads without token throughput.",
+        "example": {
+          "p50": 25.5,
+          "p75": 35.2,
+          "p90": 48.7,
+          "p99": 85.3
+        }
+      },
       "RerankLatency": {
         "required": [
           "p50",
@@ -88475,7 +88921,7 @@
             "example": 85.3
           }
         },
-        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.",
+        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.",
         "example": {
           "p50": 25.5,
           "p75": 35.2,
@@ -88973,7 +89419,7 @@
             "example": 85.3
           }
         },
-        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.",
+        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.",
         "example": {
           "p50": 25.5,
           "p75": 35.2,
@@ -89057,7 +89503,7 @@
             "example": 85.3
           }
         },
-        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.",
+        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.",
         "example": {
           "p50": 25.5,
           "p75": 35.2,
@@ -89141,7 +89587,7 @@
             "example": 85.3
           }
         },
-        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.",
+        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.",
         "example": {
           "p50": 25.5,
           "p75": 35.2,
@@ -89346,7 +89792,7 @@
             "example": 85.3
           }
         },
-        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.",
+        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.",
         "example": {
           "p50": 25.5,
           "p75": 35.2,
@@ -89446,7 +89892,7 @@
             "example": 85.3
           }
         },
-        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.",
+        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.",
         "example": {
           "p50": 25.5,
           "p75": 35.2,
@@ -90450,7 +90896,7 @@
             "example": 85.3
           }
         },
-        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.",
+        "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.",
         "example": {
           "p50": 25.5,
           "p75": 35.2,
@@ -96426,6 +96872,61 @@
           }
         }
       },
+      "ProductFeedbackBadRequestErrorsItem": {
+        "required": [
+          "location",
+          "path",
+          "code",
+          "expected"
+        ],
+        "type": "object",
+        "properties": {
+          "allowed_values": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FusionPluginToolsItemParametersAdditionalPropertiesAnyOf5Item"
+            }
+          },
+          "code": {
+            "type": "string"
+          },
+          "expected": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string",
+            "description": "JSON Pointer to the invalid field."
+          }
+        }
+      },
+      "ProductFeedbackReceiptData": {
+        "required": [
+          "success",
+          "review_required",
+          "feedback_item_id"
+        ],
+        "type": "object",
+        "properties": {
+          "feedback_item_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "review_required": {
+            "type": "boolean",
+            "default": true,
+            "x-client-original-const": true
+          },
+          "success": {
+            "type": "boolean",
+            "default": true,
+            "x-client-original-const": true
+          }
+        },
+        "additionalProperties": false
+      },
       "ProviderPreferencesMaxPrice": {
         "type": "object",
         "properties": {
@@ -97389,11 +97890,17 @@
           "max_content_size_bytes": {
             "$ref": "#/components/schemas/ModelInputModalityV2OneOf2SupportedInputsMaxContentSizeBytes"
           },
+          "max_total_content_size_bytes": {
+            "$ref": "#/components/schemas/ModelInputModalityV2OneOf2SupportedInputsMaxTotalContentSizeBytes"
+          },
           "references": {
             "$ref": "#/components/schemas/ModelInputModalityV2OneOf2SupportedInputsReferences"
           },
           "role": {
             "$ref": "#/components/schemas/ModelInputModalityV2OneOf2SupportedInputsRole"
+          },
+          "side_length": {
+            "$ref": "#/components/schemas/ModelInputModalityV2OneOf2SupportedInputsSideLength"
           },
           "sources": {
             "$ref": "#/components/schemas/ModelInputModalityV2OneOf2SupportedInputsSources"
@@ -98868,7 +99375,25 @@
             "type": "integer"
           }
         },
-        "additionalProperties": false
+        "additionalProperties": false,
+        "description": "Largest accepted size of each decoded image"
+      },
+      "ModelInputModalityV2OneOf2SupportedInputsMaxTotalContentSizeBytes": {
+        "required": [
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "unit": {
+            "$ref": "#/components/schemas/ModelInputModalityV2OneOf2SupportedInputsMaxTotalContentSizeBytesUnit"
+          },
+          "value": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Largest accepted combined size of all decoded images in one request"
       },
       "ModelInputModalityV2OneOf2SupportedInputsReferences": {
         "required": [
@@ -98909,6 +99434,28 @@
           }
         },
         "additionalProperties": false
+      },
+      "ModelInputModalityV2OneOf2SupportedInputsSideLength": {
+        "required": [
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "max": {
+            "type": "integer"
+          },
+          "min": {
+            "type": "integer"
+          },
+          "type": {
+            "$ref": "#/components/schemas/IntegerType"
+          },
+          "unit": {
+            "$ref": "#/components/schemas/ModelInputModalityV2OneOf2SupportedInputsSideLengthUnit"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Accepted width and height of each image; both sides must be in range"
       },
       "ModelInputModalityV2OneOf2SupportedInputsSources": {
         "required": [
@@ -110504,7 +111051,7 @@
           "rate_limit"
         ],
         "type": "string",
-        "description": "Policy type the assignment is read or changed for. \u0060rate_limit\u0060 is an Enterprise private beta feature and requires an organization-scoped management key and an explicit \u0060workspace_id\u0060.",
+        "description": "Policy type the assignment is read or changed for. \u0060rate_limit\u0060 is an Enterprise private beta feature.",
         "example": "budget",
         "x-ms-enum": {
           "name": "ChangeGuardrailPolicyAssignmentRequestPolicyType",
@@ -111603,7 +112150,7 @@
           "restricted_viewer"
         ],
         "type": "string",
-        "description": "Workspace role granted to members of the SCIM group. \u0060viewer\u0060 and \u0060restricted_viewer\u0060 are coming soon and not yet available (\u0060viewer\u0060 is read-only for the whole workspace; \u0060restricted_viewer\u0060 is read-only for the member\u2019s own activity).",
+        "description": "Workspace role granted to members of the SCIM group. \u0060viewer\u0060 is read-only for the whole workspace and \u0060restricted_viewer\u0060 is read-only for the member\u2019s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error.",
         "x-ms-enum": {
           "name": "CreateScimGroupMappingRequestRole",
           "modelAsString": false,
@@ -111630,10 +112177,11 @@
       "CreateScimOrganizationRoleMappingRequestRole": {
         "enum": [
           "admin",
-          "member"
+          "member",
+          "viewer"
         ],
         "type": "string",
-        "description": "Organization role granted to members of the mapped SCIM group.",
+        "description": "Organization role granted to members of the mapped SCIM group. \u0060viewer\u0060 grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.",
         "example": "member",
         "x-ms-enum": {
           "name": "CreateScimOrganizationRoleMappingRequestRole",
@@ -111646,6 +112194,10 @@
             {
               "value": "member",
               "name": "Member"
+            },
+            {
+              "value": "viewer",
+              "name": "Viewer"
             }
           ]
         }
@@ -113382,6 +113934,29 @@
           }
         ]
       },
+      "GuardrailCapacityAuthoringLimitUnit": {
+        "enum": [
+          "tokens",
+          "requests"
+        ],
+        "type": "string",
+        "description": "Rate-limit unit: per-minute tokens (\u0060tokens\u0060) or requests (\u0060requests\u0060).",
+        "example": "tokens",
+        "x-ms-enum": {
+          "name": "GuardrailCapacityAuthoringLimitUnit",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "tokens",
+              "name": "Tokens"
+            },
+            {
+              "value": "requests",
+              "name": "Requests"
+            }
+          ]
+        }
+      },
       "GuardrailCapacityLimitUnit": {
         "enum": [
           "tokens",
@@ -113401,6 +113976,55 @@
             {
               "value": "requests",
               "name": "Requests"
+            }
+          ]
+        }
+      },
+      "GuardrailCapacityLimitModelsAnyOf1": {
+        "enum": [
+          "all"
+        ],
+        "type": "string",
+        "description": "Apply this limit to every model.",
+        "x-speakeasy-name-override": "ModelsEnum",
+        "x-ms-enum": {
+          "name": "GuardrailCapacityLimitModelsAnyOf1",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "all",
+              "name": "All"
+            }
+          ]
+        }
+      },
+      "GuardrailCapacityPolicyAuthoringConfigBucketByItem": {
+        "enum": [
+          "workspace",
+          "member",
+          "api_key",
+          "model"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GuardrailCapacityPolicyAuthoringConfigBucketByItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "workspace",
+              "name": "Workspace"
+            },
+            {
+              "value": "member",
+              "name": "Member"
+            },
+            {
+              "value": "api_key",
+              "name": "ApiKey"
+            },
+            {
+              "value": "model",
+              "name": "Model"
             }
           ]
         }
@@ -116874,6 +117498,105 @@
           ]
         }
       },
+      "ProductFeedbackRequestImpact": {
+        "enum": [
+          "blocked",
+          "worked_around",
+          "friction",
+          "none"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ProductFeedbackRequestImpact",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "blocked",
+              "name": "Blocked"
+            },
+            {
+              "value": "worked_around",
+              "name": "WorkedAround"
+            },
+            {
+              "value": "friction",
+              "name": "Friction"
+            },
+            {
+              "value": "none",
+              "name": "None"
+            }
+          ]
+        }
+      },
+      "ProductFeedbackRequestSource": {
+        "enum": [
+          "api",
+          "ori",
+          "web"
+        ],
+        "type": "string",
+        "description": "The surface the feedback came from; defaults to api.",
+        "x-ms-enum": {
+          "name": "ProductFeedbackRequestSource",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "api",
+              "name": "Api"
+            },
+            {
+              "value": "ori",
+              "name": "Ori"
+            },
+            {
+              "value": "web",
+              "name": "Web"
+            }
+          ]
+        }
+      },
+      "ProductFeedbackRequestType": {
+        "enum": [
+          "bug",
+          "friction",
+          "feature",
+          "docs",
+          "praise",
+          "other"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ProductFeedbackRequestType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "bug",
+              "name": "Bug"
+            },
+            {
+              "value": "friction",
+              "name": "Friction"
+            },
+            {
+              "value": "feature",
+              "name": "Feature"
+            },
+            {
+              "value": "docs",
+              "name": "Docs"
+            },
+            {
+              "value": "praise",
+              "name": "Praise"
+            },
+            {
+              "value": "other",
+              "name": "Other"
+            }
+          ]
+        }
+      },
       "ExplicitValueMode": {
         "enum": [
           "explicit"
@@ -117834,7 +118557,7 @@
           "restricted_viewer"
         ],
         "type": "string",
-        "description": "Workspace role granted to members of the SCIM group. \u0060viewer\u0060 and \u0060restricted_viewer\u0060 are coming soon and not yet available (\u0060viewer\u0060 is read-only for the whole workspace; \u0060restricted_viewer\u0060 is read-only for the member\u2019s own activity).",
+        "description": "Workspace role granted to members of the SCIM group. \u0060viewer\u0060 is read-only for the whole workspace and \u0060restricted_viewer\u0060 is read-only for the member\u2019s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error.",
         "x-ms-enum": {
           "name": "ScimGroupMappingRole",
           "modelAsString": false,
@@ -117892,10 +118615,11 @@
       "ScimOrganizationRoleMappingRole": {
         "enum": [
           "admin",
-          "member"
+          "member",
+          "viewer"
         ],
         "type": "string",
-        "description": "Organization role granted to members of the mapped SCIM group.",
+        "description": "Organization role granted to members of the mapped SCIM group. \u0060viewer\u0060 grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.",
         "example": "member",
         "x-ms-enum": {
           "name": "ScimOrganizationRoleMappingRole",
@@ -117908,6 +118632,10 @@
             {
               "value": "member",
               "name": "Member"
+            },
+            {
+              "value": "viewer",
+              "name": "Viewer"
             }
           ]
         }
@@ -118616,7 +119344,9 @@
         "enum": [
           "mp3",
           "pcm",
-          "wav"
+          "wav",
+          "opus",
+          "flac"
         ],
         "type": "string",
         "description": "Audio output format. Defaults to \u0060pcm\u0060, or to \u0060mp3\u0060 when \u0060timestamp_granularities\u0060 is nonempty.",
@@ -118636,6 +119366,14 @@
             {
               "value": "wav",
               "name": "Wav"
+            },
+            {
+              "value": "opus",
+              "name": "Opus"
+            },
+            {
+              "value": "flac",
+              "name": "Flac"
             }
           ]
         }
@@ -119709,7 +120447,7 @@
           "restricted_viewer"
         ],
         "type": "string",
-        "description": "Workspace role granted to members of the SCIM group. \u0060viewer\u0060 and \u0060restricted_viewer\u0060 are coming soon and not yet available (\u0060viewer\u0060 is read-only for the whole workspace; \u0060restricted_viewer\u0060 is read-only for the member\u2019s own activity).",
+        "description": "Workspace role granted to members of the SCIM group. \u0060viewer\u0060 is read-only for the whole workspace and \u0060restricted_viewer\u0060 is read-only for the member\u2019s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error.",
         "x-ms-enum": {
           "name": "UpdateScimGroupMappingRequestRole",
           "modelAsString": false,
@@ -121379,23 +122117,6 @@
             {
               "value": "year",
               "name": "Year"
-            }
-          ]
-        }
-      },
-      "GuardrailCapacityLimitModelsAnyOf1": {
-        "enum": [
-          "all"
-        ],
-        "type": "string",
-        "description": "Apply this limit to every model.",
-        "x-ms-enum": {
-          "name": "GuardrailCapacityLimitModelsAnyOf1",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "all",
-              "name": "All"
             }
           ]
         }
@@ -124739,6 +125460,42 @@
           ]
         }
       },
+      "ModelInputModalityV2OneOf2SupportedInputsMaxTotalContentSizeBytesUnit": {
+        "enum": [
+          "second",
+          "pixel",
+          "byte",
+          "token",
+          "character"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ModelInputModalityV2OneOf2SupportedInputsMaxTotalContentSizeBytesUnit",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "second",
+              "name": "Second"
+            },
+            {
+              "value": "pixel",
+              "name": "Pixel"
+            },
+            {
+              "value": "byte",
+              "name": "ByteValue"
+            },
+            {
+              "value": "token",
+              "name": "Token"
+            },
+            {
+              "value": "character",
+              "name": "Character"
+            }
+          ]
+        }
+      },
       "ModelInputModalityV2OneOf2SupportedInputsReferencesUnit": {
         "enum": [
           "second",
@@ -124797,6 +125554,42 @@
             {
               "value": "last_frame",
               "name": "LastFrame"
+            }
+          ]
+        }
+      },
+      "ModelInputModalityV2OneOf2SupportedInputsSideLengthUnit": {
+        "enum": [
+          "second",
+          "pixel",
+          "byte",
+          "token",
+          "character"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ModelInputModalityV2OneOf2SupportedInputsSideLengthUnit",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "second",
+              "name": "Second"
+            },
+            {
+              "value": "pixel",
+              "name": "Pixel"
+            },
+            {
+              "value": "byte",
+              "name": "ByteValue"
+            },
+            {
+              "value": "token",
+              "name": "Token"
+            },
+            {
+              "value": "character",
+              "name": "Character"
             }
           ]
         }
@@ -129713,7 +130506,7 @@
           "rate_limit"
         ],
         "type": "string",
-        "description": "Policy type the assignment is read or changed for. \u0060rate_limit\u0060 is an Enterprise private beta feature and requires an organization-scoped management key and an explicit \u0060workspace_id\u0060.",
+        "description": "Policy type the assignment is read or changed for. \u0060rate_limit\u0060 is an Enterprise private beta feature.",
         "example": "budget",
         "x-ms-enum": {
           "name": "GetApiKeyPolicyAssignmentPolicyTypeParameter",
@@ -129746,7 +130539,7 @@
           "rate_limit"
         ],
         "type": "string",
-        "description": "Policy type the assignment is read or changed for. \u0060rate_limit\u0060 is an Enterprise private beta feature and requires an organization-scoped management key and an explicit \u0060workspace_id\u0060.",
+        "description": "Policy type the assignment is read or changed for. \u0060rate_limit\u0060 is an Enterprise private beta feature.",
         "example": "budget",
         "x-ms-enum": {
           "name": "GetMemberPolicyAssignmentPolicyTypeParameter",
@@ -144695,6 +145488,10 @@
       "description": "External Users endpoints"
     },
     {
+      "name": "Feedback",
+      "description": "Submit product feedback about OpenRouter."
+    },
+    {
       "name": "Files",
       "description": "Files endpoints"
     },
@@ -155883,6 +156680,23 @@
           "example": true
         }
       }
+    },
+    "ProductFeedbackBadRequestErrorsItemAllowedValuesItem": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number",
+          "format": "double"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "ProviderPreferencesIgnoreItem": {
       "type": "string",

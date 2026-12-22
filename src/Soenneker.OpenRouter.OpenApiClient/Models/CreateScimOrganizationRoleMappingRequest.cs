@@ -25,7 +25,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Organization role granted to members of the mapped SCIM group.</summary>
+        /// <summary>Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.</summary>
         public global::Soenneker.OpenRouter.OpenApiClient.Models.CreateScimOrganizationRoleMappingRequestRole? Role { get => _explicitNullValueRole; set { _explicitNullValueRole = value; AdditionalData?.Remove("role"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("role"); else _explicitNullProperties?.Remove("role"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.CreateScimOrganizationRoleMappingRequestRole? _explicitNullValueRole = default!;
         /// <summary>The scim_group_id property</summary>

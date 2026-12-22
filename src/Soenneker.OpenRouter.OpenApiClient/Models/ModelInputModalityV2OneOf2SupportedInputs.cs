@@ -23,10 +23,14 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("formats") is { } nullNodeFormats && nullNodeFormats.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Formats = null;
             if (parseNode.GetChildNode("max_content_size_bytes") is null) { _explicitNullValueMaxContentSizeBytes = default!; _explicitNullProperties?.Remove("max_content_size_bytes"); }
             else if (parseNode.GetChildNode("max_content_size_bytes") is { } nullNodeMaxContentSizeBytes && nullNodeMaxContentSizeBytes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MaxContentSizeBytes = null;
+            if (parseNode.GetChildNode("max_total_content_size_bytes") is null) { _explicitNullValueMaxTotalContentSizeBytes = default!; _explicitNullProperties?.Remove("max_total_content_size_bytes"); }
+            else if (parseNode.GetChildNode("max_total_content_size_bytes") is { } nullNodeMaxTotalContentSizeBytes && nullNodeMaxTotalContentSizeBytes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MaxTotalContentSizeBytes = null;
             if (parseNode.GetChildNode("references") is null) { _explicitNullValueReferences = default!; _explicitNullProperties?.Remove("references"); }
             else if (parseNode.GetChildNode("references") is { } nullNodeReferences && nullNodeReferences.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) References = null;
             if (parseNode.GetChildNode("role") is null) { _explicitNullValueRole = default!; _explicitNullProperties?.Remove("role"); }
             else if (parseNode.GetChildNode("role") is { } nullNodeRole && nullNodeRole.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Role = null;
+            if (parseNode.GetChildNode("side_length") is null) { _explicitNullValueSideLength = default!; _explicitNullProperties?.Remove("side_length"); }
+            else if (parseNode.GetChildNode("side_length") is { } nullNodeSideLength && nullNodeSideLength.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SideLength = null;
             if (parseNode.GetChildNode("sources") is null) { _explicitNullValueSources = default!; _explicitNullProperties?.Remove("sources"); }
             else if (parseNode.GetChildNode("sources") is { } nullNodeSources && nullNodeSources.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Sources = null;
         }
@@ -51,7 +55,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsFormats Formats { get => _explicitNullValueFormats; set { _explicitNullValueFormats = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("formats"); else _explicitNullProperties?.Remove("formats"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsFormats _explicitNullValueFormats = default!;
 #endif
-        /// <summary>The max_content_size_bytes property</summary>
+        /// <summary>Largest accepted size of each decoded image</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsMaxContentSizeBytes? MaxContentSizeBytes { get => _explicitNullValueMaxContentSizeBytes; set { _explicitNullValueMaxContentSizeBytes = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_content_size_bytes"); else _explicitNullProperties?.Remove("max_content_size_bytes"); } }
@@ -60,6 +64,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 #else
         public global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsMaxContentSizeBytes MaxContentSizeBytes { get => _explicitNullValueMaxContentSizeBytes; set { _explicitNullValueMaxContentSizeBytes = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_content_size_bytes"); else _explicitNullProperties?.Remove("max_content_size_bytes"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsMaxContentSizeBytes _explicitNullValueMaxContentSizeBytes = default!;
+#endif
+        /// <summary>Largest accepted combined size of all decoded images in one request</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsMaxTotalContentSizeBytes? MaxTotalContentSizeBytes { get => _explicitNullValueMaxTotalContentSizeBytes; set { _explicitNullValueMaxTotalContentSizeBytes = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_total_content_size_bytes"); else _explicitNullProperties?.Remove("max_total_content_size_bytes"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsMaxTotalContentSizeBytes? _explicitNullValueMaxTotalContentSizeBytes = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsMaxTotalContentSizeBytes MaxTotalContentSizeBytes { get => _explicitNullValueMaxTotalContentSizeBytes; set { _explicitNullValueMaxTotalContentSizeBytes = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_total_content_size_bytes"); else _explicitNullProperties?.Remove("max_total_content_size_bytes"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsMaxTotalContentSizeBytes _explicitNullValueMaxTotalContentSizeBytes = default!;
 #endif
         /// <summary>The references property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -80,6 +94,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 #else
         public global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsRole Role { get => _explicitNullValueRole; set { _explicitNullValueRole = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("role"); else _explicitNullProperties?.Remove("role"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsRole _explicitNullValueRole = default!;
+#endif
+        /// <summary>Accepted width and height of each image; both sides must be in range</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsSideLength? SideLength { get => _explicitNullValueSideLength; set { _explicitNullValueSideLength = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("side_length"); else _explicitNullProperties?.Remove("side_length"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsSideLength? _explicitNullValueSideLength = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsSideLength SideLength { get => _explicitNullValueSideLength; set { _explicitNullValueSideLength = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("side_length"); else _explicitNullProperties?.Remove("side_length"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsSideLength _explicitNullValueSideLength = default!;
 #endif
         /// <summary>The sources property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -107,13 +131,15 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
                 { "detail_levels", n => { DetailLevels = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsDetailLevels>(global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsDetailLevels.CreateFromDiscriminatorValue); } },
                 { "formats", n => { Formats = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsFormats>(global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsFormats.CreateFromDiscriminatorValue); } },
                 { "max_content_size_bytes", n => { MaxContentSizeBytes = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsMaxContentSizeBytes>(global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsMaxContentSizeBytes.CreateFromDiscriminatorValue); } },
+                { "max_total_content_size_bytes", n => { MaxTotalContentSizeBytes = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsMaxTotalContentSizeBytes>(global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsMaxTotalContentSizeBytes.CreateFromDiscriminatorValue); } },
                 { "references", n => { References = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsReferences>(global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsReferences.CreateFromDiscriminatorValue); } },
                 { "role", n => { Role = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsRole>(global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsRole.CreateFromDiscriminatorValue); } },
+                { "side_length", n => { SideLength = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsSideLength>(global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsSideLength.CreateFromDiscriminatorValue); } },
                 { "sources", n => { Sources = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsSources>(global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsSources.CreateFromDiscriminatorValue); } },
             };
         }
@@ -127,8 +153,10 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsDetailLevels>("detail_levels", DetailLevels);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsFormats>("formats", Formats);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsMaxContentSizeBytes>("max_content_size_bytes", MaxContentSizeBytes);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsMaxTotalContentSizeBytes>("max_total_content_size_bytes", MaxTotalContentSizeBytes);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsReferences>("references", References);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsRole>("role", Role);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsSideLength>("side_length", SideLength);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2OneOf2SupportedInputsSources>("sources", Sources);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }

@@ -50,12 +50,12 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <summary>The config property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.OpenRouter.OpenApiClient.Models.GuardrailCapacityPolicyConfig? Config { get => _explicitNullValueConfig; set { _explicitNullValueConfig = value; AdditionalData?.Remove("config"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("config"); else _explicitNullProperties?.Remove("config"); } }
-        private global::Soenneker.OpenRouter.OpenApiClient.Models.GuardrailCapacityPolicyConfig? _explicitNullValueConfig = default!;
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.GuardrailCapacityPolicyAuthoringConfig? Config { get => _explicitNullValueConfig; set { _explicitNullValueConfig = value; AdditionalData?.Remove("config"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("config"); else _explicitNullProperties?.Remove("config"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.GuardrailCapacityPolicyAuthoringConfig? _explicitNullValueConfig = default!;
 #nullable restore
 #else
-        public global::Soenneker.OpenRouter.OpenApiClient.Models.GuardrailCapacityPolicyConfig Config { get => _explicitNullValueConfig; set { _explicitNullValueConfig = value; AdditionalData?.Remove("config"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("config"); else _explicitNullProperties?.Remove("config"); } }
-        private global::Soenneker.OpenRouter.OpenApiClient.Models.GuardrailCapacityPolicyConfig _explicitNullValueConfig = default!;
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.GuardrailCapacityPolicyAuthoringConfig Config { get => _explicitNullValueConfig; set { _explicitNullValueConfig = value; AdditionalData?.Remove("config"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("config"); else _explicitNullProperties?.Remove("config"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.GuardrailCapacityPolicyAuthoringConfig _explicitNullValueConfig = default!;
 #endif
         /// <summary>Omit to keep the stored default status; `false` unsets the policy as the workspace default.</summary>
         public bool? IsWorkspaceDefault { get => _explicitNullValueIsWorkspaceDefault; set { _explicitNullValueIsWorkspaceDefault = value; AdditionalData?.Remove("is_workspace_default"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_workspace_default"); else _explicitNullProperties?.Remove("is_workspace_default"); } }
@@ -100,7 +100,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public List<string> OptedOutMemberIds { get => _explicitNullValueOptedOutMemberIds; set { _explicitNullValueOptedOutMemberIds = value; AdditionalData?.Remove("opted_out_member_ids"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("opted_out_member_ids"); else _explicitNullProperties?.Remove("opted_out_member_ids"); } }
         private List<string> _explicitNullValueOptedOutMemberIds = default!;
 #endif
-        /// <summary>Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.</summary>
+        /// <summary>Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.</summary>
         public Guid? WorkspaceId { get => _explicitNullValueWorkspaceId; set { _explicitNullValueWorkspaceId = value; AdditionalData?.Remove("workspace_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("workspace_id"); else _explicitNullProperties?.Remove("workspace_id"); } }
         private Guid? _explicitNullValueWorkspaceId = default!;
         /// <summary>
@@ -129,7 +129,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>(8)
             {
                 { "api_key_hashes", n => { ApiKeyHashes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "config", n => { Config = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.GuardrailCapacityPolicyConfig>(global::Soenneker.OpenRouter.OpenApiClient.Models.GuardrailCapacityPolicyConfig.CreateFromDiscriminatorValue); } },
+                { "config", n => { Config = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.GuardrailCapacityPolicyAuthoringConfig>(global::Soenneker.OpenRouter.OpenApiClient.Models.GuardrailCapacityPolicyAuthoringConfig.CreateFromDiscriminatorValue); } },
                 { "is_workspace_default", n => { IsWorkspaceDefault = n.GetBoolValue(); } },
                 { "member_ids", n => { MemberIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -146,7 +146,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("api_key_hashes", ApiKeyHashes);
-            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.GuardrailCapacityPolicyConfig>("config", Config);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.GuardrailCapacityPolicyAuthoringConfig>("config", Config);
             writer.WriteBoolValue("is_workspace_default", IsWorkspaceDefault);
             writer.WriteCollectionOfPrimitiveValues<string>("member_ids", MemberIds);
             writer.WriteStringValue("name", Name);

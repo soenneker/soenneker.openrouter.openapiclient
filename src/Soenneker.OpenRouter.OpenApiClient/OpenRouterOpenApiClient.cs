@@ -24,6 +24,7 @@ using Soenneker.OpenRouter.OpenApiClient.Decisions;
 using Soenneker.OpenRouter.OpenApiClient.Embeddings;
 using Soenneker.OpenRouter.OpenApiClient.Endpoints;
 using Soenneker.OpenRouter.OpenApiClient.ExternalUsers;
+using Soenneker.OpenRouter.OpenApiClient.Feedback;
 using Soenneker.OpenRouter.OpenApiClient.Files;
 using Soenneker.OpenRouter.OpenApiClient.Generation;
 using Soenneker.OpenRouter.OpenApiClient.Guardrails;
@@ -150,6 +151,11 @@ namespace Soenneker.OpenRouter.OpenApiClient
         public global::Soenneker.OpenRouter.OpenApiClient.ExternalUsers.ExternalUsersRequestBuilder ExternalUsers
         {
             get => new global::Soenneker.OpenRouter.OpenApiClient.ExternalUsers.ExternalUsersRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The feedback property</summary>
+        public global::Soenneker.OpenRouter.OpenApiClient.Feedback.FeedbackRequestBuilder Feedback
+        {
+            get => new global::Soenneker.OpenRouter.OpenApiClient.Feedback.FeedbackRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The files property</summary>
         public global::Soenneker.OpenRouter.OpenApiClient.Files.FilesRequestBuilder Files

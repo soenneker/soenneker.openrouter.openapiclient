@@ -58,7 +58,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <summary>Resolution order when a user is in several mapped groups; lower wins.</summary>
         public int? Precedence { get => _explicitNullValuePrecedence; set { _explicitNullValuePrecedence = value; AdditionalData?.Remove("precedence"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("precedence"); else _explicitNullProperties?.Remove("precedence"); } }
         private int? _explicitNullValuePrecedence = default!;
-        /// <summary>Organization role granted to members of the mapped SCIM group.</summary>
+        /// <summary>Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.</summary>
         public global::Soenneker.OpenRouter.OpenApiClient.Models.ScimOrganizationRoleMappingRole? Role { get => _explicitNullValueRole; set { _explicitNullValueRole = value; AdditionalData?.Remove("role"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("role"); else _explicitNullProperties?.Remove("role"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.ScimOrganizationRoleMappingRole? _explicitNullValueRole = default!;
         /// <summary>The scim_group_display_name property</summary>

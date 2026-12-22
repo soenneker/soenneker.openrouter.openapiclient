@@ -19,5 +19,13 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         #pragma warning disable CS1591
         Wav,
         #pragma warning restore CS1591
+        [EnumMember(Value = "opus")]
+        #pragma warning disable CS1591
+        Opus,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "flac")]
+        #pragma warning disable CS1591
+        Flac,
+        #pragma warning restore CS1591
     }
 }
