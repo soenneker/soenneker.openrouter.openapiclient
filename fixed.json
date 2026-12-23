@@ -14171,7 +14171,7 @@
           {
             "name": "policy_type",
             "in": "query",
-            "description": "Policy type the assignment is read or changed for. \u0060rate_limit\u0060 is an Enterprise private beta feature.",
+            "description": "Policy type the assignment is read or changed for. \u0060rate_limit\u0060 requires capacity policy access, which is included with the Enterprise plan.",
             "required": true,
             "schema": {
               "$ref": "#/components/schemas/GetApiKeyPolicyAssignmentPolicyTypeParameter"
@@ -14449,7 +14449,7 @@
           {
             "name": "policy_type",
             "in": "query",
-            "description": "Policy type the assignment is read or changed for. \u0060rate_limit\u0060 is an Enterprise private beta feature.",
+            "description": "Policy type the assignment is read or changed for. \u0060rate_limit\u0060 requires capacity policy access, which is included with the Enterprise plan.",
             "required": true,
             "schema": {
               "$ref": "#/components/schemas/GetMemberPolicyAssignmentPolicyTypeParameter"
@@ -16062,7 +16062,7 @@
           "Guardrail Policies"
         ],
         "summary": "List capacity policies",
-        "description": "List the capacity policies in a workspace. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "List the capacity policies in a workspace. Requires capacity policy access, which is included with the Enterprise plan: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "ListCapacityPolicies",
         "parameters": [
           {
@@ -16144,7 +16144,7 @@
             }
           },
           "403": {
-            "description": "Forbidden - Insufficient permissions, or the organization does not have access to the Enterprise private beta",
+            "description": "Forbidden - Insufficient permissions, or the organization does not have capacity policy access",
             "content": {
               "application/json": {
                 "schema": {
@@ -16153,7 +16153,7 @@
                 "example": {
                   "error": {
                     "code": 403,
-                    "message": "Capacity policies are only available to Enterprise customers in the private beta."
+                    "message": "Capacity policies are only available on the Enterprise plan."
                   }
                 }
               }
@@ -16217,7 +16217,7 @@
           "Guardrail Policies"
         ],
         "summary": "Create a capacity policy",
-        "description": "Create a capacity policy in a workspace. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "Create a capacity policy in a workspace. Requires capacity policy access, which is included with the Enterprise plan: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "CreateCapacityPolicy",
         "requestBody": {
           "content": {
@@ -16273,7 +16273,7 @@
             }
           },
           "403": {
-            "description": "Forbidden - Insufficient permissions, or the organization does not have access to the Enterprise private beta",
+            "description": "Forbidden - Insufficient permissions, or the organization does not have capacity policy access",
             "content": {
               "application/json": {
                 "schema": {
@@ -16282,7 +16282,7 @@
                 "example": {
                   "error": {
                     "code": 403,
-                    "message": "Capacity policies are only available to Enterprise customers in the private beta."
+                    "message": "Capacity policies are only available on the Enterprise plan."
                   }
                 }
               }
@@ -16357,7 +16357,7 @@
           "Guardrail Policies"
         ],
         "summary": "Delete a capacity policy",
-        "description": "Delete a capacity policy. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "Delete a capacity policy. Requires capacity policy access, which is included with the Enterprise plan: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "DeleteCapacityPolicy",
         "parameters": [
           {
@@ -16428,7 +16428,7 @@
             }
           },
           "403": {
-            "description": "Forbidden - Insufficient permissions, or the organization does not have access to the Enterprise private beta",
+            "description": "Forbidden - Insufficient permissions, or the organization does not have capacity policy access",
             "content": {
               "application/json": {
                 "schema": {
@@ -16437,7 +16437,7 @@
                 "example": {
                   "error": {
                     "code": 403,
-                    "message": "Capacity policies are only available to Enterprise customers in the private beta."
+                    "message": "Capacity policies are only available on the Enterprise plan."
                   }
                 }
               }
@@ -16499,7 +16499,7 @@
           "Guardrail Policies"
         ],
         "summary": "Get a capacity policy",
-        "description": "Get a capacity policy with its member and API key assignments. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "Get a capacity policy with its member and API key assignments. Requires capacity policy access, which is included with the Enterprise plan: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "GetCapacityPolicy",
         "parameters": [
           {
@@ -16570,7 +16570,7 @@
             }
           },
           "403": {
-            "description": "Forbidden - Insufficient permissions, or the organization does not have access to the Enterprise private beta",
+            "description": "Forbidden - Insufficient permissions, or the organization does not have capacity policy access",
             "content": {
               "application/json": {
                 "schema": {
@@ -16579,7 +16579,7 @@
                 "example": {
                   "error": {
                     "code": 403,
-                    "message": "Capacity policies are only available to Enterprise customers in the private beta."
+                    "message": "Capacity policies are only available on the Enterprise plan."
                   }
                 }
               }
@@ -16625,7 +16625,7 @@
           "Guardrail Policies"
         ],
         "summary": "Update a capacity policy",
-        "description": "Replace a capacity policy\u0027s name and config, and optionally its assignments. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "Replace a capacity policy\u0027s name and config, and optionally its assignments. Requires capacity policy access, which is included with the Enterprise plan: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "UpdateCapacityPolicy",
         "parameters": [
           {
@@ -16695,7 +16695,7 @@
             }
           },
           "403": {
-            "description": "Forbidden - Insufficient permissions, or the organization does not have access to the Enterprise private beta",
+            "description": "Forbidden - Insufficient permissions, or the organization does not have capacity policy access",
             "content": {
               "application/json": {
                 "schema": {
@@ -16704,7 +16704,7 @@
                 "example": {
                   "error": {
                     "code": 403,
-                    "message": "Capacity policies are only available to Enterprise customers in the private beta."
+                    "message": "Capacity policies are only available on the Enterprise plan."
                   }
                 }
               }
@@ -20671,9 +20671,9 @@
           {
             "name": "zdr",
             "in": "query",
-            "description": "When set to \u0022true\u0022, return only models with zero data retention endpoints.",
+            "description": "Filter to models with zero data retention endpoints. \u0022true\u0022 includes Safety Retention endpoints, which may keep safety-flagged prompts for abuse monitoring; \u0022strict\u0022 excludes them. Combined with \u0060region\u0060, a single endpoint must be both ZDR and in that region.",
             "schema": {
-              "$ref": "#/components/schemas/TrueValueZdr"
+              "$ref": "#/components/schemas/GetModelsZdrParameter"
             }
           },
           {
@@ -54348,7 +54348,7 @@
             "items": {
               "$ref": "#/components/schemas/ModelInputModalityV2"
             },
-            "description": "Typed inputs the model accepts, following the Models API V2 document."
+            "description": "Typed inputs this endpoint accepts, following the Models API V2 document. Input limits apply to this endpoint only."
           },
           "output_modalities": {
             "minItems": 1,
@@ -55344,7 +55344,7 @@
             "items": {
               "$ref": "#/components/schemas/ModelInputModalityV2"
             },
-            "description": "Typed inputs the model accepts, following the Models API V2 document."
+            "description": "Typed inputs the model accepts, following the Models API V2 document. Input limits cover every endpoint of the model: each is the widest any endpoint accepts, and is absent when an endpoint declares none. One endpoint may accept less; its own limits are behind the endpoints URL."
           },
           "name": {
             "type": "string",
@@ -71047,6 +71047,10 @@
             "type": "number",
             "format": "double"
           },
+          "max_edge": {
+            "type": "integer",
+            "description": "\u0060input_references\u0060 only: largest accepted longer side of each reference image, in pixels. Absent when none is declared."
+          },
           "max_pixels": {
             "type": "integer",
             "description": "\u0060input_references\u0060 only: largest accepted pixel count (width x height) of each reference image. Absent when none is declared."
@@ -72948,7 +72952,7 @@
             "format": "uuid"
           }
         },
-        "description": "Guardrail policy attached to a SCIM group mapping for each policy type, or \u0060null\u0060 when none. Members receive the group policy unless they have a manual assignment or opted out; when a member is in several mapped groups, the most restrictive policy of each type applies, and when policies cannot be ranked against each other (for example, a daily and a monthly budget), the policy from the newest mapping applies. \u0060rate_limit\u0060 is \u0060null\u0060 unless capacity policies are enabled for the account (Enterprise-only feature with a custom plan).",
+        "description": "Guardrail policy attached to a SCIM group mapping for each policy type, or \u0060null\u0060 when none. Members receive the group policy unless they have a manual assignment or opted out; when a member is in several mapped groups, the most restrictive policy of each type applies, and when policies cannot be ranked against each other (for example, a daily and a monthly budget), the policy from the newest mapping applies. \u0060rate_limit\u0060 is \u0060null\u0060 unless capacity policies are enabled for the account (included with the Enterprise plan).",
         "example": {
           "budget": "6f1c2d3e-4b5a-4c7d-8e9f-0a1b2c3d4e5f",
           "model_availability": null,
@@ -72966,7 +72970,7 @@
         "type": "object",
         "properties": {
           "data": {
-            "description": "Guardrail policy attached to a SCIM group mapping for each policy type, or \u0060null\u0060 when none. Members receive the group policy unless they have a manual assignment or opted out; when a member is in several mapped groups, the most restrictive policy of each type applies, and when policies cannot be ranked against each other (for example, a daily and a monthly budget), the policy from the newest mapping applies. \u0060rate_limit\u0060 is \u0060null\u0060 unless capacity policies are enabled for the account (Enterprise-only feature with a custom plan).",
+            "description": "Guardrail policy attached to a SCIM group mapping for each policy type, or \u0060null\u0060 when none. Members receive the group policy unless they have a manual assignment or opted out; when a member is in several mapped groups, the most restrictive policy of each type applies, and when policies cannot be ranked against each other (for example, a daily and a monthly budget), the policy from the newest mapping applies. \u0060rate_limit\u0060 is \u0060null\u0060 unless capacity policies are enabled for the account (included with the Enterprise plan).",
             "$ref": "#/components/schemas/ScimGroupPolicyAssignment"
           }
         }
@@ -82113,7 +82117,7 @@
           },
           "file": {
             "type": "string",
-            "description": "The audio file to transcribe. The format is derived from the filename extension or the file part content type. Max 25 MB; send larger files as base64 JSON via input_audio, or by URL via source_url. Exactly one of file or source_url is required.",
+            "description": "The audio file to transcribe. The format is derived from the filename extension or the file part content type. Max 25 MB on buffered/non-offload paths, or up to 70 MB on Durable Object-offloaded providers; send larger files by URL via source_url. Exactly one of file or source_url is required.",
             "format": "binary"
           },
           "keyterms[]": {
@@ -89255,6 +89259,11 @@
         ],
         "type": "object",
         "properties": {
+          "max_characters": {
+            "type": "integer",
+            "description": "The most characters \u0060input\u0060 may hold by the limit the provider states, summed over turns. A longer request is rejected before it reaches the provider, except that ElevenLabs accepts up to 10% more. On the model, the highest limit of its endpoints. Absent: no character limit is published, which does not mean the input is unlimited.",
+            "example": 10000
+          },
           "turns": {
             "$ref": "#/components/schemas/SpeechInputModalityOneOf1Turns"
           },
@@ -97890,6 +97899,9 @@
           "max_content_size_bytes": {
             "$ref": "#/components/schemas/ModelInputModalityV2OneOf2SupportedInputsMaxContentSizeBytes"
           },
+          "max_pixels": {
+            "$ref": "#/components/schemas/ModelInputModalityV2OneOf2SupportedInputsMaxPixels"
+          },
           "max_total_content_size_bytes": {
             "$ref": "#/components/schemas/ModelInputModalityV2OneOf2SupportedInputsMaxTotalContentSizeBytes"
           },
@@ -99377,6 +99389,23 @@
         },
         "additionalProperties": false,
         "description": "Largest accepted size of each decoded image"
+      },
+      "ModelInputModalityV2OneOf2SupportedInputsMaxPixels": {
+        "required": [
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "unit": {
+            "$ref": "#/components/schemas/ModelInputModalityV2OneOf2SupportedInputsMaxPixelsUnit"
+          },
+          "value": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Largest accepted pixel count (width x height) of each image"
       },
       "ModelInputModalityV2OneOf2SupportedInputsMaxTotalContentSizeBytes": {
         "required": [
@@ -111051,7 +111080,7 @@
           "rate_limit"
         ],
         "type": "string",
-        "description": "Policy type the assignment is read or changed for. \u0060rate_limit\u0060 is an Enterprise private beta feature.",
+        "description": "Policy type the assignment is read or changed for. \u0060rate_limit\u0060 requires capacity policy access, which is included with the Enterprise plan.",
         "example": "budget",
         "x-ms-enum": {
           "name": "ChangeGuardrailPolicyAssignmentRequestPolicyType",
@@ -124160,6 +124189,8 @@
           "api_key_name",
           "finish_reason",
           "zdr_enforced",
+          "storage_restricted",
+          "storage_restriction_reasons",
           "input",
           "output",
           "total_cost",
@@ -124199,6 +124230,14 @@
             {
               "value": "zdr_enforced",
               "name": "ZdrEnforced"
+            },
+            {
+              "value": "storage_restricted",
+              "name": "StorageRestricted"
+            },
+            {
+              "value": "storage_restriction_reasons",
+              "name": "StorageRestrictionReasons"
             },
             {
               "value": "input",
@@ -125435,6 +125474,42 @@
         "type": "string",
         "x-ms-enum": {
           "name": "ModelInputModalityV2OneOf2SupportedInputsMaxContentSizeBytesUnit",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "second",
+              "name": "Second"
+            },
+            {
+              "value": "pixel",
+              "name": "Pixel"
+            },
+            {
+              "value": "byte",
+              "name": "ByteValue"
+            },
+            {
+              "value": "token",
+              "name": "Token"
+            },
+            {
+              "value": "character",
+              "name": "Character"
+            }
+          ]
+        }
+      },
+      "ModelInputModalityV2OneOf2SupportedInputsMaxPixelsUnit": {
+        "enum": [
+          "second",
+          "pixel",
+          "byte",
+          "token",
+          "character"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ModelInputModalityV2OneOf2SupportedInputsMaxPixelsUnit",
           "modelAsString": false,
           "values": [
             {
@@ -130506,7 +130581,7 @@
           "rate_limit"
         ],
         "type": "string",
-        "description": "Policy type the assignment is read or changed for. \u0060rate_limit\u0060 is an Enterprise private beta feature.",
+        "description": "Policy type the assignment is read or changed for. \u0060rate_limit\u0060 requires capacity policy access, which is included with the Enterprise plan.",
         "example": "budget",
         "x-ms-enum": {
           "name": "GetApiKeyPolicyAssignmentPolicyTypeParameter",
@@ -130539,7 +130614,7 @@
           "rate_limit"
         ],
         "type": "string",
-        "description": "Policy type the assignment is read or changed for. \u0060rate_limit\u0060 is an Enterprise private beta feature.",
+        "description": "Policy type the assignment is read or changed for. \u0060rate_limit\u0060 requires capacity policy access, which is included with the Enterprise plan.",
         "example": "budget",
         "x-ms-enum": {
           "name": "GetMemberPolicyAssignmentPolicyTypeParameter",
@@ -130819,20 +130894,25 @@
           ]
         }
       },
-      "TrueValueZdr": {
+      "GetModelsZdrParameter": {
         "enum": [
-          "true"
+          "true",
+          "strict"
         ],
         "type": "string",
-        "description": "When set to \u0022true\u0022, return only models with zero data retention endpoints.",
+        "description": "Filter to models with zero data retention endpoints. \u0022true\u0022 includes Safety Retention endpoints, which may keep safety-flagged prompts for abuse monitoring; \u0022strict\u0022 excludes them. Combined with \u0060region\u0060, a single endpoint must be both ZDR and in that region.",
         "example": "true",
         "x-ms-enum": {
-          "name": "TrueValueZdr",
+          "name": "GetModelsZdrParameter",
           "modelAsString": false,
           "values": [
             {
               "value": "true",
               "name": "TrueValue"
+            },
+            {
+              "value": "strict",
+              "name": "Strict"
             }
           ]
         }

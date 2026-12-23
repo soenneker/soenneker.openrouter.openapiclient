@@ -55,7 +55,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <summary>How this endpoint uses input_references: edit transforms the input image; reference guides a new generation.</summary>
         public global::Soenneker.OpenRouter.OpenApiClient.Models.ImageEndpointInputImageRole? InputImageRole { get => _explicitNullValueInputImageRole; set { _explicitNullValueInputImageRole = value; AdditionalData?.Remove("input_image_role"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("input_image_role"); else _explicitNullProperties?.Remove("input_image_role"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.ImageEndpointInputImageRole? _explicitNullValueInputImageRole = default!;
-        /// <summary>Typed inputs the model accepts, following the Models API V2 document.</summary>
+        /// <summary>Typed inputs this endpoint accepts, following the Models API V2 document. Input limits apply to this endpoint only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.OpenRouter.OpenApiClient.Models.ModelInputModalityV2>? InputModalities { get => _explicitNullValueInputModalities; set { _explicitNullValueInputModalities = value; AdditionalData?.Remove("input_modalities"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("input_modalities"); else _explicitNullProperties?.Remove("input_modalities"); } }

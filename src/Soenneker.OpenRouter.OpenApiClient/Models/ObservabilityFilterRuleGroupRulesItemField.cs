@@ -36,6 +36,14 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         #pragma warning disable CS1591
         ZdrEnforced,
         #pragma warning restore CS1591
+        [EnumMember(Value = "storage_restricted")]
+        #pragma warning disable CS1591
+        StorageRestricted,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "storage_restriction_reasons")]
+        #pragma warning disable CS1591
+        StorageRestrictionReasons,
+        #pragma warning restore CS1591
         [EnumMember(Value = "input")]
         #pragma warning disable CS1591
         Input,

@@ -366,9 +366,9 @@ namespace Soenneker.OpenRouter.OpenApiClient.ModelsRequests
             [QueryParameter("use_rss_chat_links")]
             public string UseRssChatLinks { get; set; }
 #endif
-            /// <summary>When set to &quot;true&quot;, return only models with zero data retention endpoints.</summary>
+            /// <summary>Filter to models with zero data retention endpoints. &quot;true&quot; includes Safety Retention endpoints, which may keep safety-flagged prompts for abuse monitoring; &quot;strict&quot; excludes them. Combined with `region`, a single endpoint must be both ZDR and in that region.</summary>
             [QueryParameter("zdr")]
-            public global::Soenneker.OpenRouter.OpenApiClient.Models.TrueValueZdr? Zdr { get; set; }
+            public global::Soenneker.OpenRouter.OpenApiClient.Models.GetModelsZdrParameter? Zdr { get; set; }
         }
     }
 }

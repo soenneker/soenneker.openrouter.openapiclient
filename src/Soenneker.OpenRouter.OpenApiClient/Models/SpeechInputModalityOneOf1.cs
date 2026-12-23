@@ -18,6 +18,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("max_characters") is null) { _explicitNullValueMaxCharacters = default!; _explicitNullProperties?.Remove("max_characters"); }
+            else if (parseNode.GetChildNode("max_characters") is { } nullNodeMaxCharacters && nullNodeMaxCharacters.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MaxCharacters = null;
             if (parseNode.GetChildNode("turns") is null) { _explicitNullValueTurns = default!; _explicitNullProperties?.Remove("turns"); }
             else if (parseNode.GetChildNode("turns") is { } nullNodeTurns && nullNodeTurns.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Turns = null;
             if (parseNode.GetChildNode("type") is null) { _explicitNullValueType = default!; _explicitNullProperties?.Remove("type"); }
@@ -26,6 +28,9 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The most characters `input` may hold by the limit the provider states, summed over turns. A longer request is rejected before it reaches the provider, except that ElevenLabs accepts up to 10% more. On the model, the highest limit of its endpoints. Absent: no character limit is published, which does not mean the input is unlimited.</summary>
+        public int? MaxCharacters { get => _explicitNullValueMaxCharacters; set { _explicitNullValueMaxCharacters = value; AdditionalData?.Remove("max_characters"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_characters"); else _explicitNullProperties?.Remove("max_characters"); } }
+        private int? _explicitNullValueMaxCharacters = default!;
         /// <summary>`optional`: `input` may also be a multi-speaker turn array, which cannot be combined with `input_references`. `required`: `input` must be a turn array with at least two distinct voices. Absent: `input` is a string.</summary>
         public global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechInputModalityOneOf1Turns? Turns { get => _explicitNullValueTurns; set { _explicitNullValueTurns = value; AdditionalData?.Remove("turns"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("turns"); else _explicitNullProperties?.Remove("turns"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechInputModalityOneOf1Turns? _explicitNullValueTurns = default!;
@@ -57,6 +62,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "max_characters", n => { MaxCharacters = n.GetIntValue(); } },
                 { "turns", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechInputModalityOneOf1Turns>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueTurns = default; _explicitNullProperties?.Remove("turns"); AdditionalData["turns"] = unknown; } else { Turns = parsed; AdditionalData.Remove("turns"); } } },
                 { "type", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenRouter.OpenApiClient.Models.TextType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueType = default; _explicitNullProperties?.Remove("type"); AdditionalData["type"] = unknown; } else { Type = parsed; AdditionalData.Remove("type"); } } },
             };
@@ -68,6 +74,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteIntValue("max_characters", MaxCharacters);
             writer.WriteEnumValue<global::Soenneker.OpenRouter.OpenApiClient.Models.SpeechInputModalityOneOf1Turns>("turns", Turns);
             writer.WriteEnumValue<global::Soenneker.OpenRouter.OpenApiClient.Models.TextType>("type", Type);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.OpenRouter.OpenApiClient.Models
 {
-    /// <summary>Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.</summary>
+    /// <summary>Policy type the assignment is read or changed for. `rate_limit` requires capacity policy access, which is included with the Enterprise plan.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum GetApiKeyPolicyAssignmentPolicyTypeParameter
     {
