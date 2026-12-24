@@ -22,6 +22,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("tool_calls_executed") is { } nullNodeToolCallsExecuted && nullNodeToolCallsExecuted.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ToolCallsExecuted = null;
             if (parseNode.GetChildNode("tool_calls_requested") is null) { _explicitNullValueToolCallsRequested = default!; _explicitNullProperties?.Remove("tool_calls_requested"); }
             else if (parseNode.GetChildNode("tool_calls_requested") is { } nullNodeToolCallsRequested && nullNodeToolCallsRequested.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ToolCallsRequested = null;
+            if (parseNode.GetChildNode("web_fetch_requests") is null) { _explicitNullValueWebFetchRequests = default!; _explicitNullProperties?.Remove("web_fetch_requests"); }
+            else if (parseNode.GetChildNode("web_fetch_requests") is { } nullNodeWebFetchRequests && nullNodeWebFetchRequests.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WebFetchRequests = null;
             if (parseNode.GetChildNode("web_search_requests") is null) { _explicitNullValueWebSearchRequests = default!; _explicitNullProperties?.Remove("web_search_requests"); }
             else if (parseNode.GetChildNode("web_search_requests") is { } nullNodeWebSearchRequests && nullNodeWebSearchRequests.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WebSearchRequests = null;
         }
@@ -34,6 +36,9 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <summary>Total number of OpenRouter server-orchestrated tool calls the model requested, across all tool types. Provider-native tools (e.g. native web search) are not counted here.</summary>
         public int? ToolCallsRequested { get => _explicitNullValueToolCallsRequested; set { _explicitNullValueToolCallsRequested = value; AdditionalData?.Remove("tool_calls_requested"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tool_calls_requested"); else _explicitNullProperties?.Remove("tool_calls_requested"); } }
         private int? _explicitNullValueToolCallsRequested = default!;
+        /// <summary>Number of web fetches the provider ran with its native web fetch tool. Absent when no provider-native fetch count was reported; a fetch OpenRouter ran is counted in tool_calls_executed.</summary>
+        public int? WebFetchRequests { get => _explicitNullValueWebFetchRequests; set { _explicitNullValueWebFetchRequests = value; AdditionalData?.Remove("web_fetch_requests"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("web_fetch_requests"); else _explicitNullProperties?.Remove("web_fetch_requests"); } }
+        private int? _explicitNullValueWebFetchRequests = default!;
         /// <summary>Number of billed web searches run by server-side tools. A server-orchestrated search call that did not run (for example, refused by max_uses or the key spend limit) or that failed is not counted, so this can be lower than tool_calls_requested. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two.</summary>
         public int? WebSearchRequests { get => _explicitNullValueWebSearchRequests; set { _explicitNullValueWebSearchRequests = value; AdditionalData?.Remove("web_search_requests"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("web_search_requests"); else _explicitNullProperties?.Remove("web_search_requests"); } }
         private int? _explicitNullValueWebSearchRequests = default!;
@@ -62,10 +67,11 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "tool_calls_executed", n => { ToolCallsExecuted = n.GetIntValue(); } },
                 { "tool_calls_requested", n => { ToolCallsRequested = n.GetIntValue(); } },
+                { "web_fetch_requests", n => { WebFetchRequests = n.GetIntValue(); } },
                 { "web_search_requests", n => { WebSearchRequests = n.GetIntValue(); } },
             };
         }
@@ -78,6 +84,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("tool_calls_executed", ToolCallsExecuted);
             writer.WriteIntValue("tool_calls_requested", ToolCallsRequested);
+            writer.WriteIntValue("web_fetch_requests", WebFetchRequests);
             writer.WriteIntValue("web_search_requests", WebSearchRequests);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

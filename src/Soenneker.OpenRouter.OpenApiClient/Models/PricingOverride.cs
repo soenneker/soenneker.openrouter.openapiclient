@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.OpenRouter.OpenApiClient.Models
 {
     /// <summary>
-    /// A conditional override of the base pricing. An entry applies only when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price.
+    /// A conditional override of the base pricing. An entry applies only when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; an entry with min_unit_index reprices only the units from that position on, beside the base price; price keys absent from an entry inherit the base price.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PricingOverride : IAdditionalDataHolder, IParsable
@@ -32,6 +32,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("input_cache_write_1h") is { } nullNodeInputCacheWrite1h && nullNodeInputCacheWrite1h.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InputCacheWrite1h = null;
             if (parseNode.GetChildNode("min_prompt_tokens") is null) { _explicitNullValueMinPromptTokens = default!; _explicitNullProperties?.Remove("min_prompt_tokens"); }
             else if (parseNode.GetChildNode("min_prompt_tokens") is { } nullNodeMinPromptTokens && nullNodeMinPromptTokens.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MinPromptTokens = null;
+            if (parseNode.GetChildNode("min_unit_index") is null) { _explicitNullValueMinUnitIndex = default!; _explicitNullProperties?.Remove("min_unit_index"); }
+            else if (parseNode.GetChildNode("min_unit_index") is { } nullNodeMinUnitIndex && nullNodeMinUnitIndex.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MinUnitIndex = null;
             if (parseNode.GetChildNode("prompt") is null) { _explicitNullValuePrompt = default!; _explicitNullProperties?.Remove("prompt"); }
             else if (parseNode.GetChildNode("prompt") is { } nullNodePrompt && nullNodePrompt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Prompt = null;
             if (parseNode.GetChildNode("utc_days") is null) { _explicitNullValueUtcDays = default!; _explicitNullProperties?.Remove("utc_days"); }
@@ -107,6 +109,9 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <summary>Condition: the entry applies when the total prompt tokens of a request are strictly greater than this threshold</summary>
         public double? MinPromptTokens { get => _explicitNullValueMinPromptTokens; set { _explicitNullValueMinPromptTokens = value; AdditionalData?.Remove("min_prompt_tokens"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("min_prompt_tokens"); else _explicitNullProperties?.Remove("min_prompt_tokens"); } }
         private double? _explicitNullValueMinPromptTokens = default!;
+        /// <summary>Condition: the prices in this entry apply only to the units from this position on, counted from 0 within the request. Earlier units keep the base price. For example, `min_unit_index: 200000` with a `prompt` price charges the first 200,000 prompt tokens at the base price and the rest at this price.</summary>
+        public double? MinUnitIndex { get => _explicitNullValueMinUnitIndex; set { _explicitNullValueMinUnitIndex = value; AdditionalData?.Remove("min_unit_index"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("min_unit_index"); else _explicitNullProperties?.Remove("min_unit_index"); } }
+        private double? _explicitNullValueMinUnitIndex = default!;
         /// <summary>Overridden price in USD per token for prompt (input) processing</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -156,7 +161,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "audio", n => { Audio = n.GetStringValue(); } },
                 { "completion", n => { Completion = n.GetStringValue(); } },
@@ -165,6 +170,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
                 { "input_cache_write", n => { InputCacheWrite = n.GetStringValue(); } },
                 { "input_cache_write_1h", n => { InputCacheWrite1h = n.GetStringValue(); } },
                 { "min_prompt_tokens", n => { MinPromptTokens = n.GetDoubleValue(); } },
+                { "min_unit_index", n => { MinUnitIndex = n.GetDoubleValue(); } },
                 { "prompt", n => { Prompt = n.GetStringValue(); } },
                 { "utc_days", n => { UtcDays = n.GetCollectionOfEnumValues<global::Soenneker.OpenRouter.OpenApiClient.Models.PricingOverrideUtcDaysItem>()?.AsList(); } },
                 { "utc_end", n => { UtcEnd = n.GetDoubleValue(); } },
@@ -185,6 +191,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             writer.WriteStringValue("input_cache_write", InputCacheWrite);
             writer.WriteStringValue("input_cache_write_1h", InputCacheWrite1h);
             writer.WriteDoubleValue("min_prompt_tokens", MinPromptTokens);
+            writer.WriteDoubleValue("min_unit_index", MinUnitIndex);
             writer.WriteStringValue("prompt", Prompt);
             writer.WriteCollectionOfEnumValues<global::Soenneker.OpenRouter.OpenApiClient.Models.PricingOverrideUtcDaysItem>("utc_days", UtcDays);
             writer.WriteDoubleValue("utc_end", UtcEnd);

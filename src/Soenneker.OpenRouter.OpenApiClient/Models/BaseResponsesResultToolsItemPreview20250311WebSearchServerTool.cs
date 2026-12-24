@@ -19,6 +19,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public override void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
             base.CaptureExplicitNulls(parseNode);
+            if (parseNode.GetChildNode("allow_uncapped_native") is null) { _explicitNullValueAllowUncappedNative = default!; _explicitNullProperties?.Remove("allow_uncapped_native"); }
+            else if (parseNode.GetChildNode("allow_uncapped_native") is { } nullNodeAllowUncappedNative && nullNodeAllowUncappedNative.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AllowUncappedNative = null;
             if (parseNode.GetChildNode("engine") is null) { _explicitNullValueEngine = default!; _explicitNullProperties?.Remove("engine"); }
             else if (parseNode.GetChildNode("engine") is { } nullNodeEngine && nullNodeEngine.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Engine = null;
             if (parseNode.GetChildNode("filters") is null) { _explicitNullValueFilters = default!; _explicitNullProperties?.Remove("filters"); }
@@ -37,6 +39,9 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("x_search") is { } nullNodeXSearch && nullNodeXSearch.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) XSearch = null;
         }
 
+        /// <summary>Set to true to let the provider&apos;s own search run on an API key with a spend limit even when OpenRouter can&apos;t cap how many searches the provider runs, as with Google Search on Gemini. Takes effect only when a workspace admin has turned on uncapped native search for `openrouter:web_search` on the workspace&apos;s Server Tools page. Without both, such a request uses Exa instead. A request can then go over the key&apos;s remaining limit by the cost of the provider&apos;s searches; the overage is billed to your credits. Ignored on keys without a spend limit and when the provider accepts a search cap.</summary>
+        public bool? AllowUncappedNative { get => _explicitNullValueAllowUncappedNative; set { _explicitNullValueAllowUncappedNative = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_uncapped_native"); else _explicitNullProperties?.Remove("allow_uncapped_native"); } }
+        private bool? _explicitNullValueAllowUncappedNative = default!;
         /// <summary>Which search engine to use. &quot;auto&quot; (default) uses native if the provider supports it, otherwise Exa. &quot;native&quot; forces the provider&apos;s built-in search. &quot;exa&quot; forces the Exa search API. &quot;firecrawl&quot; uses the Firecrawl search API. &quot;parallel&quot; uses the Parallel search API. &quot;perplexity&quot; uses the Perplexity Search API (raw ranked results).</summary>
         public global::Soenneker.OpenRouter.OpenApiClient.Models.WebSearchEngineEnum? Engine { get => _explicitNullValueEngine; set { _explicitNullValueEngine = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("engine"); else _explicitNullProperties?.Remove("engine"); } }
         private global::Soenneker.OpenRouter.OpenApiClient.Models.WebSearchEngineEnum? _explicitNullValueEngine = default!;
@@ -100,6 +105,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
+                { "allow_uncapped_native", n => { AllowUncappedNative = n.GetBoolValue(); } },
                 { "engine", n => { Engine = n.GetEnumValue<global::Soenneker.OpenRouter.OpenApiClient.Models.WebSearchEngineEnum>(); } },
                 { "filters", n => { Filters = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.WebSearchDomainFilter>(global::Soenneker.OpenRouter.OpenApiClient.Models.WebSearchDomainFilter.CreateFromDiscriminatorValue); } },
                 { "max_results", n => { MaxResults = n.GetIntValue(); } },
@@ -118,6 +124,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
+            writer.WriteBoolValue("allow_uncapped_native", AllowUncappedNative);
             writer.WriteEnumValue<global::Soenneker.OpenRouter.OpenApiClient.Models.WebSearchEngineEnum>("engine", Engine);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.WebSearchDomainFilter>("filters", Filters);
             writer.WriteIntValue("max_results", MaxResults);
