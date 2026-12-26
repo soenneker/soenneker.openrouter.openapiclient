@@ -70487,6 +70487,19 @@
         ],
         "type": "object",
         "properties": {
+          "allowed_passthrough_parameters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Provider-specific options this STT endpoint accepts under \u0060provider.options\u0060, keyed by the endpoint\u0027s \u0060tag\u0060. Only present on transcription endpoints. Some providers also receive options that are not listed here.",
+            "example": [
+              "punctuate",
+              "diarize",
+              "smart_format",
+              "detect_language"
+            ]
+          },
           "context_length": {
             "type": "integer"
           },
@@ -70824,6 +70837,19 @@
         ],
         "type": "object",
         "properties": {
+          "allowed_passthrough_parameters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Provider-specific options this STT endpoint accepts under \u0060provider.options\u0060, keyed by the endpoint\u0027s \u0060tag\u0060. Only present on transcription endpoints. Some providers also receive options that are not listed here.",
+            "example": [
+              "punctuate",
+              "diarize",
+              "smart_format",
+              "detect_language"
+            ]
+          },
           "context_length": {
             "type": "integer"
           },

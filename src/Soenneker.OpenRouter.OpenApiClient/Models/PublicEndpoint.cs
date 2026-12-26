@@ -18,6 +18,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("allowed_passthrough_parameters") is null) { _explicitNullValueAllowedPassthroughParameters = default!; _explicitNullProperties?.Remove("allowed_passthrough_parameters"); }
+            else if (parseNode.GetChildNode("allowed_passthrough_parameters") is { } nullNodeAllowedPassthroughParameters && nullNodeAllowedPassthroughParameters.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AllowedPassthroughParameters = null;
             if (parseNode.GetChildNode("context_length") is null) { _explicitNullValueContextLength = default!; _explicitNullProperties?.Remove("context_length"); }
             else if (parseNode.GetChildNode("context_length") is { } nullNodeContextLength && nullNodeContextLength.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ContextLength = null;
             if (parseNode.GetChildNode("latency_last_30m") is null) { _explicitNullValueLatencyLast30m = default!; _explicitNullProperties?.Remove("latency_last_30m"); }
@@ -74,6 +76,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Provider-specific options this STT endpoint accepts under `provider.options`, keyed by the endpoint&apos;s `tag`. Only present on transcription endpoints. Some providers also receive options that are not listed here.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? AllowedPassthroughParameters { get => _explicitNullValueAllowedPassthroughParameters; set { _explicitNullValueAllowedPassthroughParameters = value; AdditionalData?.Remove("allowed_passthrough_parameters"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allowed_passthrough_parameters"); else _explicitNullProperties?.Remove("allowed_passthrough_parameters"); } }
+        private List<string>? _explicitNullValueAllowedPassthroughParameters = default!;
+#nullable restore
+#else
+        public List<string> AllowedPassthroughParameters { get => _explicitNullValueAllowedPassthroughParameters; set { _explicitNullValueAllowedPassthroughParameters = value; AdditionalData?.Remove("allowed_passthrough_parameters"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allowed_passthrough_parameters"); else _explicitNullProperties?.Remove("allowed_passthrough_parameters"); } }
+        private List<string> _explicitNullValueAllowedPassthroughParameters = default!;
+#endif
         /// <summary>The context_length property</summary>
         public int? ContextLength { get => _explicitNullValueContextLength; set { _explicitNullValueContextLength = value; AdditionalData?.Remove("context_length"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("context_length"); else _explicitNullProperties?.Remove("context_length"); } }
         private int? _explicitNullValueContextLength = default!;
@@ -262,8 +274,9 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(26)
+            return new Dictionary<string, Action<IParseNode>>(27)
             {
+                { "allowed_passthrough_parameters", n => { AllowedPassthroughParameters = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "context_length", n => { ContextLength = n.GetIntValue(); } },
                 { "latency_last_30m", n => { LatencyLast30m = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.PercentileStats>(global::Soenneker.OpenRouter.OpenApiClient.Models.PercentileStats.CreateFromDiscriminatorValue); } },
                 { "max_completion_tokens", n => { MaxCompletionTokens = n.GetIntValue(); } },
@@ -299,6 +312,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfPrimitiveValues<string>("allowed_passthrough_parameters", AllowedPassthroughParameters);
             writer.WriteIntValue("context_length", ContextLength);
             writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.PercentileStats>("latency_last_30m", LatencyLast30m);
             writer.WriteIntValue("max_completion_tokens", MaxCompletionTokens);
