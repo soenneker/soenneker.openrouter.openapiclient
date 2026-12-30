@@ -48205,6 +48205,9 @@
             "description": "Defaults to \u0060name\u0060.",
             "example": "Acme"
           },
+          "extra_upstream_headers": {
+            "$ref": "#/components/schemas/CreatePrivateProviderRequestExtraUpstreamHeadersProperty"
+          },
           "name": {
             "maxLength": 64,
             "minLength": 2,
@@ -79194,6 +79197,9 @@
             "minLength": 1,
             "type": "string",
             "example": "Acme"
+          },
+          "extra_upstream_headers": {
+            "$ref": "#/components/schemas/UpdatePrivateProviderRequestExtraUpstreamHeadersProperty"
           }
         }
       },
@@ -103497,6 +103503,16 @@
           "secretKey": "sk-l...AbCd"
         }
       },
+      "CreatePrivateProviderRequestExtraUpstreamHeadersProperty": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Fixed headers sent on every request to this provider, including endpoint validation, such as an integration or tenant ID. Values are not treated as secrets, so never put a credential or personal data here. An update replaces the whole set, and an empty object clears it. Changing the set clears the validation of the endpoints under this provider. Credential, transport and OpenRouter headers are rejected. Responses never return this field.",
+        "example": {
+          "X-Tenant-Id": "acme-prod"
+        }
+      },
       "DecisionsChoiceAnswerProbabilitiesProperty": {
         "type": "object",
         "additionalProperties": {
@@ -104796,6 +104812,16 @@
           "baseUrl": "https://us.cloud.langfuse.com",
           "publicKey": "pk-l...EfGh",
           "secretKey": "sk-l...AbCd"
+        }
+      },
+      "UpdatePrivateProviderRequestExtraUpstreamHeadersProperty": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Fixed headers sent on every request to this provider, including endpoint validation, such as an integration or tenant ID. Values are not treated as secrets, so never put a credential or personal data here. An update replaces the whole set, and an empty object clears it. Changing the set clears the validation of the endpoints under this provider. Credential, transport and OpenRouter headers are rejected. Responses never return this field.",
+        "example": {
+          "X-Tenant-Id": "acme-prod"
         }
       },
       "UpdateProviderRoutingConfigRequestModelsProperty": {
@@ -159088,6 +159114,16 @@
         }
       }
     },
+    "CreatePrivateProviderRequestExtraUpstreamHeaders": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Fixed headers sent on every request to this provider, including endpoint validation, such as an integration or tenant ID. Values are not treated as secrets, so never put a credential or personal data here. An update replaces the whole set, and an empty object clears it. Changing the set clears the validation of the endpoints under this provider. Credential, transport and OpenRouter headers are rejected. Responses never return this field.",
+      "example": {
+        "X-Tenant-Id": "acme-prod"
+      }
+    },
     "DebugEventDebug": {
       "type": "object",
       "properties": {
@@ -160477,6 +160513,16 @@
         "baseUrl": "https://us.cloud.langfuse.com",
         "publicKey": "pk-l...EfGh",
         "secretKey": "sk-l...AbCd"
+      }
+    },
+    "UpdatePrivateProviderRequestExtraUpstreamHeaders": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Fixed headers sent on every request to this provider, including endpoint validation, such as an integration or tenant ID. Values are not treated as secrets, so never put a credential or personal data here. An update replaces the whole set, and an empty object clears it. Changing the set clears the validation of the endpoints under this provider. Credential, transport and OpenRouter headers are rejected. Responses never return this field.",
+      "example": {
+        "X-Tenant-Id": "acme-prod"
       }
     },
     "UpdateProviderRoutingConfigRequestModels": {

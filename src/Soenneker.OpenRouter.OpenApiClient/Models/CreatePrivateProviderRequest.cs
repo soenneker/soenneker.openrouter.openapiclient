@@ -22,6 +22,8 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             else if (parseNode.GetChildNode("base_url") is { } nullNodeBaseUrl && nullNodeBaseUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BaseUrl = null;
             if (parseNode.GetChildNode("display_name") is null) { _explicitNullValueDisplayName = default!; _explicitNullProperties?.Remove("display_name"); }
             else if (parseNode.GetChildNode("display_name") is { } nullNodeDisplayName && nullNodeDisplayName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DisplayName = null;
+            if (parseNode.GetChildNode("extra_upstream_headers") is null) { _explicitNullValueExtraUpstreamHeaders = default!; _explicitNullProperties?.Remove("extra_upstream_headers"); }
+            else if (parseNode.GetChildNode("extra_upstream_headers") is { } nullNodeExtraUpstreamHeaders && nullNodeExtraUpstreamHeaders.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExtraUpstreamHeaders = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("slug") is null) { _explicitNullValueSlug = default!; _explicitNullProperties?.Remove("slug"); }
@@ -49,6 +51,16 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
 #else
         public string DisplayName { get => _explicitNullValueDisplayName; set { _explicitNullValueDisplayName = value; AdditionalData?.Remove("display_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("display_name"); else _explicitNullProperties?.Remove("display_name"); } }
         private string _explicitNullValueDisplayName = default!;
+#endif
+        /// <summary>Fixed headers sent on every request to this provider, including endpoint validation, such as an integration or tenant ID. Values are not treated as secrets, so never put a credential or personal data here. An update replaces the whole set, and an empty object clears it. Changing the set clears the validation of the endpoints under this provider. Credential, transport and OpenRouter headers are rejected. Responses never return this field.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.CreatePrivateProviderRequestExtraUpstreamHeadersProperty? ExtraUpstreamHeaders { get => _explicitNullValueExtraUpstreamHeaders; set { _explicitNullValueExtraUpstreamHeaders = value; AdditionalData?.Remove("extra_upstream_headers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("extra_upstream_headers"); else _explicitNullProperties?.Remove("extra_upstream_headers"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.CreatePrivateProviderRequestExtraUpstreamHeadersProperty? _explicitNullValueExtraUpstreamHeaders = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenRouter.OpenApiClient.Models.CreatePrivateProviderRequestExtraUpstreamHeadersProperty ExtraUpstreamHeaders { get => _explicitNullValueExtraUpstreamHeaders; set { _explicitNullValueExtraUpstreamHeaders = value; AdditionalData?.Remove("extra_upstream_headers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("extra_upstream_headers"); else _explicitNullProperties?.Remove("extra_upstream_headers"); } }
+        private global::Soenneker.OpenRouter.OpenApiClient.Models.CreatePrivateProviderRequestExtraUpstreamHeadersProperty _explicitNullValueExtraUpstreamHeaders = default!;
 #endif
         /// <summary>Provider name, shown in your activity, logs and Broadcast output. 2-64 letters, numbers, spaces, dots, underscores or hyphens. Cannot be changed later. Neither the name nor its slug may match a public provider name or slug (case-insensitive); other customers may use the same name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -93,10 +105,11 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "base_url", n => { BaseUrl = n.GetStringValue(); } },
                 { "display_name", n => { DisplayName = n.GetStringValue(); } },
+                { "extra_upstream_headers", n => { ExtraUpstreamHeaders = n.GetObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.CreatePrivateProviderRequestExtraUpstreamHeadersProperty>(global::Soenneker.OpenRouter.OpenApiClient.Models.CreatePrivateProviderRequestExtraUpstreamHeadersProperty.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "slug", n => { Slug = n.GetStringValue(); } },
             };
@@ -110,6 +123,7 @@ namespace Soenneker.OpenRouter.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("base_url", BaseUrl);
             writer.WriteStringValue("display_name", DisplayName);
+            writer.WriteObjectValue<global::Soenneker.OpenRouter.OpenApiClient.Models.CreatePrivateProviderRequestExtraUpstreamHeadersProperty>("extra_upstream_headers", ExtraUpstreamHeaders);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("slug", Slug);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
