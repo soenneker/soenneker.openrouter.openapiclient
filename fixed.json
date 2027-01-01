@@ -66406,7 +66406,7 @@
           },
           "retrieved_at": {
             "type": "string",
-            "description": "The time the content was fetched, as an ISO 8601 timestamp.",
+            "description": "The time the content was fetched from the page, as an ISO 8601 timestamp. Absent when the engine returns a page without saying when it fetched it. The \u0060parallel\u0060 engine reports only the start of the UTC day.",
             "example": "2026-11-12T05:27:43.000Z"
           },
           "status": {
@@ -95182,7 +95182,7 @@
               "null",
               "number"
             ],
-            "description": "Flat per-request fee the endpoint charged for this generation in USD, or null if the endpoint has no per-request fee or the fee was not recorded (generations stored before this field existed). Never discounted. Not a breakdown of upstream_inference_cost",
+            "description": "Flat per-request fee the endpoint charged for this generation in USD, or null if the endpoint has no per-request fee or the fee was not recorded (generations stored before this field existed). After any discount. Not a breakdown of upstream_inference_cost",
             "format": "double",
             "example": 0.0005
           },
